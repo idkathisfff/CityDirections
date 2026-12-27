@@ -85,11 +85,11 @@ namespace CityDirections
 
         internal static string RouteName(Itinerary r,int mode)
         {
-            if(mode==RouteLogic.Transit)return r.Services.Length>0?string.Join(" → ",r.Services):"Transit";
+            if(mode==RouteLogic.Transit)return r.Services.Length>0?string.Join(" → ",r.Services):GeneratedNames.Text("Transit");
             if(!string.IsNullOrWhiteSpace(r.Via))return r.Via;
             var lengths=new Dictionary<string,double>();
             double best=0;
-            string name=mode==RouteLogic.Drive?"Drive":mode==RouteLogic.Walk?"Walk":"Cycle";
+            string name=GeneratedNames.Text(mode==RouteLogic.Drive?"Drive":mode==RouteLogic.Walk?"Walk":"Cycle");
             foreach(var part in r.Parts){
                 if(string.IsNullOrEmpty(part.Name))continue;
                 lengths.TryGetValue(part.Name,out double old);

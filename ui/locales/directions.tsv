@@ -1,0 +1,92 @@
+Drive	驾车	開車	車	Auto
+Transit	公交	大眾運輸	公共交通	ÖPNV
+Walk	步行	步行	徒歩	Zu Fuß
+Cycle	骑行	單車	自転車	Rad
+Directions	路线规划	路線規劃	ルート検索	Routenplaner
+Routes	路线	路線	ルート	Routen
+Public transit	公共交通	大眾運輸	公共交通機関	Öffentlicher Verkehr
+Live path	实时轨迹	即時路徑	現在の経路	Live-Route
+Open directions	打开路线规划	開啟路線規劃	ルート検索を開く	Routenplaner öffnen
+Hide directions	收起路线规划	收合路線規劃	ルート検索をしまう	Routenplaner ausblenden
+Reopen directions	重新打开路线规划	重新開啟路線規劃	ルート検索を開き直す	Routenplaner erneut öffnen
+Collapse directions	最小化	最小化	最小化	Minimieren
+Close directions	关闭路线规划	關閉路線規劃	ルート検索を閉じる	Routenplaner schließen
+Recalculate routes	重新规划	重新規劃	再検索	Routen neu berechnen
+Live	实时	即時	リアルタイム	Live
+0 min	0分钟	0 分鐘	0分	0 Min.
+0 sec	0秒	0 秒	0秒	0 Sek.
+≈ {0} on the city clock	相当于游戏内约{0}	約等於遊戲內的 {0}	ゲーム内時間で約{0}	≈ {0} auf der Stadtuhr
+\s· usual\s	\s· 通常需	\s· 一般需時\s	\s· 通常	\s· üblich\s
+Estimated road time · excludes parking	预计行程时间，不含停车时间	預估車程，不含停車時間	所要時間の目安（駐車時間を除く）	Geschätzte Fahrzeit ohne Parken
+{0} clear · {1} · excludes parking	畅通时{0} · {1} · 不含停车	路況順暢時 {0} · {1} · 不含停車	通常走行{0} · {1} · 駐車時間を除く	Freie Fahrt {0} · {1} · ohne Parken
++{0} in traffic	拥堵多花{0}	塞車多花 {0}	渋滞で＋{0}	+{0} durch Verkehr
+no traffic delay	无拥堵延误	無塞車延誤	渋滞による遅れなし	kein Zeitverlust
+Fare unavailable	票价未知	查無票價	運賃不明	Fahrpreis unbekannt
+Free	免费	免費	無料	Kostenlos
+Direct	直达	直達	乗換なし	Direkt
+1 transfer	换乘1次	轉乘 1 次	乗換1回	1 Umstieg
+{0} transfers	换乘{0}次	轉乘 {0} 次	乗換{0}回	{0} Umstiege
+Line	线路	路線	路線	Linie
+Off hours	非运营时段	非營運時段	運行時間外	Außerhalb der Betriebszeiten
+Inactive	已停运	停駛中	運休中	Außer Betrieb
+No vehicles	暂无车辆	目前無車輛	車両なし	Keine Fahrzeuge
+Vehicle shortage	车辆不足	車輛不足	車両不足	Fahrzeugmangel
+Hours unavailable	运营时间未知	查無營運時間	運行時間不明	Betriebszeiten unbekannt
+Day	日间	日間	日中	Tagsüber
+Night	夜间	夜間	夜間	Nachts
+Day & night	全天	全天	終日	Rund um die Uhr
+Train	火车	火車	鉄道	Zug
+Bus	公交车	公車	バス	Bus
+Tram	有轨电车	輕軌	路面電車	Tram
+Subway	地铁	捷運	地下鉄	U-Bahn
+Trolleybus	无轨电车	無軌電車	トロリーバス	O-Bus
+Ferry	轮渡	渡輪	フェリー	Fähre
+Ship	客船	客船	船	Schiff
+Airplane	飞机	飛機	飛行機	Flugzeug
+Helicopter	直升机	直升機	ヘリコプター	Hubschrauber
+Taxi	出租车	計程車	タクシー	Taxi
+CableCar	缆车	纜車	ケーブルカー	Seilbahn
+Public transport	公共交通	大眾運輸	公共交通機関	ÖPNV
+Board at {0}	在{0}上车	在「{0}」上車	{0}で乗車	Einstieg an {0}
+Towards {0}	开往{0}	往{0}方向	{0}方面	Richtung {0}
+Change to {0}	换乘{0}	轉乘 {0}	{0}に乗り換え	Umsteigen in {0}
+Then walk {0} to {1}	下车后步行{0}，换乘{1}	下車後步行 {0}，轉乘 {1}	{0}歩いて{1}に乗り換え	Dann {0} zu Fuß zu {1}
+Then walk {0} to your destination	下车后步行{0}到达目的地	下車後步行 {0} 即可抵達目的地	目的地まで徒歩{0}	Dann {0} zu Fuß bis zum Ziel
+Last stop of your trip	行程最后一站	行程最後一站	最後の降車駅	Letzter Halt der Fahrt
+Get off at {0}	在{0}下车	在「{0}」下車	{0}で下車	Ausstieg an {0}
+Next stop ·\s	下一站 ·\s	下一站 ·\s	次は\s	Nächster Halt ·\s
+{0} stops to {1}	再坐{0}站到{1}	再搭 {0} 站到「{1}」	{1}まであと{0}駅	Noch {0} Halte bis {1}
+Turn left onto {0}	左转进入{0}	左轉進入 {0}	左折して{0}へ	Links abbiegen auf {0}
+Turn right onto {0}	右转进入{0}	右轉進入 {0}	右折して{0}へ	Rechts abbiegen auf {0}
+Keep left onto {0}	靠左驶入{0}	靠左進入{0}	左方向の{0}へ	Links halten Richtung {0}
+Keep right onto {0}	靠右驶入{0}	靠右進入{0}	右方向の{0}へ	Rechts halten Richtung {0}
+Make a U-turn onto {0}	掉头进入{0}	迴轉進入{0}	Uターンして{0}へ	Wenden und auf {0} fahren
+Take the exit onto {0}	从出口驶入{0}	從出口駛入{0}	出口から{0}へ	Ausfahrt Richtung {0} nehmen
+Take the roundabout toward {0}	进入环岛，往{0}方向行驶	進入圓環，往{0}方向行駛	環状交差点を{0}方面へ	Im Kreisverkehr Richtung {0} fahren
+Walk along {0}	沿{0}步行	沿{0}步行	{0}に沿って歩く	Zu Fuß weiter auf {0}
+Head along {0}	沿{0}出发	沿著 {0} 出發	{0}に沿って出発	Auf {0} starten
+Continue onto {0}	沿{0}继续前行	沿{0}繼續前進	そのまま{0}へ	Weiter auf {0}
+Arrive at {0}	到达{0}	抵達 {0}	{0}に到着	Ziel erreicht · {0}
+Take {0} from {1} to {2}	在{1}乘坐{0}，到{2}下车	在「{1}」搭乘 {0}，於「{2}」下車	{1}から{0}に乗り、{2}で下車	An {1} in {0} einsteigen und bis {2} fahren
+Take {0} from {1}	在{1}乘坐{0}	在「{1}」搭乘 {0}	{1}から{0}に乗車	An {1} in {0} einsteigen
+Take {0} to {1}	乘坐{0}到{1}下车	搭乘 {0} 到「{1}」下車	{0}で{1}まで乗車	Mit {0} bis {1} fahren
+Take {0}	乘坐{0}	搭乘 {0}	{0}に乗車	In {0} einsteigen
+Continue ahead	继续直行	繼續直行	そのまま直進	Geradeaus weiter
+the path	这条小路	這條小徑	この歩道	dem Weg
+the road	这条路	這條路	この道	die Straße
+Walk to {0}	步行至{0}	步行至{0}	{0}まで歩く	Zu Fuß bis {0}
+the stop	车站	車站	乗り場	zur Haltestelle
+the next stop	下一站	下一站	次の停留所	zur nächsten Haltestelle
+destination	目的地	目的地	目的地	Ziel
+starting point	起点	起點	出発地	Start
+Destination	目的地	目的地	目的地	Ziel
+Starting point	起点	起點	出発地	Start
+directions	路线规划	路線規劃	ルート検索	Routenplaner
+overview	概览地图	總覽地圖	ルートマップ	Übersicht
+preview	路线预览	路線預覽	プレビュー	Vorschau
+Drag to move {0}	拖动以移动{0}窗口	拖曳移動「{0}」視窗	ドラッグして{0}を移動	{0} verschieben
+Reset {0} window	重置{0}窗口	重設「{0}」視窗	{0}の位置とサイズをリセット	{0} zurücksetzen
+Resize {0} width	调整{0}窗口宽度	調整「{0}」視窗寬度	{0}の幅を変更	Breite ändern ({0})
+Resize {0} height	调整{0}窗口高度	調整「{0}」視窗高度	{0}の高さを変更	Höhe ändern ({0})
+Resize {0} window	调整{0}窗口大小	調整「{0}」視窗大小	{0}のサイズを変更	Fenstergröße ändern ({0})
+Drag to resize {0}	拖动以调整{0}大小	拖曳調整「{0}」大小	ドラッグして{0}のサイズを変更	Größe durch Ziehen ändern ({0})

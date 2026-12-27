@@ -2,12 +2,13 @@
  * Cities: Skylines II UI Module
  * Id: CityDirections
  * Author: City Directions
- * Version: 0.9.1
+ * Version: 0.9.2
  * Dependencies:
  */
 // Uses the React and binding instances supplied by the Cities II UI host.
 // The module has no npm dependencies and no network calls.
 export const hasCSS = true;
+// @localization
 const group = "CityDirections";
 const modes = ["Drive", "Transit", "Walk", "Cycle"];
 const ink = "#263740", blue = "#0b57d0", light = "#ffffff";
@@ -51,8 +52,13 @@ function trafficKey(s,w,big){
     return big && w>=440 && s.traffic && s.layers?.nearby!==false && !!s.trafficParts?.length;
 }
 const timeText = s => {
-    if (s <= 0) return "Live";
+    if (s <= 0) return L("Live");
     s = Math.max(1,Math.round(s));
+    if(column>=0){
+        if(s<600)return duration(0,Math.floor(s/60),s%60);
+        const minutes=Math.round(s/60);
+        return duration(Math.floor(minutes/60),minutes%60,0);
+    }
     if (s < 60) return Math.max(1,Math.round(s)) + " sec";
     if (s < 600 && s%60) return Math.floor(s/60)+"m "+s%60+"s";
     let m = Math.round(s / 60);
@@ -60,21 +66,25 @@ const timeText = s => {
 };
 // The stock city clock advances a day per 262144 ticks, with 60 ticks
 // per second of vehicle motion. Keep the same primary units as walking.
-const cityTime = seconds => "≈ "+timeText(Math.round(seconds*60*1440/262144)*60 || 60)+" on the city clock";
-const elapsedText = (seconds,normal) => normal>0 ? " · usual "+timeText(normal) : " · "+cityTime(seconds);
+const cityTime = seconds => L("≈ {0} on the city clock",timeText(Math.round(seconds*60*1440/262144)*60 || 60));
+const elapsedText = (seconds,normal) => normal>0 ? L(" · usual ")+timeText(normal) : " · "+cityTime(seconds);
 function driveEstimate(r) {
-    if(!(r.clearSeconds>0 && r.seconds>=r.clearSeconds))return "Estimated road time · excludes parking";
+    if(!(r.clearSeconds>0 && r.seconds>=r.clearSeconds))return L("Estimated road time · excludes parking");
     const delay=r.seconds-r.clearSeconds;
-    return timeText(r.clearSeconds)+" clear · "+(delay?"+"+timeText(delay)+" in traffic":"no traffic delay")+" · excludes parking";
+    return L("{0} clear · {1} · excludes parking",timeText(r.clearSeconds),delay?L("+{0} in traffic",timeText(delay)):L("no traffic delay"));
 }
-const distanceText = n => n >= 1000 ? (n / 1000).toFixed(n<10000?2:1).replace(/(\.\d)0$/,"$1") + " km" : Math.round(Math.max(0,n)) + " m";
+const distanceText = n => {
+    const v=n<1000?String(Math.round(Math.max(0,n))):(n/1000).toFixed(n<10000?2:1).replace(/(\.\d)0$/,"$1");
+    const unit=locale==="zh-CN"?(n<1000?"米":"公里"):locale==="zh-TW"?(n<1000?" 公尺":" 公里"):(n<1000?" m":" km");
+    return (locale==="de"?v.replace(".",","):v)+unit;
+};
 function modeEstimate(s,index) {
     if (!s.start || !s.end || s.mode===4) return "";
     const route=s.mode===index && s.routes[s.choice];
     const seconds=route?route.seconds:s.estimates&&s.estimates[index];
     if (!seconds) return s.comparing?"…":"";
     if (seconds<0) return "—";
-    return timeText(seconds).replace(" hr","h").replace(" min","m");
+    return compactTime(timeText(seconds));
 }
 function read(raw) {
     try { return JSON.parse(raw || "{}") || {}; } catch (_) { return {}; }
@@ -133,17 +143,17 @@ function windowChange(kind,start,box,screen,defaults,dx,dy) {
 }
 
 // Transit times are elapsed estimates in the game's movement units.
-const spanTime=s=>s>0?timeText(s):"0 min";
-const fareText=n=>n==null||n<0?"Fare unavailable":n===0?"Free":"₡"+n;
-const transferText=n=>n===0?"Direct":n===1?"1 transfer":n+" transfers";
-const serviceNumber=line=>(line.type||"Line")+(line.number>0?" "+line.number:"");
+const spanTime=s=>s>0?timeText(s):L("0 min");
+const fareText=n=>n==null||n<0?L("Fare unavailable"):n===0?L("Free"):"₡"+n;
+const transferText=n=>n===0?L("Direct"):n===1?L("1 transfer"):L("{0} transfers",n);
+const serviceNumber=line=>L(line.type||"Line")+(line.number>0?" "+line.number:"");
 const serviceText=line=>typeof line.name==="string"&&line.name.trim()?line.name.trim():serviceNumber(line);
 function matchesLine(line,query) {
     return [serviceText(line),serviceNumber(line)].some(label=>label.toLowerCase().includes(query));
 }
-const serviceIssue=(line,vehicles=line.vehicles)=>line.offHours?"Off hours":!line.active?"Inactive":
-    vehicles===0?"No vehicles":line.shortage?"Vehicle shortage":"";
-const serviceHours=line=>line.schedule||"Hours unavailable";
+const serviceIssue=(line,vehicles=line.vehicles)=>line.offHours?L("Off hours"):!line.active?L("Inactive"):
+    vehicles===0?L("No vehicles"):line.shortage?L("Vehicle shortage"):"";
+const serviceHours=line=>L(line.schedule)||L("Hours unavailable");
 const lineColor=line=>/^#[\da-f]{6}$/i.test(line?.color||"")?line.color:"#6550c8";
 function contrast(hex){
     const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
@@ -188,17 +198,17 @@ function transitGuide(r,d,next,along) {
         const board=trip.legs[next.leg];
         if(!board||!board.line)return null;
         return {line:board.line,distance:Math.max(0,next.at-along),
-            title:"Board at "+board.from,summary:"Towards "+board.to,walking:true};
+            title:L("Board at {0}",board.from),summary:L("Towards {0}",board.to),walking:true};
     }
     const index=d.stop+1,stop=ride.stops[index];
     if(!stop)return null;
     const remaining=ride.stops.length-index,final=remaining===1;
     const after=trip.legs[d.leg+1],connection=trip.legs[d.leg+2];
-    const change=after?after.line?"Change to "+serviceText(after.line):
-        "Then walk "+distanceText(after.meters)+(connection?.line?" to "+serviceText(connection.line):" to your destination"):"Last stop of your trip";
+    const change=after?after.line?L("Change to {0}",serviceText(after.line)):
+        (connection?.line?L("Then walk {0} to {1}",distanceText(after.meters),serviceText(connection.line)):L("Then walk {0} to your destination",distanceText(after.meters))):L("Last stop of your trip");
     return {line:ride.line,distance:Math.max(0,stop.at-along),
-        title:(final?"Get off at ":"Next stop · ")+stop.name,
-        summary:final?change:remaining+" stops to "+ride.to,walking:false};
+        title:final?L("Get off at {0}",stop.name):L("Next stop · ")+stop.name,
+        summary:final?change:L(locale==="ja"&&!railStation(ride.line)?"{0} more stops to {1}":"{0} stops to {1}",remaining,ride.to),walking:false};
 }
 
 // Small, original vector glyphs, drawn on the same Canvas2D surface the
@@ -1723,6 +1733,7 @@ function mapLabels(s,tx,w,h,big=w>500) {
 export default function register(registry) {
     const React=window.React, api=window["cs2/api"];
     const {createElement:h,useState,useMemo,useRef,useEffect}=React;
+    const gameLanguage=api.bindValue(group,"language","en-US");
     const model=api.bindValue(group,"state","{}");
     const cartography=api.bindValue(group,"cartography","{}");
     const mapDetail=api.bindValue(group,"mapDetail","{}");
@@ -1927,14 +1938,14 @@ export default function register(registry) {
                     latest.current=next;update(next);
                 },save,desktop.unit);
             }
-            const name=key==="map"?"overview":key==="guide"?"preview":"directions";
-            const header={onMouseDown:e=>start("move",e),title:"Drag to move "+name};
-            const resetButton=prefs[key]?button("Reset "+name+" window",()=>reset(key),
+            const name=L(key==="map"?"overview":key==="guide"?"preview":"directions");
+            const header={onMouseDown:e=>start("move",e),title:L("Drag to move {0}",name)};
+            const resetButton=prefs[key]?button(L("Reset {0} window",name),()=>reset(key),
                 icon("restore",18,key==="guide"?light:ink),"cd-round cd-restore"):null;
             const grips=["e","s","se"].map(dir=>h("div",{key:dir,role:"button",
                 className:"cd-size cd-size-"+dir,onMouseDown:e=>start(dir,e),
-                "aria-label":"Resize "+name+(dir==="e"?" width":dir==="s"?" height":" window"),
-                title:"Drag to resize "+name},dir==="se"?icon("resize",17,"#617d99"):null));
+                "aria-label":L(dir==="e"?"Resize {0} width":dir==="s"?"Resize {0} height":"Resize {0} window",name),
+                title:L("Drag to resize {0}",name)},dir==="se"?icon("resize",17,"#617d99"):null));
             return {header,resetButton,grips,style:{left:rem(rect.x),top:rem(rect.y),width:rem(rect.w),
                 zIndex:front===key?3:2},activate:e=>{if(front!==key&&(e.target===e.currentTarget||e.target.tagName==="CANVAS"))raise(key);}};
         }
@@ -1945,11 +1956,11 @@ export default function register(registry) {
         const bottom=fixed || prefs[kind]?.y!=null?inset:Math.max(inset,screen.h*.055);
         const maxHeight=screen.h-box.y-bottom;
         const overlap=map.x<box.x+box.w&&box.x<map.x+map.w&&map.y<box.y+(fixed?box.h:maxHeight)&&box.y<map.y+map.h;
-        const reveal=front!=="map"&&overlap?round("overview","Bring overview to front",showMap):null;
+        const reveal=front!=="map"&&overlap?round("overview",L("Bring overview to front"),showMap):null;
         frame.style.maxHeight=rem(maxHeight);
         if(fixed)frame.style.height=rem(box.h);
         const rememberMap=visible=>{anchor.current=visible?side:null;};
-        const wrap=(content,popout=null)=>h("div",{className:"cd-root",ref:root},
+        const wrap=(content,popout=null)=>h("div",{className:"cd-root cd-lang-"+locale,lang:locale,ref:root},
             h("div",{className:"cd-measure",ref:ruler}),content,popout,
             moving?h("div",{className:"cd-capture cd-active-"+moving,
                 onMouseUp:e=>drag.current?.end(e),onMouseMove:e=>drag.current?.motion(e)}):null);
@@ -2031,7 +2042,7 @@ export default function register(registry) {
                     const {length,overflow,travel}=limits.current;
                     place((y-length/2)*overflow/travel);
                 }},
-                h("div",{ref:thumb,className:"cd-scroll-thumb",title:"Scroll directions",role:"scrollbar",
+                h("div",{ref:thumb,className:"cd-scroll-thumb",title:L("Scroll directions"),role:"scrollbar",
                     "aria-valuemin":0,onMouseDown:e=>{
                         const start=offset.current,{overflow,travel}=limits.current;
                         ui.track(e,"scroll",(_,dy)=>place(start+dy*overflow/travel));
@@ -2041,10 +2052,10 @@ export default function register(registry) {
 
     function TrafficPicker({s}) {
         const layer=s.trafficLayer??(s.traffic?1:0);
-        const help=["Hide traffic","Show traffic flow","Show traffic volume","Flow colours and volume by line width"];
-        return h("div",{className:"cd-traffic",role:"group","aria-label":"Traffic overlay"},
-            h("span",null,"Traffic"),
-            ["Off","Flow","Volume","Both"].map((name,i)=>button(help[i],action("traffic",i),name,
+        const help=[L("Hide traffic"),L("Show traffic flow"),L("Show traffic volume"),L("Flow colours and volume by line width")];
+        return h("div",{className:"cd-traffic",role:"group","aria-label":L("Traffic overlay")},
+            h("span",null,L("Traffic")),
+            [L("Off"),L("Flow"),L("Volume"),L("Both")].map((name,i)=>button(help[i],action("traffic",i),name,
                 "cd-zoom-choice"+(layer===i?" cd-on":""),{key:i,"aria-pressed":layer===i})));
     }
     const layerOptions=[["terrain","Terrain","terrain"],["contours","Contour lines","contour"],
@@ -2387,7 +2398,7 @@ export default function register(registry) {
             }
             return items.filter(l=>l.style==="street"&&!blocks.some(([x,y,r,b])=>
                 l.left<r&&l.left+l.width>x&&l.top<b&&l.top+20>y));
-        },[s,tx,big,walk,!!overlay,explore?.picked,explore?.route,explore?.data?.x,explore?.data?.z]);
+        },[locale,s,tx,big,walk,!!overlay,explore?.picked,explore?.route,explore?.data?.x,explore?.data?.z]);
         const ruler=tx?mapScale(tx.scale):null;
         afterLayout(()=>{
             if(!ref.current) return;
@@ -2587,7 +2598,7 @@ export default function register(registry) {
             if(id>0)api.trigger(group,"placeInfo",JSON.stringify([s.mapVersion,id,x,z]));
             mark({x,z,key,revision:s.mapVersion,filter,site:id,lot:site?.lot,kind:site?.kind,services:marker?.services.join(" · "),
                 members:marker?.tokens||(site?.kind==="station"&&id?[id]:null),
-                name:filter===1&&!id?"No building here":site?.name||"Map point"});
+                name:filter===1&&!id?L("No building here"):site?.name||L("Map point")});
         }
         function usePoint(slot){
             api.trigger(group,"mapPoint",JSON.stringify([s.mapVersion,slot,marked.x,marked.z,marked.site]));
@@ -2630,33 +2641,33 @@ export default function register(registry) {
             return h("div",{className:"cd-rail-picker",style:{
                 left:rem(limit(x-w*.5,6,width-w-6)),top:rem(limit(y>hgt+16?y-hgt-10:y+10,5,height-hgt-5))}},
                 h("div",{className:"cd-rail-option"},
-                    h("span",{className:"cd-grow"},lines.length>1?"Lines here · "+lines.length:"Line options"),
-                    pages>1?button("Previous lines",()=>showRail({...chooser,page:page-1}),icon("prev",16),"cd-round",{disabled:!page}):null,
-                    pages>1?button("More lines here",()=>showRail({...chooser,page:page+1}),icon("next",16),"cd-round",{disabled:page===pages-1}):null,
-                    button("Dismiss line options",()=>showRail(null),icon("close",16),"cd-round")),
+                    h("span",{className:"cd-grow"},lines.length>1?L("Lines here · ")+lines.length:L("Line options")),
+                    pages>1?button(L("Previous lines"),()=>showRail({...chooser,page:page-1}),icon("prev",16),"cd-round",{disabled:!page}):null,
+                    pages>1?button(L("More lines here"),()=>showRail({...chooser,page:page+1}),icon("next",16),"cd-round",{disabled:page===pages-1}):null,
+                    button(L("Dismiss line options"),()=>showRail(null),icon("close",16),"cd-round")),
                 visible.map(line=>{
                     const name=serviceText(line),selected=focus.includes(line);
                     const duplicate=lines.some(l=>l!==line&&serviceText(l)===name);
                     const description=duplicate?name+" · "+serviceNumber(line):name;
                     const other=focus.find(l=>l!==line);
                     return h("div",{className:"cd-rail-option",key:line.id},
-                        button("Focus "+description,()=>focusLines([line]),
+                        button(L("Focus {0}",description),()=>focusLines([line]),
                             h(React.Fragment,null,railChip(line),duplicate?h("span",null,serviceNumber(line)):null),
                             "cd-rail-name",{"aria-pressed":selected}),
-                        other&&!selected?button("Compare "+name+" with "+serviceText(other),()=>focusLines([other,line]),
-                            "Compare","cd-rail-compare"):button("Focus only "+name,()=>focusLines([line]),"Focus","cd-rail-compare"));
+                        other&&!selected?button(L("Compare {0} with {1}",name,serviceText(other)),()=>focusLines([other,line]),
+                            L("Compare"),"cd-rail-compare"):button(L("Focus only {0}",name),()=>focusLines([line]),L("Focus"),"cd-rail-compare"));
                 }));
         }
         const layerHeight=height-(layers.railways?32:0);
         const wideLayers=layerHeight<(big?228:186);
         const details=point&&point.site>0&&info?.mapVersion===s.mapVersion&&info.site===point.site?info:null;
         const unavailable=point&&(point.filter===1&&!point.site||details?.missing);
-        const subtitle=unavailable?(details?.missing?"This place changed. Select it again.":"Zoom in and select a building or station."):
-            point?.services||(point?.site>0?details?.detail||(point.kind==="station"?"Station":"Building"):null);
+        const subtitle=unavailable?(details?.missing?L("This place changed. Select it again."):L("Zoom in and select a building or station.")):
+            point?.services||(point?.site>0?placeDetail(details?.detail)||(point.kind==="station"?L("Station"):L("Building")):null);
         const px=point&&tx?tx.x(point.x):0,py=point&&tx?tx.y(point.z):0;
         const elevation=point?groundHeight(relief?.grid,point.x,point.z):null;
-        const terrainKey=ground?.unavailable?"No elevation data":!relief?"Loading terrain…":
-            layers.contours&&(relief.major.length||relief.minor.length)?relief.interval+" m contours":null;
+        const terrainKey=ground?.unavailable?L("No elevation data"):!relief?L("Loading terrain…"):
+            layers.contours&&(relief.major.length||relief.minor.length)?L("{0} m contours",relief.interval):null;
         const canZoomIn=tx&&tx.scale<Math.max(3.5,tx.fit*4);
         const canZoomOut=tx&&tx.scale>mapMinimum(tx,s.limits);
         return h("div",{ref:frame,className:"cd-map"+(big?" cd-big-map":wide?" cd-transit-map":"")+(relief?" cd-has-relief":""),
@@ -2666,19 +2677,19 @@ export default function register(registry) {
             h(Geography,{s,tx,w:width,h:height,coast,urban,part:detail?.painted}),
             h("canvas",{ref,onClick:click,onMouseDown:down,tabIndex:0,onKeyDown:keyPan,
                 onDoubleClick:e=>{if(!moved.current&&!plan?.editing)zoomBy(2,...local(e));},
-                title:"Drag to pan · Scroll or double-click to zoom · Press 0 to fit",
+                title:L("Drag to pan · Scroll or double-click to zoom · Press 0 to fit"),
                 width:Math.ceil(width*density),height:Math.ceil(height*density),className:"cd-map-canvas",
-                "aria-label":walk?"Walking access. Select a checked building to trace its walk.":s.network?"Full line, stops and vehicles":browse?"City map. Click a place to plan a trip.":"Overhead view of routes. Choose a route here or in the list."}),
+                "aria-label":walk?L("Walking access. Select a checked building to trace its walk."):s.network?L("Full line, stops and vehicles"):browse?L("City map. Click a place to plan a trip."):L("Overhead view of routes. Choose a route here or in the list.")}),
             explore?.active&&explore.choice?h(WalkPaint,{explore,tx,density}):null,
             plan&&tx?h(PlannerPaint,{plan,previewPin,tx,density}):null,
-            browse&&!detail?h("div",{className:"cd-map-loading"},s.busy?"Finding a route…":"Loading city map…"):
+            browse&&!detail?h("div",{className:"cd-map-loading"},s.busy?L("Finding a route…"):L("Loading city map…")):
                 layers.railways&&(!railway||railway.unavailable||!railway.stops.length)?
-                h("div",{className:"cd-map-loading"},!railway?"Loading railways…":railway.unavailable?"Railways unavailable":"No passenger rail lines"):null,
+                h("div",{className:"cd-map-loading"},!railway?L("Loading railways…"):railway.unavailable?L("Railways unavailable"):L("No passenger rail lines")):null,
             labels.map(l=>{
                 const style={left:l.left+"rem",top:l.top+"rem",width:l.width+"rem"};
                 if(l.style==="time"){
                     const selected=l.index===s.choice;
-                    return button("Overview route "+(l.index+1)+", "+l.text,action("route",l.index),
+                    return button(L("Overview route ")+(l.index+1)+", "+l.text,action("route",l.index),
                         h(React.Fragment,null,l.text,h("div",{className:"cd-tip"})),
                         "cd-map-eta"+(selected?" cd-map-selected":""),{key:"eta"+l.index,style,"aria-pressed":selected});
                 }
@@ -2691,7 +2702,7 @@ export default function register(registry) {
                     style.color=contrast(style.backgroundColor);
                     if(walk)return h("div",{className:"cd-place cd-place-rail",key:"rail"+l.line.id,
                         style:{...style,pointerEvents:"none"}},icon(l.line.type,15,style.color),txt(l.text));
-                    return button((focus.length&&!selected?"Line options for ":"Focus ")+l.text,
+                    return button(L(focus.length&&!selected?"Line options for {0}":"Focus {0}",l.text),
                         ()=>inspectRail([l.line],l.left+l.width/2,l.top+10),
                         h(React.Fragment,null,icon(l.line.type,15,style.color),txt(l.text)),
                         "cd-place cd-place-rail",
@@ -2713,7 +2724,7 @@ export default function register(registry) {
                 const selected=s.shownVehicle===v.id;
                 const load=v.seats>0?v.onboard+"/"+v.seats:"";
                 const style={left:x+"rem",top:y+"rem",transform:"rotate("+Math.atan2(v.dx,v.dz)+"rad)"};
-                return button("Locate vehicle "+v.id+" · "+(v.next||"In service")+" "+load,action("showVehicle",v.id),
+                return button(L("Locate vehicle ")+v.id+" · "+(v.next||L("In service"))+" "+load,action("showVehicle",v.id),
                     icon("compass",big?14:11,light),"cd-fleet-marker"+(big?" cd-fleet-large":"")+
                         (v.seats>0&&v.onboard>=v.seats?" cd-full":"")+(selected?" cd-tracked":""),
                         {key:"vehicle-"+v.id,style,"aria-pressed":selected});
@@ -2721,35 +2732,35 @@ export default function register(registry) {
             progress && tx?h("div",{className:"cd-progress",style:{
                 left:tx.x(progress[0])+"rem",top:tx.y(progress[1])+"rem"}}):null,
             ruler?h("div",{className:"cd-scale",style:{width:ruler.width+"rem"}},ruler.text):null,
-            h("div",{className:"cd-north"},icon("compass",15,"#535d69"),"N"),
+            h("div",{className:"cd-north"},icon("compass",15,"#535d69"),L("N")),
             trafficKey(s,width,big)&&!point?h("div",{className:"cd-traffic-key"},
-                s.trafficLayer===2?"Low":"Fast",
+                s.trafficLayer===2?L("Low"):L("Fast"),
                 h("div",{className:"cd-traffic-swatches"},(s.trafficLayer===2?volumeInk:flowInk)
                     .map(col=>h("div",{key:col,style:{backgroundColor:col}}))),
-                s.trafficLayer===2?"High":"Slow",
-                s.trafficLayer===3&&width>=640?h("span",null,"Thicker = more traffic"):null):null,
+                s.trafficLayer===2?L("High"):L("Slow"),
+                s.trafficLayer===3&&width>=640?h("span",null,L("Thicker = more traffic")):null):null,
             focus.length&&!chooser&&!point&&!layerMenu?h("div",{className:"cd-rail-focus",style:{maxWidth:rem(Math.min(340,width-100))}},
-                focus.map(l=>button("Focus only "+serviceText(l),()=>focusLines([l]),railChip(l),"cd-rail-name",{key:l.id})),
-                button("Clear railway focus",()=>focusLines([]),icon("close",16),"cd-round")):
+                focus.map(l=>button(L("Focus only {0}",serviceText(l)),()=>focusLines([l]),railChip(l),"cd-rail-name",{key:l.id})),
+                button(L("Clear railway focus"),()=>focusLines([]),icon("close",16),"cd-round")):
             layers.terrain&&terrainKey&&(!layerMenu||height>300)?h("div",{className:"cd-terrain-key"},icon("terrain",16,"#366450"),terrainKey):null,
-            big?null:button(guiding?"Close overview":"Expand overview",toggle,icon(guiding?"close":"expand",18),"cd-expand"),
+            big?null:button(guiding?L("Close overview"):L("Expand overview"),toggle,icon(guiding?"close":"expand",18),"cd-expand"),
             h("div",{className:"cd-zoom"+(big?"":" cd-zoom-mini")},
-                button("Zoom in",()=>zoomBy(1.65),icon("plus",18),"cd-round",{disabled:!canZoomIn}),
-                button("Zoom out",()=>zoomBy(1/1.65),icon("min",18),"cd-round",{disabled:!canZoomOut}),
-                button("Reset map zoom",()=>update(null),icon("locate",18,blue),"cd-round",{disabled:!active})),
-            button("Map layers",()=>{mark(null);showRail(null);showLayers(!layerMenu);},h(React.Fragment,null,
-                icon(layers.terrain?"terrain":"layers",18,layerMenu?blue:layers.terrain?"#217451":ink),big?"Layers":null),
+                button(L("Zoom in"),()=>zoomBy(1.65),icon("plus",18),"cd-round",{disabled:!canZoomIn}),
+                button(L("Zoom out"),()=>zoomBy(1/1.65),icon("min",18),"cd-round",{disabled:!canZoomOut}),
+                button(L("Reset map zoom"),()=>update(null),icon("locate",18,blue),"cd-round",{disabled:!active})),
+            button(L("Map layers"),()=>{mark(null);showRail(null);showLayers(!layerMenu);},h(React.Fragment,null,
+                icon(layers.terrain?"terrain":"layers",18,layerMenu?blue:layers.terrain?"#217451":ink),big?L("Layers"):null),
                 "cd-layer-toggle"+(layerMenu?" cd-layer-on":""),{"aria-expanded":layerMenu}),
             layerMenu?h("div",{className:"cd-layer-menu"+(layerHeight<(big?298:250)?" cd-layers-tight":"")+
                 (wideLayers?" cd-layers-wide":"")+(layers.railways?" cd-rail-open":"")},
                 layerOptions.filter(([id])=>(id!=="contours"||layers.terrain)&&(!s.theoretical||id!=="nearby")).map(([id,name,glyph])=>
-                button(name,()=>toggleLayer(id),h(React.Fragment,null,icon(glyph,17,layers[id]?blue:ink),name,
+                button(L(name),()=>toggleLayer(id),h(React.Fragment,null,icon(glyph,17,layers[id]?blue:ink),L(name),
                     layers[id]?icon("check",16,blue):null),"cd-layer-entry"+(layers[id]?" cd-layer-on":""),
                     {key:id,"aria-pressed":layers[id]}))):null,
             layerMenu&&layers.railways?h("div",{className:"cd-rail-modes"+(wideLayers?" cd-rail-wide":"")},
                 railModes.map((name,i)=>{
                     const on=railEnabled(name,layers.railMask);
-                    return button(name+" lines",()=>toggleRail(i),name,"cd-rail-mode"+(on?" cd-on":""),
+                    return button(L("{0} lines",L(name)),()=>toggleRail(i),L(name),"cd-rail-mode"+(on?" cd-on":""),
                         {key:name,"aria-pressed":on});
                 })):null,
             railPicker(),
@@ -2758,19 +2769,19 @@ export default function register(registry) {
                 h("div",{className:"cd-point-card",style:{left:rem(limit(px-129,5,width-263)),
                     top:rem(limit(py>(subtitle?120:99)?py-(subtitle?114:92):py+12,5,height-(subtitle?106:84)))}},
                     h("div",{className:"cd-point-head"},txt(details?.name||point.name,"cd-grow"),
-                        elevation!=null?h("span",{className:"cd-elevation",title:"Estimated ground elevation relative to sea level"},
+                        elevation!=null?h("span",{className:"cd-elevation",title:L("Estimated ground elevation relative to sea level")},
                             icon("terrain",14,"#386551"),"≈ "+elevation+" m"):null,
-                        button("Dismiss map point",()=>mark(null),icon("close",16),"cd-round")),
+                        button(L("Dismiss map point"),()=>mark(null),icon("close",16),"cd-round")),
                     point.members?.length&&explore?
-                        button("Lines, platforms and walking access",()=>{mark(null);explore.start(point.members);},
-                            h(React.Fragment,null,txt(point.services||details?.detail||"Lines & platforms","cd-point-sub"),"Explore",icon("next",15,blue)),
+                        button(L("Lines, platforms and walking access"),()=>{mark(null);explore.start(point.members);},
+                            h(React.Fragment,null,txt(point.services||placeDetail(details?.detail)||L("Lines & platforms"),"cd-point-sub"),L("Explore"),icon("next",15,blue)),
                             "cd-hub-link"):subtitle?txt(subtitle,"cd-point-sub"):null,
                     unavailable?null:h("div",{className:"cd-point-actions"},
-                        button("Set start here",()=>usePoint(0),"Start here","cd-text"),
-                        button("Set destination here",()=>usePoint(1),"End here","cd-text"),
-                        button("View point in city",()=>usePoint(2),"In city","cd-text")))):null);
+                        button(L("Set start here"),()=>usePoint(0),L("Start here"),"cd-text"),
+                        button(L("Set destination here"),()=>usePoint(1),L("End here"),"cd-text"),
+                        button(L("View point in city"),()=>usePoint(2),L("In city"),"cd-text")))):null);
     }
-    function MapWindow({s,ui,close,vehicles=[],title="Route overview"}) {
+    function MapWindow({s,ui,close,vehicles=[],title=L("Route overview")}) {
         const {atlas,map,screen}=ui;
         const [full,maximize]=useState(false);
         const w=full?screen.w-inset*2:map.w,hgt=full?screen.h-inset*2:map.h;
@@ -2779,51 +2790,51 @@ export default function register(registry) {
             h("div",{className:"cd-map-head",...(full?{}:atlas.header)},
                 full?icon("overview",18,blue):icon("grip",18,"#617d99"),txt(title,"cd-title"),
                 full?null:atlas.resetButton,
-                round(full?"restore":"expand",full?"Restore overview size":"Maximize overview",()=>maximize(!full)),
-                round("min","Shrink overview",close)),
+                round(full?"restore":"expand",full?L("Restore overview size"):L("Maximize overview"),()=>maximize(!full)),
+                round("min",L("Shrink overview"),close)),
             h(MapView,{s,big:true,vehicles,explore:s.network?null:ui.explore,planner:s.network?null:ui.planner,size:{width:w,height:hgt-36}}),full?null:atlas.grips);
     }
     function PickKind({s}){
         const select=s.pickMode||0;
         return h("div",{className:"cd-pick-kind"},
-            [["All","pin"],["Buildings & stations","building"],["Roads","overview"]].map(([name,glyph],id)=>
-                button("Pick "+name.toLowerCase(),action("pickMode",id),h(React.Fragment,null,
+            [[L("All"),"pin"],[L("Buildings & stations"),"building"],[L("Roads"),"overview"]].map(([name,glyph],id)=>
+                button(L("Pick {0}",column<0?name.toLowerCase():name),action("pickMode",id),h(React.Fragment,null,
                     icon(glyph,16,select===id?blue:"#44586b"),name),
                     "cd-kind"+(select===id?" cd-kind-on":""),{key:id,"aria-pressed":select===id})));
     }
     function Fields({s,find}) {
         const field=i=>{
-            const name=i?s.end:s.start, label=i?"destination":"starting point", active=s.picking===i;
+            const name=i?s.end:s.start, label=i?L("destination"):L("starting point"), active=s.picking===i;
             return h("div",{className:"cd-field-row"},
                 icon((i?s.destinationKind:s.originKind)==="station"?"Transit":(i?s.destinationKind:s.originKind)?"building":i?"pin":"origin",
                     22,i?"#d63b32":"#465665"),
-                button("Pick "+label+" on the city",action("pick",i),
-                    h("span",{className:"cd-clip"},active?(i?"Pick destination":"Pick start"):
-                        name || (i?"Choose destination":"Choose starting point")),
+                button(L("Pick {0} on the city",label),action("pick",i),
+                    h("span",{className:"cd-clip"},active?(i?L("Pick destination"):L("Pick start")):
+                        name || (i?L("Choose destination"):L("Choose starting point"))),
                     "cd-field"+(active?" cd-picking":"")+(!name?" cd-empty":"")),
-                button("Look up "+label,()=>find(i),icon("search",18,blue),"cd-micro"),
-                button("Use selected object as "+label,action("selected",i),icon("locate",19,blue),"cd-micro"));
+                button(L("Look up {0}",label),()=>find(i),icon("search",18,blue),"cd-micro"),
+                button(L("Use selected object as {0}",label),action("selected",i),icon("locate",19,blue),"cd-micro"));
         };
         return h("div",{className:"cd-fields"},
             h("div",{className:"cd-field-stack"},field(0),h("div",{className:"cd-dots"},"· · ·"),field(1)),
-            round("swap","Reverse trip",action("swap")));
+            round("swap",L("Reverse trip"),action("swap")));
     }
     function Theory({s,r,compact=false}){
         if(!s.theoretical&&!s.loadingTheory&&!s.canCompare)return null;
         const active=s.theoretical&&r,transit=s.mode===1;
         if(compact)return active?h("div",{className:"cd-ideal-note"},
-            icon("theory",16,"#086961"),"Theoretical · "+timeText(r.seconds)+" · "+
-                (transit?"No traffic or waiting":"No traffic")):null;
-        const label=s.loadingTheory?"Cancel theoretical search":active?"Show normal routes":"Theoretical best route";
-        const sub=s.loadingTheory?transit?"Checking stops and walking links…":"Checking clear roads…":
-            active?"Usual estimate "+timeText(r.normalSeconds)+(transit?" · "+spanTime(r.normalWait)+" wait":""):
-            transit?"Ignore traffic and waiting at stops":"Ignore traffic and keep speed limits";
+            icon("theory",16,"#086961"),L("Theoretical · ")+timeText(r.seconds)+" · "+
+                (transit?L("No traffic or waiting"):L("No traffic"))):null;
+        const label=s.loadingTheory?L("Cancel theoretical search"):active?L("Show normal routes"):L("Theoretical best route");
+        const sub=s.loadingTheory?transit?L("Checking stops and walking links…"):L("Checking clear roads…"):
+            active?L("Usual estimate ")+timeText(r.normalSeconds)+(transit?" · "+L("{0} wait",spanTime(r.normalWait)):""):
+            transit?L("Ignore traffic and waiting at stops"):L("Ignore traffic and keep speed limits");
         return button(label,action("theory",active||s.loadingTheory?0:1),h(React.Fragment,null,
             icon("theory",21,"#086961"),
             h("div",{className:"cd-grow"},
-                h("b",null,"Theoretical best route"),
+                h("b",null,L("Theoretical best route")),
                 txt(sub,"cd-ideal-caption")),
-            active||s.loadingTheory?h("span",{className:"cd-ideal-back"},active?"Back":"Cancel"):
+            active||s.loadingTheory?h("span",{className:"cd-ideal-back"},active?L("Back"):L("Cancel")):
                 icon("next",18,"#086961")),
             "cd-ideal"+(active?" cd-ideal-active":""),{"aria-pressed":!!active,title:label});
     }
@@ -2831,39 +2842,39 @@ export default function register(registry) {
         if(!s.canExpand||s.busy)return null;
         const count=s.routes.length;
         const exhausted=s.searchedMore && s.extraCount===0;
-        const label=s.loadingMore?"Searching…":exhausted?"No other routes":s.expanded?"Fewer routes":"More routes";
+        const label=s.loadingMore?L("Searching…"):exhausted?L("No other routes"):s.expanded?L("Fewer routes"):L("More routes");
         return h("div",{className:"cd-options"},
-            h("b",null,count===1?"1 route":count+" routes"),
+            h("b",null,count===1?L("1 route"):L("{0} routes",count)),
             button(label,action("more",s.expanded?0:1),h(React.Fragment,null,
                 icon(s.expanded||exhausted?"min":"plus",16,blue),label),"cd-text cd-tint",
                 {disabled:s.loadingMore||exhausted,"aria-expanded":!!s.expanded,
-                    title:s.expanded?"Show the first choices and keep the selected route":"Check more paths between these pins"}));
+                    title:s.expanded?L("Show the first choices and keep the selected route"):L("Check more paths between these pins")}));
     }
     function SimulationTime({seconds,normal}) {
         if(!(seconds>0))return null;
-        return h("div",{className:"cd-simulation",title:"The main estimate uses posted speeds. Simulation shows elapsed trip time at 60 ticks per second, independent of playback speed or FPS."},
+        return h("div",{className:"cd-simulation",title:L("The main estimate uses posted speeds. Simulation shows elapsed trip time at 60 ticks per second, independent of playback speed or FPS.")},
             icon("clock",15,"#516575"),
-            h("span",null,"Simulation "+timeText(seconds)+elapsedText(seconds,normal)));
+            h("span",null,L("Simulation ")+timeText(seconds)+elapsedText(seconds,normal)));
     }
     function RouteCards({s,select}) {
         return h("div",{className:"cd-routes"},s.routes.map((r,i)=>{
             const on=i===s.choice, ob=s.mode===4;
-            const title=r.services.length?r.services.join("  →  "):r.via?"via "+r.via:"Route "+(i+1);
+            const title=r.services.length?r.services.join("  →  "):r.via?L("via {0}",r.via):L("Route ")+(i+1);
             const shortest=s.routes.every(a=>r.seconds<=a.seconds);
-            const info=ob?(r.gap?"Partial path":"Remaining path"):r.services.length?
-                (r.services.length===1?"Direct service":r.services.length===2?"1 transfer":(r.services.length-1)+" transfers"):
-                s.mode===0 && s.theoretical && r.seconds>0?Math.round(3.6*r.meters/r.seconds)+" km/h average":
-                s.mode===0 && s.traffic && r.delayed>15?distanceText(r.delayed)+(s.trafficLayer===2?" high volume":" slow"):
-                s.routes.length>1 && shortest?"Fastest estimate":
-                s.mode===0?"Driving":s.mode===2?"On foot":"Cycling";
-            return button("Choose "+title,()=>select(i),
+            const info=ob?(r.gap?L("Partial path"):L("Remaining path")):r.services.length?
+                (r.services.length===1?L("Direct service"):r.services.length===2?L("1 transfer"):L("{0} transfers",r.services.length-1)):
+                s.mode===0 && s.theoretical && r.seconds>0?L("{0} km/h average",Math.round(3.6*r.meters/r.seconds)):
+                s.mode===0 && s.traffic && r.delayed>15?L(s.trafficLayer===2?"{0} high volume":"{0} slow",distanceText(r.delayed)):
+                s.routes.length>1 && shortest?L("Fastest estimate"):
+                s.mode===0?L("Driving"):s.mode===2?L("On foot"):L("Cycling");
+            return button(L("Choose {0}",title),()=>select(i),
                 h(React.Fragment,null,
                     h("div",{className:"cd-radio"+(on?" cd-radio-on":"")},on?h("div",null):null),
                     h("div",{className:"cd-grow"},
                         h("div",{className:"cd-label cd-clip"},title),
                         h("div",{className:"cd-sub"},info)),
                     h("div",{className:"cd-end"},
-                        h("div",{className:"cd-time"+(shortest&&!ob?" cd-best":"")},ob?"Live":timeText(r.seconds)),
+                        h("div",{className:"cd-time"+(shortest&&!ob?" cd-best":"")},ob?L("Live"):timeText(r.seconds)),
                         h("div",{className:"cd-sub"},distanceText(r.meters)))),
                 "cd-route"+(on?" cd-current":""),{key:i,"aria-pressed":on});
         }));
@@ -2876,13 +2887,13 @@ export default function register(registry) {
         const first=current*size,end=Math.min(first+size,total);
         return h("div",{className:"cd-steps"},
             total>size?h("div",{className:"cd-paging"},
-                button("Previous directions",()=>go(Math.max(0,current-1)),icon("prev",17,blue),"cd-round",{disabled:!first}),
-                h("span",null,"Steps "+(first+1)+"–"+end+" of "+total),
-                button("More directions",()=>go(current+1),icon("next",17,blue),"cd-round",{disabled:end>=total})):null,
+                button(L("Previous directions"),()=>go(Math.max(0,current-1)),icon("prev",17,blue),"cd-round",{disabled:!first}),
+                h("span",null,L("Steps {0}–{1} of {2}",first+1,end,total)),
+                button(L("More directions"),()=>go(current+1),icon("next",17,blue),"cd-round",{disabled:end>=total})):null,
             route.steps.slice(first,end).map((d,i)=>
-            button(d.text,action("step",i+first),h(React.Fragment,null,
+            button(stepText(d),action("step",i+first),h(React.Fragment,null,
                 icon(d.kind,22,d.kind==="arrive"?"#d53a31":ink),
-                h("span",{className:"cd-steptext"},d.text),
+                h("span",{className:"cd-steptext"},stepText(d)),
                 h("span",{className:"cd-sub"},d.meters>0?distanceText(d.meters):"")),
                 "cd-step",{key:i+first,disabled:s.mode===4})));
     }
@@ -2891,12 +2902,12 @@ export default function register(registry) {
         const label=(key,spot,node,cls)=>spot?h("div",{key,className:"cd-float "+cls,
             style:{left:spot[0]+"%",top:spot[1]+"%"}},node):null;
         const tags=r && !s.preview && s.picking<0 && pos.tags ? s.routes.map((route,i)=>{
-            const on=i===s.choice, value=s.mode===4?distanceText(route.meters):(s.theoretical?"Ideal · ":"")+timeText(route.seconds);
+            const on=i===s.choice, value=s.mode===4?distanceText(route.meters):(s.theoretical?L("Ideal · "):"")+timeText(route.seconds);
             const content=h(React.Fragment,null,icon(s.mode===4?"compass":modes[s.mode],18,on?light:ink),
                 h("span",null,value));
             const css="cd-bubble"+(on?" cd-bubble-on":"");
             return label("t"+i,pos.tags[i],on?h("div",{className:css},content):
-                button("Choose "+value+" route",action("route",i),content,css),"cd-tag");
+                button(L("Choose {0} route",value),action("route",i),content,css),"cd-tag");
         }):null;
         const focus=pos.stopLabel;
         return h(React.Fragment,null,tags,
@@ -2918,24 +2929,24 @@ export default function register(registry) {
         const header=h("div",{className:"cd-green",...ui.frame.header},
                 icon(ride?ride.walking?"Walk":ride.line.type:inspect?d.kind:next.kind,46,light),
                 h("div",{className:"cd-grow"},
-                    h("div",{className:"cd-count"},s.theoretical?"Ideal · ":"",ride?distanceText(ride.distance):last?"Arrived":inspect?"Step "+(i+1):distanceText(toNext)),
-                    h("div",{className:"cd-turn"},ride?ride.title:inspect?d.text:next.text)),
-                ui.frame.resetButton,button("Back to routes",action("exit"),icon("close",23,light),"cd-round cd-glass"));
+                    h("div",{className:"cd-count"},s.theoretical?L("Ideal · "):"",ride?distanceText(ride.distance):last?L("Arrived"):inspect?L("Step {0}",i+1):distanceText(toNext)),
+                    h("div",{className:"cd-turn"},ride?ride.title:inspect?stepText(d):stepText(next))),
+                ui.frame.resetButton,button(L("Back to routes"),action("exit"),icon("close",23,light),"cd-round cd-glass"));
         const content=h(React.Fragment,null,
             h("div",{className:"cd-now"},
                 ride?h("div",{className:"cd-grow cd-advice"},serviceBadge(ride.line,ride.walking),txt(ride.summary)):
-                    txt(last?"End of preview":inspect?"In "+distanceText(toNext)+" · "+next.text:d.text),
-                button(overview?"Hide overview":"Show overview",()=>toggle(!overview),icon("overview",20,light),"cd-round cd-glass")),
+                    txt(last?L("End of preview"):inspect?L("In {0}",distanceText(toNext))+" · "+stepText(next):stepText(d)),
+                button(overview?L("Hide overview"):L("Show overview"),()=>toggle(!overview),icon("overview",20,light),"cd-round cd-glass")),
             overview?h(MapView,{s,big:false,toggle:()=>toggle(false),progress:m.cursor,guiding:true,size:ui.inline}):null,
             h("div",{className:"cd-play-row"},
-                button("Previous step",action("step",i-1),icon("prev"),"cd-round",{disabled:i===0}),
-                button(s.playing?"Pause preview":"Play preview",action("play"),
+                button(L("Previous step"),action("step",i-1),icon("prev"),"cd-round",{disabled:i===0}),
+                button(s.playing?L("Pause preview"):L("Play preview"),action("play"),
                     icon(s.playing?"pause":"play",20,light),"cd-round cd-solid"),
-                button("Next step",action("step",i+1),icon("next"),"cd-round",{disabled:last}),
+                button(L("Next step"),action("step",i+1),icon("next"),"cd-round",{disabled:last}),
                 h("div",{className:"cd-grow"},
-                    h("div",{className:"cd-label"},distanceText(remaining)+" left"),
-                    h("div",{className:"cd-sub"},"Preview · "+(i+1)+" of "+r.steps.length)),
-                button("Exit preview",action("exit"),"Exit","cd-text")),
+                    h("div",{className:"cd-label"},L("{0} left",distanceText(remaining))),
+                    h("div",{className:"cd-sub"},L("Preview · ")+(i+1)+L(" of ")+r.steps.length)),
+                button(L("Exit preview"),action("exit"),L("Exit"),"cd-text")),
             h("div",{className:"cd-bar"},h("div",{style:{width:(100*(1-remaining/Math.max(1,r.length)))+"%"}})));
         return h(Panel,{ui,header,content,page:"guide",cls:r.transit?" cd-transit cd-it-guide":""});
     }
@@ -2953,20 +2964,20 @@ export default function register(registry) {
         },[text]);
         return h("div",{className:"cd-find"},
             h("div",{className:"cd-searchrow"},icon("search",21),
-                h("input",{type:"text",value:text,placeholder:"Street, address, building or station",maxLength:80,autoFocus:true,
-                    "aria-label":"Street, address or place",onChange:e=>setText(e.target.value),onKeyDown:e=>{
+                h("input",{type:"text",value:text,placeholder:L("Street, address, building or station"),maxLength:80,autoFocus:true,
+                    "aria-label":L("Street, address or place"),onChange:e=>setText(e.target.value),onKeyDown:e=>{
                         e.stopPropagation();
                         if(e.key==="Escape")done();
                         if(e.key==="Enter" && list.length && reply.complete)choose(list[0]);
                     }}),
-                round("close","Cancel street search",done)),
-            h("div",{className:"cd-hint"},slot?"Choose a destination":"Choose a starting point"),
-            list.map(entry=>button("Choose "+entry.name,()=>choose(entry),
+                round("close",L("Cancel street search"),done)),
+            h("div",{className:"cd-hint"},slot?L("Choose a destination"):L("Choose a starting point")),
+            list.map(entry=>button(L("Choose {0}",entry.name),()=>choose(entry),
                 h(React.Fragment,null,icon(entry.detail==="Street"?"overview":entry.detail?.startsWith("Station")?"Transit":"building",20,blue),
                     h("div",{className:"cd-grow"},h("span",{className:"cd-clip"},entry.name),
-                        h("span",{className:"cd-sub cd-clip"},entry.detail))),"cd-street",{key:entry.id})),
-            !matches||!reply.complete?h("div",{className:"cd-hint"},"Looking up places…"):
-                !list.length?h("div",{className:"cd-hint"},"No matches. Try a street name or a number followed by the street."):null);
+                        h("span",{className:"cd-sub cd-clip"},placeDetail(entry.detail)))),"cd-street",{key:entry.id})),
+            !matches||!reply.complete?h("div",{className:"cd-hint"},L("Looking up places…")):
+                !list.length?h("div",{className:"cd-hint"},L("No matches. Try a street name or a number followed by the street.")):null);
     }
 
     // Transit uses the same city pins, camera and map as the other modes.
@@ -2978,13 +2989,13 @@ export default function register(registry) {
             style:{backgroundColor:bg,color:fg}},icon(line.type,compact?17:19,fg),iconOnly?null:txt(text));
     }
     const serviceHeading=line=>h("span",{className:"cd-line-name",title:serviceText(line)},serviceText(line));
-    function pageTurn(index,total,set,label="Page"){
+    function pageTurn(index,total,set,label=L("Page")){
         if(total<2)return null;
         const i=Math.min(index,total-1);
         return h("div",{className:"cd-paging cd-it-pages"},
-            button("Previous "+label,()=>set(i-1),icon("prev",17,blue),"cd-round",{disabled:i<1}),
-            h("span",null,label+" "+(i+1)+" of "+total),
-            button("Next "+label,()=>set(i+1),icon("next",17,blue),"cd-round",{disabled:i+1>=total}));
+            button(L("Previous ")+label,()=>set(i-1),icon("prev",17,blue),"cd-round",{disabled:i<1}),
+            h("span",null,label+" "+(i+1)+L(" of ")+total),
+            button(L("Next ")+label,()=>set(i+1),icon("next",17,blue),"cd-round",{disabled:i+1>=total}));
     }
     function MiniTabs({options,current,choose}) {
         return h("div",{className:"cd-it-tabs"},options.map((title,i)=>button(title,()=>choose(i),title,
@@ -3012,21 +3023,21 @@ export default function register(registry) {
         const chosen=vehicles.find(v=>v.id===s.shownVehicle);
         if(data.id!==line.id||!data.routes)return null;
         const shape=data.routes[0];
-        const usage=fleetData.capacity>0?" · "+fleetData.riders+" / "+fleetData.capacity+" aboard":"";
-        const legend=vehicles.length?vehicles.length+" in service"+usage:serviceIssue(line)||"No vehicles in service";
+        const usage=fleetData.capacity>0?" · "+L("{0} / {1} aboard",fleetData.riders,fleetData.capacity):"";
+        const legend=vehicles.length?L("{0} in service",vehicles.length)+usage:serviceIssue(line)||L("No vehicles in service");
         return h("div",{className:"cd-line-map"},
             h("div",{className:"cd-it-between"},
-                txt(distanceText(shape.meters)+(shape.gap?" partial line":" line")+" · "+legend,"cd-it-small"),
-                button("Fit line in city",action("fitLine"),h(React.Fragment,null,icon("locate",17,blue),"Fit line"),"cd-text")),
+                txt(L(shape.gap?"{0} partial line":"{0} line",distanceText(shape.meters))+" · "+legend,"cd-it-small"),
+                button(L("Fit line in city"),action("fitLine"),h(React.Fragment,null,icon("locate",17,blue),L("Fit line")),"cd-text")),
             h(TrafficPicker,{s}),
             ui.lineBig===line.id?null:h(MapView,{s:data,big:false,toggle:()=>ui.expandLine(line.id),vehicles,size:ui.inline}),
             chosen?h("div",{className:"cd-it-between cd-vehicle-info"},
-                icon(line.type,18,blue),txt((chosen.boarding?"Boarding at ":"Next · ")+(chosen.next||"Stop unavailable"),"cd-it-bold"),
-                txt(chosen.seats>0?chosen.onboard+" / "+chosen.seats:"In service","cd-it-side"),
-                button("Recenter on vehicle",action("showVehicle",chosen.id),icon("locate",18,blue),"cd-round"),
-                round("close","Clear vehicle",action("showVehicle",0))):
+                icon(line.type,18,blue),txt(chosen.boarding?L("Boarding at {0}",chosen.next||L("Stop unavailable")):L("Next · ")+(chosen.next||L("Stop unavailable")),"cd-it-bold"),
+                txt(chosen.seats>0?chosen.onboard+" / "+chosen.seats:L("In service"),"cd-it-side"),
+                button(L("Recenter on vehicle"),action("showVehicle",chosen.id),icon("locate",18,blue),"cd-round"),
+                round("close",L("Clear vehicle"),action("showVehicle",0))):
                 vehicles.length?h("div",{className:"cd-it-small cd-line-key"},
-                    icon("compass",15,blue),"Choose a vehicle · orange means full"):null);
+                    icon("compass",15,blue),L("Choose a vehicle · orange means full")):null);
     }
     function NetworkSummary({lines}) {
         let vehicles=0,riders=0,waiting=0,known=false;
@@ -3036,7 +3047,7 @@ export default function register(registry) {
             for(const stop of item.stops)if(stop.waiting>=0){known=true;waiting+=stop.waiting;}
         }
         return h("div",{className:"cd-network-summary"},[
-            [lines.length,lines.length===1?"Line":"Lines"],[vehicles,"Vehicles"],[riders,"On board"],[known?waiting:"—","Waiting"]
+            [lines.length,lines.length===1?L("Line"):L("Lines")],[vehicles,L("Vehicles")],[riders,L("On board")],[known?waiting:"—",L("Waiting")]
         ].map(([n,title])=>h("div",{key:title},h("b",null,n),h("span",{className:"cd-it-small"},title))));
     }
     function TransitDirectory({s,small=false,ui}) {
@@ -3077,54 +3088,54 @@ export default function register(registry) {
         }
         const row=({line,stop})=>{
             if(!stop){
-                const status=serviceIssue(line)||(line.interval>0?"Every "+timeText(line.interval):line.vehicles+" vehicles");
-                return button("Open "+serviceText(line)+" stops",()=>selectLine(line.id),h(React.Fragment,null,
+                const status=serviceIssue(line)||(line.interval>0?L("Every {0}",timeText(line.interval)):L("{0} vehicles",line.vehicles));
+                return button(L("Open {0} stops",serviceText(line)),()=>selectLine(line.id),h(React.Fragment,null,
                     serviceBadge(line,true,true),h("div",{className:"cd-grow"},
-                        serviceHeading(line),txt(line.stops+" stops · "+line.schedule+" · "+fareText(line.fare),"cd-it-small")),
+                        serviceHeading(line),txt(stopCount(line,line.stops)+" · "+serviceHours(line)+" · "+fareText(line.fare),"cd-it-small")),
                     txt(status,"cd-it-side"),icon("next",15,blue)),"cd-it-row cd-it-line",{key:line.id});
             }
-            const extra=!stop.active?" · Inactive":stop.waiting>=0?" · "+stop.waiting+" waiting":"";
-            const context=active?"Stop "+stop.number+" · "+distanceText(stop.distance)+" away"+extra:view===2?
-                stop.waiting+" waiting · "+serviceText(line)+" · "+distanceText(stop.distance)+" away":
-                serviceText(line)+" · "+distanceText(stop.distance)+" away"+extra;
+            const extra=!stop.active?L(" · Inactive"):stop.waiting>=0?" · "+L("{0} waiting",stop.waiting):"";
+            const context=active?L("Stop ")+stop.number+" · "+L("{0} away",distanceText(stop.distance))+extra:view===2?
+                L("{0} waiting",stop.waiting)+" · "+serviceText(line)+" · "+L("{0} away",distanceText(stop.distance)):
+                serviceText(line)+" · "+L("{0} away",distanceText(stop.distance))+extra;
             return h("div",{className:"cd-it-row"+(s.focusedStop===stop.id?" cd-stop-picked":""),key:stop.id},
-                button("Use "+stop.name+" on "+serviceText(line),action("useStop",stop.id),
+                button(L("Use {0} on {1}",stop.name,serviceText(line)),action("useStop",stop.id),
                     h(React.Fragment,null,active?h("span",{className:"cd-stop-n"},stop.number):serviceBadge(line,true,true),
                         h("div",{className:"cd-grow"},txt(stop.name,"cd-it-bold"),
                             txt(context,"cd-it-small cd-stop-context"))),"cd-it-take"),
-                clockButton(stop),button("Locate "+stop.name,action("locateStop",stop.id),icon("locate",19,blue),"cd-round"));
+                clockButton(stop),button(L("Locate {0}",stop.name),action("locateStop",stop.id),icon("locate",19,blue),"cd-round"));
         };
-        const empty=!data.items?"Loading services…":!lines.length?"This city has no passenger lines yet.":
-            q.trim()?"No matching stops or lines.":view===2?"No queue data available.":"No active stops available.";
+        const empty=!data.items?L("Loading services…"):!lines.length?L("This city has no passenger lines yet."):
+            q.trim()?L("No matching stops or lines."):view===2?L("No queue data available."):L("No active stops available.");
         if(s.station>0&&!small)return h(Station,{s,slot,key:s.station});
         if(small)return h("div",{className:"cd-near"},
             lines.length?h(NetworkSummary,{lines}):null,
-            h("div",{className:"cd-it-between"},h("span",{className:"cd-it-bold"},data.nearOrigin?"Stops near your start":"Stops near map centre"),
-                button("Browse stops and lines",action("browse",slot),"All stops & lines","cd-text")),
+            h("div",{className:"cd-it-between"},h("span",{className:"cd-it-bold"},data.nearOrigin?L("Stops near your start"):L("Stops near map centre")),
+                button(L("Browse stops and lines"),action("browse",slot),L("All stops & lines"),"cd-text")),
             rows.length?rows.slice(0,size).map(row):h("div",{className:"cd-hint"},empty));
         return h("div",{className:"cd-directory"},
             h("div",{className:"cd-it-between"},
-                button("Return to trip",action("back"),h(React.Fragment,null,icon("prev",17,blue),"Trip"),"cd-text"),
-                h(MiniTabs,{options:["Set start","Set destination"],current:slot,choose:i=>{send("browse",i);go(0);}})),
+                button(L("Return to trip"),action("back"),h(React.Fragment,null,icon("prev",17,blue),L("Trip")),"cd-text"),
+                h(MiniTabs,{options:[L("Set start"),L("Set destination")],current:slot,choose:i=>{send("browse",i);go(0);}})),
             h("div",{className:"cd-searchrow"},icon("search",21),
                 h("input",{type:"text",value:q,maxLength:80,
-                    "aria-label":"Find stops and lines",onChange:e=>{query(e.target.value);go(0);},
+                    "aria-label":L("Find stops and lines"),onChange:e=>{query(e.target.value);go(0);},
                     onKeyDown:e=>{e.stopPropagation();if(e.key==="Escape")send("back");}}),
-                q?round("close","Clear stop search",()=>{query("");go(0);}):
-                    h("span",{className:"cd-it-placeholder"},active?"Find a stop on this line":"Stop, line or service type")),
+                q?round("close",L("Clear stop search"),()=>{query("");go(0);}):
+                    h("span",{className:"cd-it-placeholder"},active?L("Find a stop on this line"):L("Stop, line or service type"))),
             active?h("div",{className:"cd-it-active-line"},
-                h("div",{className:"cd-it-between"},button("Return to lines",()=>list(1),icon("prev",18,blue),"cd-round"),
+                h("div",{className:"cd-it-between"},button(L("Return to lines"),()=>list(1),icon("prev",18,blue),"cd-round"),
                     serviceBadge(active.line,false,true),h("div",{className:"cd-grow cd-line-title"},serviceHeading(active.line))),
                 h("div",{className:"cd-it-small"},[serviceIssue(active.line),serviceHours(active.line),
-                    active.line.stops+" stops",active.line.vehicles+" vehicles",fareText(active.line.fare)].filter(Boolean).join(" · "))):
-                h(MiniTabs,{options:[data.nearOrigin?"Near start":"Near map centre","Lines ("+lines.length+")","Busiest"],current:view,choose:list}),
+                    stopCount(active.line,active.line.stops),L("{0} vehicles",active.line.vehicles),fareText(active.line.fare)].filter(Boolean).join(" · "))):
+                h(MiniTabs,{options:[data.nearOrigin?L("Near start"):L("Near map centre"),L("Lines (")+lines.length+")",L("Busiest")],current:view,choose:list}),
             active?h(ServiceMap,{s,line:active.line,key,ui}):null,
-            s.notice?h("div",{className:"cd-note"},s.notice):null,
-            h("div",{className:"cd-it-small cd-it-inset"},view===1&&!active?"Choose a line to see its map, vehicles and stops":
-                view===2&&!active?"Largest queues first · clock for departures":
-                slot===0?"Choose a start · clock for departures":"Choose a destination · clock for departures"),
+            notice(s.notice)?h("div",{className:"cd-note"},notice(s.notice)):null,
+            h("div",{className:"cd-it-small cd-it-inset"},view===1&&!active?L("Choose a line to see its map, vehicles and stops"):
+                view===2&&!active?L("Largest queues first · clock for departures"):
+                slot===0?L("Choose a start · clock for departures"):L("Choose a destination · clock for departures")),
             rows.length?rows.slice(begin,begin+size).map(row):h("div",{className:"cd-hint"},empty),
-            pageTurn(current,total,go,"Results"));
+            pageTurn(current,total,go,L("Results")));
     }
 
     function ServiceChain({rides,unit,available,duration}) {
@@ -3172,81 +3183,84 @@ export default function register(registry) {
         const least=Math.min(...s.routes.map(r=>moving(r.transit)));
         const choose=i=>{setSort(i);const first=sorted(i)[0];if(first!==s.choice)send("route",first);};
         return h("div",{className:"cd-connections"},
-            order.length>1?h(MiniTabs,{options:[direct?"Direct first":"Fastest","Less walking","Transfers","Fare","In motion"],current:sort,choose}):
-                s.theoretical?null:h("div",{className:"cd-it-label"},"Transit journey · includes waiting"),
-            !s.theoretical&&sort===4?h("div",{className:"cd-sort-note"},"Sorted by walking + riding time. Totals include waiting."):null,
+            order.length>1?h(MiniTabs,{options:[direct?L("Direct first"):L("Fastest"),L("Less walking"),L("Transfers"),L("Fare"),L("In motion")],current:sort,choose}):
+                s.theoretical?null:h("div",{className:"cd-it-label"},L("Transit journey · includes waiting")),
+            !s.theoretical&&sort===4?h("div",{className:"cd-sort-note"},L("Sorted by walking + riding time. Totals include waiting.")):null,
             order.map(i=>{
                 const r=s.routes[i],t=r.transit,selected=i===s.choice;
                 const rides=t.legs.filter(leg=>leg.line);
                 const from=rides[0]?.from||s.start;
-                const walk=t.walkMeters>0?distanceText(t.walkMeters)+" walk":"At the stop";
+                const walk=t.walkMeters>0?L("{0} walk",distanceText(t.walkMeters)):L("At the stop");
                 const sub=transferText(t.transfers)+" · "+walk+" · "+fareText(t.fare);
                 const dark=selected?" cd-current":"";
                 const short=moving(t)===least&&r.seconds>fastest;
-                const summary=rides.map(leg=>serviceText(leg.line)).join(" then ");
+                const summary=rides.map(leg=>serviceText(leg.line)).join(L(" then "));
                 return h("div",{key:i,className:"cd-trip-option"+dark},
-                    button("Select journey "+(i+1)+" via "+summary,()=>{if(selected)open();else send("route",i);},
+                    button(L("Select journey {0} via {1}",i+1,summary),()=>{if(selected)open();else send("route",i);},
                         h(React.Fragment,null,h("div",{className:"cd-it-between"},
                             h(ServiceChain,{rides,unit,available:width,duration:r.seconds}),
                             h("span",{className:"cd-time"+(r.seconds===fastest?" cd-best":"")},timeText(r.seconds))),
                         txt(sub,"cd-it-bold cd-it-trip-sub"),
                         h("span",{className:"cd-it-small cd-clip cd-route-times"},
-                            h("span",{className:short||sort===4&&moving(t)===least?"cd-moving-best":""},spanTime(moving(t))+" in motion"),
-                            " · "+spanTime(t.waitSeconds)+" wait"),
-                        txt("Board at "+from,"cd-it-small")),
+                            h("span",{className:short||sort===4&&moving(t)===least?"cd-moving-best":""},L("{0} in motion",spanTime(moving(t)))),
+                            " · "+L("{0} wait",spanTime(t.waitSeconds))),
+                        txt(L("Board at {0}",from),"cd-it-small")),
                         "cd-it-select",{"aria-pressed":selected}),
-                    button("View journey "+(i+1),()=>{if(!selected)send("route",i);open();},
+                    button(L("View journey {0}",i+1),()=>{if(!selected)send("route",i);open();},
                         icon("next",20,blue),"cd-it-open"));
             }));
     }
+    function compactTimeForBar(value){
+        return locale==="de"||locale==="zh-TW"?compactTime(value):value;
+    }
     function TimeBreakdown({trip}) {
-        const sections=[["Walk",trip.walkSeconds,"#4285e6"],["Wait",trip.waitSeconds,"#e7a230"],["Ride",trip.rideSeconds,"#118677"]];
+        const sections=[[L("Walk"),trip.walkSeconds,"#4285e6"],[L("Wait"),trip.waitSeconds,"#e7a230"],[L("Ride"),trip.rideSeconds,"#118677"]];
         return h("div",{className:"cd-costs"},
             h("div",{className:"cd-split"},sections.map(([label,seconds,color])=>
                 h("div",{key:label,style:{width:100*seconds/Math.max(1,trip.total)+"%",backgroundColor:color}}))),
             h("div",{className:"cd-it-between"},sections.map(([label,seconds,color])=>
                 h("div",{key:label,className:"cd-it-metric"},h("div",{style:{backgroundColor:color}}),
-                    h("span",null,label+" "),h("b",null,spanTime(seconds))))),
+                    h("span",null,label+" "),h("b",null,compactTimeForBar(spanTime(seconds)))))),
             trip.simulationSeconds>0?h(SimulationTime,{seconds:trip.simulationSeconds}):
                 h("div",{className:"cd-city-time"},cityTime(trip.total)));
     }
-    const clockButton=stop=>button("Departures at "+stop.name,action("departures",stop.id),icon("clock",18,blue),"cd-round");
+    const clockButton=stop=>button(L("Departures at {0}",stop.name),action("departures",stop.id),icon("clock",18,blue),"cd-round");
     function ServiceNow({line,stop,current,heading,available=true,planned=false}) {
         const stats=current||line,n=stats.vehicles;
         const q=current?.waiting??stop?.waiting;
-        const frequency=line.interval>0?"Every "+timeText(line.interval):"Interval unavailable";
+        const frequency=line.interval>0?L("Every {0}",timeText(line.interval)):L("Interval unavailable");
         const arrivals=line.active&&available&&current?.arrivals||[];
-        const moments=arrivals.map((x,i)=>i===0&&current.boardingNow?"Boarding":x<=0?"Due":timeText(x));
+        const moments=arrivals.map((x,i)=>i===0&&current.boardingNow?L("Boarding"):x<=0?L("Due"):timeText(x));
         const paired=arrivals.length>0&&current.departures?.length===arrivals.length;
         const extended=paired&&current.boardingNow&&current.departures[0]===0;
         const selected=planned&&paired&&current.plannedIndex>=0&&current.plannedIndex<arrivals.length?current.plannedIndex:-1;
         const row=(label,times,kind)=>h("div",{className:"cd-board-row "+kind},
             h("span",{className:"cd-board-name"},label),
-            times.map((value,i)=>h("span",{key:i,className:"cd-board-time"+(i===selected?" cd-planned":"")},value.replace(" hr","h").replace(" min","m"))));
-        const issue=!available?"Inactive stop":serviceIssue(line,n)||(current?.serving===0?"No active vehicles":"");
+            times.map((value,i)=>h("span",{key:i,className:"cd-board-time"+(i===selected?" cd-planned":"")},compactTime(value))));
+        const issue=!available?L("Inactive stop"):serviceIssue(line,n)||(current?.serving===0?L("No active vehicles"):"");
         const load=(name,riders,capacity)=>{
             if(!(capacity>0)||!(riders>=0))return null;
             const percent=Math.max(0,Math.min(100,Math.round(100*riders/capacity)));
             return h("div",{className:"cd-load"},
                 h("div",{className:"cd-load-track"},h("div",{style:{width:percent+"%",backgroundColor:percent>90?"#ba5835":"#21806e"}})),
                 h("span",{className:percent>90?"cd-limited":"cd-it-small"},name+"  "+riders+" / "+capacity+
-                    (riders>=capacity?" · Full":percent>90?" · Busy":"")));
+                    (riders>=capacity?L(" · Full"):percent>90?L(" · Busy"):"")));
         };
         return h("div",{className:"cd-live-service"},
             h("div",{className:"cd-it-between"},h("b",null,heading),
                 h("span",{className:issue?"cd-limited":"cd-it-small"},issue||frequency)),
             paired?h("div",{className:"cd-live-board"},
-                selected>=0?row("From now",moments.map((_,i)=>i===selected?"Planned":["1st","2nd","3rd"][i]),"cd-board-order"):null,
-                row("Est. arrival",moments,"cd-arrivals"),
-                row("Est. departure",current.departures.map((t,i)=>t>0?spanTime(t):extended&&i===0?"Due":"Now"),"cd-next-departure"),
-                extended?h("div",{className:"cd-wait-note"},"Departure is due. Boarding is still in progress."):null):
+                selected>=0?row(L("From now"),moments.map((_,i)=>i===selected?L("Planned"):["1st","2nd","3rd"][i]),"cd-board-order"):null,
+                row(L("Est. arrival"),moments,"cd-arrivals"),
+                row(L("Est. departure"),current.departures.map((t,i)=>t>0?spanTime(t):extended&&i===0?L("Due"):L("Now")),"cd-next-departure"),
+                extended?h("div",{className:"cd-wait-note"},L("Departure is due. Boarding is still in progress.")):null):
                 h("div",{className:"cd-arrivals"},icon("clock",18,"#256354"),
-                    txt(moments.length?"Est. arrivals · "+moments.join(" · "):"Arrival times unavailable")),
+                    txt(moments.length?L("Est. arrivals · ")+moments.join(" · "):L("Arrival times unavailable"))),
             h("div",{className:"cd-it-between cd-it-small"},
-                h("span",null,q>=0?q+" waiting":"Queue unavailable"),
-                h("span",null,n+(n===1?" vehicle":" vehicles")+" on line")),
-            arrivals.length?load(current.boardingNow?"Boarding now":"Next vehicle",current.nextRiders,current.nextCapacity):null,
-            load("Whole line",stats.riders,stats.capacity));
+                h("span",null,q>=0?L("{0} waiting",q):L("Queue unavailable")),
+                h("span",null,L(n===1?"{0} vehicle on line":"{0} vehicles on line",n))),
+            arrivals.length?load(current.boardingNow?L("Boarding now"):L("Next vehicle"),current.nextRiders,current.nextCapacity):null,
+            load(L("Whole line"),stats.riders,stats.capacity));
     }
     function Station({s,slot=-1}) {
         const data=read(api.useValue(departures));
@@ -3254,82 +3268,82 @@ export default function register(registry) {
         const {line,stop,live,next,others=[]}=data;
         const size=4,pages=Math.ceil(others.length/size),current=Math.max(0,Math.min(pages-1,page));
         const head=slot<0?null:h("div",{className:"cd-it-between"},
-            button("Return to stops",action("departures",0),h(React.Fragment,null,icon("prev",18,blue),"Stops"),"cd-text"),
-            h("b",null,"Stop departures"));
+            button(L("Return to stops"),action("departures",0),h(React.Fragment,null,icon("prev",18,blue),L("Stops")),"cd-text"),
+            h("b",null,L("Stop departures")));
         if(data.id!==s.station||data.removed||!line||!stop)return h("div",null,head,
-            h("div",{className:"cd-hint"},data.removed?"This stop has changed. Recalculate the trip.":"Checking this stop…"));
+            h("div",{className:"cd-hint"},data.removed?L("This stop has changed. Recalculate the trip."):L("Checking this stop…")));
         return h("div",{className:"cd-station"},head,
             h("div",{className:"cd-it-row cd-ride-head"},serviceBadge(line,false,true),
                 h("div",{className:"cd-grow"},txt(stop.name,"cd-it-bold"),
-                txt("Next · "+next,"cd-it-small")),
-                button("Locate "+stop.name,action("locateStop",stop.id),icon("locate",21,blue),"cd-round")),
+                txt(L("Next · ")+next,"cd-it-small")),
+                button(L("Locate {0}",stop.name),action("locateStop",stop.id),icon("locate",21,blue),"cd-round")),
             h("div",{className:"cd-it-small cd-platform-meta"},
-                serviceHeading(line),txt(line.type+" · "+serviceHours(line)+" · "+fareText(line.fare))),
-            h(ServiceNow,{line,stop,current:live,heading:"At this stop now",available:data.available}),
+                serviceHeading(line),txt(L(line.type)+" · "+serviceHours(line)+" · "+fareText(line.fare))),
+            h(ServiceNow,{line,stop,current:live,heading:L("At this stop now"),available:data.available}),
             slot>=0?h("div",{className:"cd-actions"},
-                button(slot===0?"Start here":"End here",action("useStop",stop.id),slot===0?"Start here":"End here","cd-action cd-solid"),
-                button("View in city",action("locateStop",stop.id),"View in city","cd-action cd-tint")):null,
-            s.notice?h("div",{className:"cd-note"},s.notice):null,
-            others.length?h("div",{className:"cd-it-between cd-it-seq-head"},h("b",null,"Other services"),
-                h("span",{className:"cd-it-small"},"Within 125 m")):null,
+                button(slot===0?L("Start here"):L("End here"),action("useStop",stop.id),slot===0?L("Start here"):L("End here"),"cd-action cd-solid"),
+                button(L("View in city"),action("locateStop",stop.id),L("View in city"),"cd-action cd-tint")):null,
+            notice(s.notice)?h("div",{className:"cd-note"},notice(s.notice)):null,
+            others.length?h("div",{className:"cd-it-between cd-it-seq-head"},h("b",null,L("Other services")),
+                h("span",{className:"cd-it-small"},L("Within 125 m"))):null,
             others.slice(current*size,(current+1)*size).map(other=>{
-                const status=other.available===false?"Inactive stop":serviceIssue(other.line);
-                return button("Departures for "+serviceText(other.line)+" at "+other.stop.name,action("departures",other.stop.id),
+                const status=other.available===false?L("Inactive stop"):serviceIssue(other.line);
+                return button(L("Departures for {0} at {1}",serviceText(other.line),other.stop.name),action("departures",other.stop.id),
                     h(React.Fragment,null,serviceBadge(other.line,true),
                         h("div",{className:"cd-grow"},txt(other.stop.name,"cd-it-bold"),
-                            txt(status||"Next · "+other.next,"cd-it-small")),
-                        txt(other.same?"Same stop":distanceText(other.distance),"cd-it-side"),icon("next",17,blue)),
+                            txt(status||L("Next · ")+other.next,"cd-it-small")),
+                        txt(other.same?L("Same stop"):distanceText(other.distance),"cd-it-side"),icon("next",17,blue)),
                     "cd-it-row cd-it-line",{key:other.stop.id});
             }),
-            pageTurn(current,pages,set,"Services"),
-            h("div",{className:"cd-hint"},others.length?"Nearby distances are straight-line estimates. Use a trip to check the walk.":"No other passenger services within 125 m."));
+            pageTurn(current,pages,set,L("Services")),
+            h("div",{className:"cd-hint"},others.length?L("Nearby distances are straight-line estimates. Use a trip to check the walk."):L("No other passenger services within 125 m.")));
     }
     function PlannedWait({leg}){
-        const source={boarding:"Boarding now",live:"Live estimate",interval:"Service interval",
-            average:"Stop average",frequency:"Typical wait",unknown:"No timing data"}[leg.waitBasis];
+        const source={boarding:L("Boarding now"),live:L("Live estimate"),interval:L("Service interval"),
+            average:L("Stop average"),frequency:L("Typical wait"),unknown:L("No timing data")}[leg.waitBasis];
         if(!source)return null;
         const arrival=leg.untilArrival;
         const wait=leg.wait;
         let note;
         if(arrival>=0){
-            if(wait<=0)note=leg.waitBasis==="boarding"&&!leg.readyIn?"Board now. Departure is due.":
-                "Due to leave as you reach the stop. This connection is tight.";
-            else if(arrival===0)note=(leg.readyIn>0?"Boarding when you reach the stop. Leaves "+spanTime(wait)+" later.":
-                "Boarding now. Leaves in "+spanTime(wait)+".");
-            else note=(leg.readyIn>0?"Arrives "+spanTime(arrival)+" after you":"Arrives in "+spanTime(arrival))+
-                (wait>arrival?" · "+spanTime(wait-arrival)+(wait-arrival>=60?" at the stop":" boarding"):"");
-        }else if(leg.waitBasis==="interval")note="Estimated from the last departure and the service interval.";
-        else if(leg.waitBasis==="average")note="Based on recent waits at this stop.";
-        else if(leg.waitBasis==="frequency")note="Half the service interval. No live departure could be matched.";
-        else note="No wait included. Departure time is unavailable.";
+            if(wait<=0)note=leg.waitBasis==="boarding"&&!leg.readyIn?L("Board now. Departure is due."):
+                L("Due to leave as you reach the stop. This connection is tight.");
+            else if(arrival===0)note=L(leg.readyIn>0?"Boarding when you reach the stop. Leaves {0} later.":
+                "Boarding now. Leaves in {0}.",spanTime(wait));
+            else note=L(leg.readyIn>0?"Arrives {0} after you":"Arrives in {0}",spanTime(arrival))+
+                (wait>arrival?" · "+L(wait-arrival>=60?"{0} at the stop":"{0} boarding",spanTime(wait-arrival)):"");
+        }else if(leg.waitBasis==="interval")note=L("Estimated from the last departure and the service interval.");
+        else if(leg.waitBasis==="average")note=L("Based on recent waits at this stop.");
+        else if(leg.waitBasis==="frequency")note=L("Half the service interval. No live departure could be matched.");
+        else note=L("No wait included. Departure time is unavailable.");
         return h("div",{className:"cd-plan-wait"},
-            h("div",{className:"cd-it-between"},h("b",null,(arrival>=0?"Wait at stop":"Planned wait")+
-                    (leg.waitBasis==="unknown"?"":" · "+(wait===0?"No wait":spanTime(wait)))),
+            h("div",{className:"cd-it-between"},h("b",null,(arrival>=0?L("Wait at stop"):L("Planned wait"))+
+                    (leg.waitBasis==="unknown"?"":" · "+(wait===0?L("No wait"):spanTime(wait)))),
                 h("span",null,source)),
-            leg.waitReason==="full"?h("div",{className:"cd-wait-note"},"The vehicle boarding now is full."):
+            leg.waitReason==="full"?h("div",{className:"cd-wait-note"},L("The vehicle boarding now is full.")):
                 leg.waitReason==="early"&&leg.readyIn>0?h("div",{className:"cd-wait-note"},
-                    "You reach the stop in "+spanTime(leg.readyIn)+", after an earlier departure."):null,
+                    L("You reach the stop in {0}, after an earlier departure.",spanTime(leg.readyIn))):null,
             h("div",{className:"cd-wait-note"},note));
     }
     function RideSpeeds({leg}){
         const speeds=leg.speeds;
         if(!speeds||!(speeds.limit>0&&speeds.peak>0&&leg.seconds>0))return null;
         const bus=leg.line.type==="Bus"||leg.line.type==="Trolleybus";
-        const label=bus?"Bus":leg.line.type==="Tram"?"Tram":"Train";
-        const vehicle=label.toLowerCase();
-        const basis={boarding:"Boarding now",expected:"Expected "+vehicle,fleet:"Fleet estimate",
-            line:"Line model",estimate:"Estimated "+vehicle}[speeds.basis]||"Fleet estimate";
+        const label=leg.line.type||"Train";
+        const vehicle=column<0?label.toLowerCase():L(label);
+        const basis={boarding:L("Boarding now"),expected:L("Expected {0}",vehicle),fleet:L("Fleet estimate"),
+            line:L("Line model"),estimate:L("Estimated {0}",vehicle)}[speeds.basis]||L("Fleet estimate");
         const stat=(label,value)=>h("div",{className:"cd-speed-stat"},
             h("span",null,label),h("b",null,value,h("span",null," km/h")));
         const average=Math.round(leg.meters*3.6/leg.seconds);
         return h("div",{className:"cd-ride-speeds"},
-            h("div",{className:"cd-it-between"},h("b",null,label+" speeds"),h("span",null,basis)),
+            h("div",{className:"cd-it-between"},h("b",null,L("{0} speeds",L(label))),h("span",null,basis)),
             h("div",{className:"cd-speed-stats"},
-                stat("Ride average",average),stat("Possible peak",speeds.peak),
-                stat(speeds.basis==="estimate"?"Assumed limit":label+" limit",speeds.limit)),
+                stat(L("Ride average"),average),stat(L("Possible peak"),speeds.peak),
+                stat(speeds.basis==="estimate"?L("Assumed limit"):L("{0} limit",L(label)),speeds.limit)),
             h("div",{className:"cd-speed-note"},
-                speeds.assumedRates?"Acceleration and braking are estimated.":"Includes acceleration and braking.",
-                speeds.partial?(bus?" Some road limits are unavailable.":" Some track limits are unavailable."):""));
+                speeds.assumedRates?L("Acceleration and braking are estimated."):L("Includes acceleration and braking."),
+                speeds.partial?(bus?L(" Some road limits are unavailable."):L(" Some track limits are unavailable.")):""));
     }
     function RideDetail({s,leg}) {
         const stops=leg.stops||[];
@@ -3339,49 +3353,49 @@ export default function register(registry) {
         return h("div",{className:"cd-ride-detail"},
             h("div",{className:"cd-it-row cd-ride-head"},serviceBadge(line,false,true),
                 h("div",{className:"cd-grow"},serviceHeading(line),
-                    txt(line.type+" · "+serviceHours(line)+" · "+fareText(line.fare)+" ticket","cd-it-small")),
+                    txt(L(line.type)+" · "+serviceHours(line)+" · "+L("{0} ticket",fareText(line.fare)),"cd-it-small")),
                 h("b",null,spanTime(leg.seconds))),
-            h("div",{className:"cd-city-time"},leg.simulationSeconds>0?"Simulation "+timeText(leg.simulationSeconds)+
+            h("div",{className:"cd-city-time"},leg.simulationSeconds>0?L("Simulation ")+timeText(leg.simulationSeconds)+
                 elapsedText(leg.simulationSeconds):cityTime(leg.seconds),
-                line.type==="Bus"||line.type==="Tram"?(leg.measuredStops?" · "+leg.measuredStops+(leg.measuredStops===1?" timed segment":" timed segments"):" · Estimated ride"):"",
-                leg.trafficSeconds>0?" · Includes "+timeText(leg.trafficSeconds)+" extra for slow traffic":""),
+                line.type==="Bus"||line.type==="Tram"?(leg.measuredStops?" · "+L(leg.measuredStops===1?"{0} timed segment":"{0} timed segments",leg.measuredStops):L(" · Estimated ride")):"",
+                leg.trafficSeconds>0?L(" · Includes {0} extra for slow traffic",timeText(leg.trafficSeconds)):""),
             !s.theoretical&&leg.waitBasis?h(PlannedWait,{leg}):null,
             leg.speeds?h(RideSpeeds,{leg}):null,
-            h(ServiceNow,{line,stop:stops[0],current:live,heading:"At boarding stop now",
+            h(ServiceNow,{line,stop:stops[0],current:live,heading:L("At boarding stop now"),
                 planned:!s.theoretical&&leg.untilArrival>=0}),
             h("div",{className:"cd-stop-sequence"},
-                h("div",{className:"cd-it-between cd-it-seq-head"},h("b",null,Math.max(0,stops.length-1)+" stops · "+distanceText(leg.meters)),
-                    h("span",{className:"cd-it-small"},"From boarding")),
+                h("div",{className:"cd-it-between cd-it-seq-head"},h("b",null,stopCount(line,Math.max(0,stops.length-1))+" · "+distanceText(leg.meters)),
+                    h("span",{className:"cd-it-small"},L("From boarding"))),
                 stops.map((p,i)=>{
                     const first=i===0,last=i===stops.length-1;
-                    const label=first?"Board":last?"Get off":"Stop "+p.number;
+                    const label=first?L("Board"):last?L("Get off"):L("Stop ")+p.number;
                     const waiting=(first?live?.waiting:live?.queues?.[p.id])??p.waiting;
                     return h("div",{key:p.id+"-"+i,className:"cd-it-between"+(s.focusedStop===p.id?" cd-stop-picked":"")},
-                        button("Locate "+p.name,action("locateStop",p.id),h(React.Fragment,null,
+                        button(L("Locate {0}",p.name),action("locateStop",p.id),h(React.Fragment,null,
                         h("span",{className:"cd-rail"},
                             h("span",{className:"cd-it-line-path",style:{backgroundColor:lineColor(line),top:first?"50%":"0",bottom:last?"50%":"0"}}),
                             h("span",{className:"cd-it-station"+(first||last?" cd-major":"")})),
                         h("div",{className:"cd-grow"},
-                            txt(p.name,first||last?"cd-it-bold":""),txt(label+(waiting>=0?" · "+waiting+" waiting":""),"cd-it-small")),
-                        h("span",{className:"cd-it-side"},first?"Start":"+"+spanTime(p.seconds)),icon("locate",16,blue)),
+                            txt(p.name,first||last?"cd-it-bold":""),txt(label+(waiting>=0?" · "+L("{0} waiting",waiting):""),"cd-it-small")),
+                        h("span",{className:"cd-it-side"},first?L("Start"):"+"+spanTime(p.seconds)),icon("locate",16,blue)),
                         "cd-it-call"),clockButton(p));
                 }),
-                stops.length<2?h("div",{className:"cd-hint"},"Stop sequence unavailable for this ride."):null),
-            h("div",{className:"cd-hint"},s.theoretical?"Waiting is excluded. Clocks show live arrivals.":
-                leg.waitBasis?"Select a stop clock to see current arrivals.":
-                "Planned wait "+spanTime(leg.wait)+" · select a clock to see arrivals at that stop."));
+                stops.length<2?h("div",{className:"cd-hint"},L("Stop sequence unavailable for this ride.")):null),
+            h("div",{className:"cd-hint"},s.theoretical?L("Waiting is excluded. Clocks show live arrivals."):
+                leg.waitBasis?L("Select a stop clock to see current arrivals."):
+                L("Planned wait {0} · select a clock to see arrivals at that stop.",spanTime(leg.wait))));
     }
     function WalkDetail({leg,r,index}) {
         const steps=r.steps.map((d,i)=>({d,i})).filter(({d})=>d.kind!=="arrive"&&d.kind!=="board"&&d.segment>=leg.first&&d.segment<=leg.last);
         return h("div",{className:"cd-it-walk-detail"},
             h("div",{className:"cd-it-row cd-ride-head"},icon("Walk",28,blue),h("div",{className:"cd-grow"},
-                txt("Walk to "+(leg.to||"the stop"),"cd-it-bold"),txt((leg.from||"Starting point")+" · "+distanceText(leg.meters),"cd-it-small")),
+                txt(L("Walk to {0}",leg.to||L("the stop")),"cd-it-bold"),txt((leg.from||L("Starting point"))+" · "+distanceText(leg.meters),"cd-it-small")),
                 h("b",null,spanTime(leg.seconds))),
-            steps.map(({d,i})=>button(d.text,action("step",i),
-                h(React.Fragment,null,icon(d.kind,21,ink),h("div",{className:"cd-steptext"},d.text),
+            steps.map(({d,i})=>button(stepText(d),action("step",i),
+                h(React.Fragment,null,icon(d.kind,21,ink),h("div",{className:"cd-steptext"},stepText(d)),
                     h("span",{className:"cd-it-small"},distanceText(d.meters))),"cd-step",{key:i})),
-            !steps.length?h("div",{className:"cd-hint"},"Use the dotted path in the overview to find this connection."):null,
-            button("Show walk in city",action("walkLocation",index),h(React.Fragment,null,icon("locate",18,blue),"Show walk in city"),"cd-text"));
+            !steps.length?h("div",{className:"cd-hint"},L("Use the dotted path in the overview to find this connection.")):null,
+            button(L("Show walk in city"),action("walkLocation",index),h(React.Fragment,null,icon("locate",18,blue),L("Show walk in city")),"cd-text"));
     }
     function Timeline({r,pick}) {
         const trip=r.transit;
@@ -3390,37 +3404,37 @@ export default function register(registry) {
                 h("span",null,timeText(r.seconds)),
                 h("div",{className:"cd-it-side"},distanceText(r.meters)+" · "+transferText(trip.transfers)+" · "+fareText(trip.fare))),
             h(TimeBreakdown,{trip}),
-            !trip.complete||r.gap?h("div",{className:"cd-note"},"Parts of this trip have missing stops or geometry."):null,
+            !trip.complete||r.gap?h("div",{className:"cd-note"},L("Parts of this trip have missing stops or geometry.")):null,
             trip.legs.map((leg,index)=>{
                 if(!leg.line){
                     const transfer=index>0 && index<trip.legs.length-1;
-                    const title=transfer?"Transfer walk":"Walk";
-                    return button("Walking directions to "+leg.to,()=>pick(index),h(React.Fragment,null,
+                    const title=transfer?L("Transfer walk"):L("Walk");
+                    return button(L("Walking directions to {0}",leg.to),()=>pick(index),h(React.Fragment,null,
                         h("span",{className:"cd-walk-mark"},icon("Walk",23,blue)),
                         h("div",{className:"cd-grow"},txt(title+" · "+distanceText(leg.meters),"cd-it-bold"),
-                            txt("To "+(leg.to||"the next stop"),"cd-it-small")),
+                            txt(L("To {0}",leg.to||L("the next stop")),"cd-it-small")),
                         h("b",null,spanTime(leg.seconds)),icon("next",18,blue)),"cd-it-walk",{key:index});
                 }
                 const n=leg.stops.length-1;
                 const next=leg.stops[1]?.name;
                 const longHold=leg.untilArrival>=0&&leg.wait-leg.untilArrival>=60;
-                const waitText=leg.waitBasis==="unknown"?"Wait unknown":leg.wait===0?"No wait":
-                    longHold?(leg.untilArrival===0?(leg.readyIn>0?"Boarding on arrival":"Boarding now"):
-                    "Arrives "+spanTime(leg.untilArrival)+(leg.readyIn>0?" after you":" from now")):
-                    spanTime(leg.wait)+(leg.untilArrival>=0?" to depart":" wait");
-                return button("Ride details for "+serviceText(leg.line),()=>pick(index),h(React.Fragment,null,
+                const waitText=leg.waitBasis==="unknown"?L("Wait unknown"):leg.wait===0?L("No wait"):
+                    longHold?(leg.untilArrival===0?(leg.readyIn>0?L("Boarding on arrival"):L("Boarding now")):
+                    L(leg.readyIn>0?"Arrives {0} after you":"Arrives {0} from now",spanTime(leg.untilArrival))):
+                    L(leg.untilArrival>=0?"{0} to depart":"{0} wait",spanTime(leg.wait));
+                return button(L("Ride details for {0}",serviceText(leg.line)),()=>pick(index),h(React.Fragment,null,
                     h("div",{className:"cd-it-between"},h("div",{className:"cd-chain"+(serviceText(leg.line).length>15?" cd-ride-long":"")},
-                        serviceBadge(leg.line),txt(next?"Next · "+next:leg.line.schedule,"cd-it-small")),
+                        serviceBadge(leg.line),txt(next?L("Next · ")+next:serviceHours(leg.line),"cd-it-small")),
                         h("b",null,spanTime(leg.seconds))),
                     h("div",{className:"cd-rail-row"},h("div",{className:"cd-it-track",style:{backgroundColor:lineColor(leg.line)}},
                         h("div",{className:"cd-rail-start"}),h("div",{className:"cd-rail-end"})),
                         h("div",{className:"cd-grow"},
-                            txt(leg.from||"Boarding stop","cd-it-bold"),
-                            txt((n>0?n+(n===1?" stop":" stops"):"Stops unavailable")+" · "+waitText+" · "+fareText(leg.line.fare),"cd-it-small"),
-                            txt(leg.to||"Alighting stop","cd-it-bold")),
+                            txt(leg.from||L("Boarding stop"),"cd-it-bold"),
+                            txt((n>0?stopCount(leg.line,n):L("Stops unavailable"))+" · "+waitText+" · "+fareText(leg.line.fare),"cd-it-small"),
+                            txt(leg.to||L("Alighting stop"),"cd-it-bold")),
                         icon("next",18,blue)),
                     longHold?h("div",{className:"cd-hold-note"},icon("clock",15,"#456376"),
-                        h("span",null,spanTime(leg.wait-leg.untilArrival)+" at the stop before departure")):null),"cd-it-ride",{key:index});
+                        h("span",null,L("{0} at the stop before departure",spanTime(leg.wait-leg.untilArrival)))):null),"cd-it-ride",{key:index});
             }));
     }
     function TripDetail({s,r,back,big,enlarge,collapse,ui}) {
@@ -3428,22 +3442,22 @@ export default function register(registry) {
         const positions=useRef({});
         const leg=r.transit.legs[legIndex];
         const short=ui.box.w-(ui.frame.resetButton?36:0)-(big&&ui.reveal?36:0)<348;
-        const title=short?(s.station?"Departures":leg?leg.line?"Ride":"Walk":"Journey"):
-            s.station?"Stop departures":leg?leg.line?"Ride details":"Walking directions":"Journey details";
+        const title=short?(s.station?L("Departures"):leg?leg.line?L("Ride"):L("Walk"):L("Journey")):
+            s.station?L("Stop departures"):leg?leg.line?L("Ride details"):L("Walking directions"):L("Journey details");
         const header=h("div",{className:"cd-head",...ui.frame.header},
-                round("prev",s.station?"Return to ride":leg?"Return to journey":"Return to route choices",
+                round("prev",s.station?L("Return to ride"):leg?L("Return to journey"):L("Return to route choices"),
                     s.station?action("departures",0):()=>leg?pick(-1):back()),
                 h("div",{className:"cd-title"},title),
-                big?ui.reveal:null,ui.frame.resetButton,round("min","Collapse directions",collapse),round("close","Close directions",action("close")));
+                big?ui.reveal:null,ui.frame.resetButton,round("min",L("Collapse directions"),collapse),round("close",L("Close directions"),action("close")));
         const content=h(React.Fragment,null,
             h("div",{className:"cd-it-trip-ends"},txt(s.start),icon("next",15,"#697786"),txt(s.end)),
             s.theoretical&&!s.station?h(Theory,{s,r,compact:true}):null,
             !s.theoretical&&!s.station&&!leg&&ui.planner?h(PlanDepartures,{planner:ui.planner}):null,
             s.station?h(Station,{s,key:s.station}):leg?leg.line?h(RideDetail,{s,leg}):h(WalkDetail,{leg,r,index:legIndex}):h(Timeline,{r,pick}));
         const footer=h("div",{className:"cd-it-tools"},
-            button("Fit trip in the city",action("fit"),h(React.Fragment,null,icon("locate",18,blue),"Fit route"),"cd-text"),
-            button("Toggle journey map",()=>enlarge(!big),h(React.Fragment,null,icon("overview",18,blue),big?"Hide map":"Map"),"cd-text"+(big?" cd-tint":"")),
-            button("Preview trip",action("play"),h(React.Fragment,null,icon("compass",19,light),"Preview"),"cd-action cd-solid"));
+            button(L("Fit trip in the city"),action("fit"),h(React.Fragment,null,icon("locate",18,blue),L("Fit route")),"cd-text"),
+            button(L("Toggle journey map"),()=>enlarge(!big),h(React.Fragment,null,icon("overview",18,blue),big?L("Hide map"):L("Map")),"cd-text"+(big?" cd-tint":"")),
+            button(L("Preview trip"),action("play"),h(React.Fragment,null,icon("compass",19,light),L("Preview")),"cd-action cd-solid"));
         return h(Panel,{ui,header,content,footer,positions,cls:" cd-transit cd-trip-detail",page:[s.choice,s.station,legIndex].join("/")});
     }
 
@@ -3578,19 +3592,19 @@ export default function register(registry) {
         const useTransit=platform&&(s.mode===0||s.mode===3);
         const chooseable=choice&&!blocked&&!(platform&&s.pickMode===1);
         const header=h("div",{className:"cd-head",...ui.frame.header},
-            round("prev",run?"Back to station":"Return to trip",e.back),
-            txt(run?"Walking access":"Lines & platforms","cd-title"),
-            overview?null:ui.reveal,ui.frame.resetButton,round("refresh",run?"Recheck walking access":"Reload station",run?()=>e.calculate(run.from):e.refresh),
-            round("min","Collapse directions",collapse),round("close","Close station details",e.close));
+            round("prev",run?L("Back to station"):L("Return to trip"),e.back),
+            txt(run?L("Walking access"):L("Lines & platforms"),"cd-title"),
+            overview?null:ui.reveal,ui.frame.resetButton,round("refresh",run?L("Recheck walking access"):L("Reload station"),run?()=>e.calculate(run.from):e.refresh),
+            round("min",L("Collapse directions"),collapse),round("close",L("Close station details"),e.close));
         function option(p,nearby=false){
             const on=choice?.token===p.token,service=!!p.line;
             const heading=service?p.service:p.name;
-            let label=service?(p.next?"Next · "+p.next:"Stop "+p.ordinal):nearby?"Nearby entrance":"Station entrance";
+            let label=service?(p.next?L("Next · ")+p.next:L("Stop ")+p.ordinal):nearby?L("Nearby entrance"):L("Station entrance");
             if(service&&p.next&&p.ordinal&&calls.some(g=>g.calls.some(c=>c.token!==p.token&&c.service===p.service&&c.next===p.next)))
-                label="Stop "+p.ordinal+" · "+p.next;
-            if(service&&p.available===false)label="Stop unavailable";
-            else if(service&&(!p.active||p.offHours))label+=" · Off service";
-            return button((service?p.service:"Entrance")+" · "+label,()=>e.select(p),
+                label=L("Stop ")+p.ordinal+" · "+p.next;
+            if(service&&p.available===false)label=L("Stop unavailable");
+            else if(service&&(!p.active||p.offHours))label+=L(" · Off service");
+            return button((service?p.service:L("Entrance"))+" · "+label,()=>e.select(p),
                 h(React.Fragment,null,
                     service?serviceBadge({...p,name:p.service},true):icon("Walk",22,blue),
                     h("div",{className:"cd-grow"},service?null:txt(heading,"cd-label"),
@@ -3600,14 +3614,14 @@ export default function register(registry) {
         }
         const calls=d?.platforms||[],entries=d?.entrances||[];
         const shortTitle=platform?choice.service+" · "+(choice.next||choice.name):choice?.name;
-        const foot=!run&&choice&&!d?.error?h("div",{className:"cd-hub-foot"},
+        const foot=!run&&choice&&!notice(d?.error)?h("div",{className:"cd-hub-foot"},
             txt(shortTitle,"cd-label"),
-            blocked?txt("This platform is unavailable.","cd-sub"):h(React.Fragment,null,
+            blocked?txt(L("This platform is unavailable."),"cd-sub"):h(React.Fragment,null,
             chooseable?h("div",{className:"cd-actions"},
-                [0,1].map(i=>button((i?"End":"Start")+(useTransit?" transit here":" here"),()=>e.apply(i),
-                    (i?"End":"Start")+(useTransit?" transit":" here"),"cd-action cd-tint",{key:i,disabled:!!s.busy}))):
-                txt("Choose an entrance to set a building pin.","cd-sub"),
-            button("Walking access",()=>e.calculate(false),h(React.Fragment,null,icon("Walk",19,light),"Walking access"),
+                [0,1].map(i=>button(useTransit?(i?L("End transit here"):L("Start transit here")):(i?L("End here"):L("Start here")),()=>e.apply(i),
+                    useTransit?(i?L("End transit here"):L("Start transit here")):(i?L("End here"):L("Start here")),"cd-action cd-tint",{key:i,disabled:!!s.busy}))):
+                txt(L("Choose an entrance to set a building pin."),"cd-sub"),
+            button(L("Walking access"),()=>e.calculate(false),h(React.Fragment,null,icon("Walk",19,light),L("Walking access")),
                 "cd-action cd-solid cd-hub-start",{disabled:!!s.busy}))):null;
         function access(){
             const bands=[0,0,0];
@@ -3616,49 +3630,50 @@ export default function register(registry) {
             const progress=data?.total?Math.min(100,data.checkedCount/data.total*100):0;
             const pending=!data||!!data.running;
             const duration=route?.seconds??picked?.[7];
-            const traceText=route?.notice||(duration===0?"At entrance":
-                timeText(duration||0)+" walk"+(route?.meters?" · "+distanceText(route.meters):"")+
-                (duration>budget?" · Outside limit":"")+(route?"":" · Tracing path…"));
+            const traceText=notice(route?.notice)||(duration===0?L("At entrance"):
+                L("{0} walk",timeText(duration||0))+(route?.meters?" · "+distanceText(route.meters):"")+
+                (duration>budget?L(" · Outside limit"):"")+(route?"":L(" · Tracing path…")));
             return h(React.Fragment,null,
                 txt(shortTitle,"cd-sub"),
-                h("div",{className:"cd-it-tabs"},[false,true].map(from=>button(from?"From station":"To station",
-                    ()=>{if(run.from!==from)e.calculate(from);},from?"From station":"To station",
+                h("div",{className:"cd-it-tabs"},[false,true].map(from=>button(from?L("From station"):L("To station"),
+                    ()=>{if(run.from!==from)e.calculate(from);},from?L("From station"):L("To station"),
                     "cd-hub-filter"+(from===run.from?" cd-hub-on":""),{key:String(from),"aria-pressed":run.from===from}))),
-                h("div",{className:"cd-range-summary"},h("span",null,within+" buildings"),
-                    h("span",null,"Within "+budget/60+" min")),
-                h("div",{className:"cd-hub-bands"},[300,600,900].map((b,i)=>button("Within "+b/60+" minutes",
+                h("div",{className:"cd-range-summary"},h("span",null,L("{0} buildings",within)),
+                    h("span",null,L("Within {0} min",budget/60))),
+                h("div",{className:"cd-hub-bands"},[300,600,900].map((b,i)=>button(L("Within {0} minutes",b/60),
                     ()=>e.setBudget(b),
                     h(React.Fragment,null,h("span",{className:"cd-hub-bar",style:{backgroundColor:bandColors[i]}}),
-                        h("span",null,["0–5","5–10","10–15"][i]+" min"),h("span",{className:"cd-label"},bands[i])),
+                        h("span",null,["0–5","5–10","10–15"][i]+minuteSuffix()),h("span",{className:"cd-label"},bands[i])),
                     "cd-hub-band"+(b===budget?" cd-hub-on":""),{key:b,"aria-pressed":b===budget}))),
                 overview,
                 picked?h("div",{className:"cd-hub-trace"},h("div",{className:"cd-grow"},
-                    txt(route?.name||"Selected building","cd-label"),
+                    txt(route?.name||L("Selected building"),"cd-label"),
                     txt(traceText,"cd-sub")),
-                    round("close","Clear walking path",()=>e.inspect(null))):h("div",{className:"cd-hint"},"Select a checked building to trace its walk."),
+                    round("close",L("Clear walking path"),()=>e.inspect(null))):h("div",{className:"cd-hint"},L("Select a checked building to trace its walk.")),
                 pending?h("div",{className:"cd-hub-progress"},h("div",{style:{width:progress+"%"}})):null,
                 h("div",{className:"cd-hub-status"},h("div",{className:"cd-grow"},
-                    txt(!data?"Checking nearby entrances…":data.checkedCount+" / "+data.total+" checked"+(data.limited?" · nearest only":""),"cd-label"),
-                    txt((data?.unknown||0)+" unknown (grey) · "+Math.max(0,(data?.checkedCount||0)-(data?.unknown||0)-within)+" outside limit","cd-sub")),
-                    pending?button("Cancel walking analysis",e.back,"Cancel","cd-text"):null),
-                data?.notice?h("div",{className:"cd-note"},data.notice):null,
-                h("div",{className:"cd-hint"},"Nearby lots within 1.4 km · Recheck after edits."));
+                    txt(!data?L("Checking nearby entrances…"):L("{0} / {1} checked",data.checkedCount,data.total)+(data.limited?L(" · nearest only"):""),"cd-label"),
+                    txt(L("{0} unknown (grey) · {1} outside limit",data?.unknown||0,Math.max(0,(data?.checkedCount||0)-(data?.unknown||0)-within)),"cd-sub")),
+                    pending?button(L("Cancel walking analysis"),e.back,L("Cancel"),"cd-text"):null),
+                notice(data?.notice)?h("div",{className:"cd-note"},notice(data.notice)):null,
+                h("div",{className:"cd-hint"},L("Nearby lots within 1.4 km · Recheck after edits.")));
         }
         const content=h(React.Fragment,null,
-            txt(d?.name||"Station details","cd-hub-title"),
-            run?access():!d?h("div",{className:"cd-hint"},"Looking up platforms…"):d.error?
-                h("div",{className:"cd-note"},d.error):h(React.Fragment,null,overview,
-                d.stale?h("div",{className:"cd-note"},"Some stops changed. Refresh the map for current options."):null,
-                h("div",{className:"cd-hint"},"Choose an entrance or a service direction."),
+            txt(d?.name||L("Station details"),"cd-hub-title"),
+            run?access():!d?h("div",{className:"cd-hint"},L("Looking up platforms…")):notice(d.error)?
+                h("div",{className:"cd-note"},notice(d.error)):h(React.Fragment,null,overview,
+                d.stale?h("div",{className:"cd-note"},L("Some stops changed. Refresh the map for current options.")):null,
+                h("div",{className:"cd-hint"},L("Choose an entrance or a service direction.")),
                 entries.map(p=>option(p,p.nearby)),
                 calls.map((p,i)=>h("div",{className:"cd-hub-group",key:p.id},
-                    txt((p.nearby?"Nearby · ":"")+(p.name===d.name?"Stop group "+(i+1):p.name),"cd-hub-caption"),
+                    txt((p.nearby?L("Nearby · "):"")+(p.name===d.name?L("Stop group ")+(i+1):p.name),"cd-hub-caption"),
                     p.calls.map(c=>option(c)))),
-                !calls.length?h("div",{className:"cd-hint"},"No passenger lines found at this entrance."):null));
+                !calls.length?h("div",{className:"cd-hint"},L("No passenger lines found at this entrance.")):null));
         return h(Panel,{ui,header,content,footer:foot,cls:" cd-transit cd-hub",page:run?"access":"station"});
     }
     // @planner-components
     function Directions() {
+        setLanguage(api.useValue(gameLanguage));
         const raw=api.useValue(model);
         const s=useMemo(()=>read(raw),[raw]);
         const [collapsed,collapse]=useState(false), [big,enlarge]=useState(false);
@@ -3699,7 +3714,7 @@ export default function register(registry) {
         const hasMap=!!r || (!observing&&!!s.mapVersion&&!!s.limits);
         const secondary=!s.open||collapsed||viewing?null:browsing?
             lineBig&&s.lineView===lineBig&&!s.station?h(LineWindow,{s,ui}):null:
-            hasMap&&big&&finder<0?h(MapWindow,{s,ui,title:planner.title||(hub.active&&hub.run?"Walking access":s.theoretical?"Theoretical best route":r?"Route overview":"City overview"),close:()=>enlarge(false)}):null;
+            hasMap&&big&&finder<0?h(MapWindow,{s,ui,title:planner.title||(hub.active&&hub.run?L("Walking access"):s.theoretical?L("Theoretical best route"):r?L("Route overview"):L("City overview")),close:()=>enlarge(false)}):null;
         const wasVisible=useRef(false);
         afterLayout(()=>{
             ui.rememberMap(!!secondary);
@@ -3709,8 +3724,8 @@ export default function register(registry) {
         const minimize=()=>{collapse(true);find(-1);send("cancel");};
         const active=!!s.open&&!collapsed;
         const launch=h(Launcher,{active,parked:!!s.open&&collapsed,
-            eta:collapsed&&r&&!observing?(s.theoretical?"Ideal · ":"")+timeText(r.seconds)+" · "+distanceText(r.meters):"",
-            label:viewing?"Exit preview":active?"Hide directions":"Open directions",
+            eta:collapsed&&r&&!observing?(s.theoretical?L("Ideal · "):"")+timeText(r.seconds)+" · "+distanceText(r.meters):"",
+            label:viewing?L("Exit preview"):active?L("Hide directions"):L("Open directions"),
             activate:!s.open?action("open"):viewing?action("exit"):collapsed?()=>collapse(false):minimize});
         const shell=child=>ui.wrap(h(React.Fragment,null,launch,child),secondary);
         if(!s.open)return shell(null);
@@ -3729,67 +3744,67 @@ export default function register(registry) {
         if(journey && details && !browsing&&!collapsed)return shell(h(React.Fragment,null,
             h(Floating,{s,r}),h(TripDetail,{s,r,big,enlarge,ui,back:()=>showSteps(false),collapse:minimize,key:s.choice})));
         const headWidth=ui.box.w-(ui.frame.resetButton?36:0)-(secondary&&ui.reveal?36:0);
-        const title=observing?"Live path":transit?headWidth<342?"Transit":"Public transit":
-            headWidth<306?"Routes":"Directions";
+        const title=observing?L("Live path"):transit?headWidth<342?L("Transit"):L("Public transit"):
+            headWidth<306?L("Routes"):L("Directions");
         const header=h("div",{className:"cd-head",...ui.frame.header},
             icon("grip",18,"#617d99"),h("div",{className:"cd-title cd-clip"},title),
             secondary?ui.reveal:null,ui.frame.resetButton,
-            button("City camera zoom range",()=>toggleRange(!rangeMenu),icon("range",21,rangeMenu?blue:ink),
+            button(L("City camera zoom range"),()=>toggleRange(!rangeMenu),icon("range",21,rangeMenu?blue:ink),
                 "cd-round"+(rangeMenu?" cd-tint":""),{"aria-expanded":rangeMenu}),
-            !observing && (s.start||s.end||transit)?round("refresh","Recalculate routes",action("refresh")):null,
-            round("min","Collapse directions",minimize),
-            round("close","Close directions",action("close")));
+            !observing && (s.start||s.end||transit)?round("refresh",L("Recalculate routes"),action("refresh")):null,
+            round("min",L("Collapse directions"),minimize),
+            round("close",L("Close directions"),action("close")));
         const tabs=h("div",{className:"cd-modes"},modes.map((name,i)=>{
             const eta=modeEstimate(s,i);
-            return button(name,()=>{send("mode",i);showSteps(false);find(-1);},
-                h(React.Fragment,null,icon(name,23,s.mode===i?blue:"#465567"),h("span",null,name),
+            return button(L(name),()=>{send("mode",i);showSteps(false);find(-1);},
+                h(React.Fragment,null,icon(name,23,s.mode===i?blue:"#465567"),h("span",null,L(name)),
                     eta?h("span",{className:"cd-mode-time"},eta):null),
                 "cd-mode"+(s.mode===i?" cd-mode-on":"")+(eta?" cd-mode-timed":""),{key:name,"aria-pressed":s.mode===i});
         }));
-        const status=s.notice?h("div",{className:"cd-note"},s.notice):null;
-        const hint=s.picking===2?h("div",{className:"cd-hint"},"Zoom in and click a moving vehicle or resident."):
+        const status=notice(s.notice)?h("div",{className:"cd-note"},notice(s.notice)):null;
+        const hint=s.picking===2?h("div",{className:"cd-hint"},L("Zoom in and click a moving vehicle or resident.")):
             s.picking===0||s.picking===1?h(PickKind,{s}):
-            !r&&!s.busy&&!s.notice&&!observing?h("div",{className:"cd-hint"},"Click a place on the map to plan a trip."):null;
+            !r&&!s.busy&&!notice(s.notice)&&!observing?h("div",{className:"cd-hint"},L("Click a place on the map to plan a trip.")):null;
         const next=observing && r && !r.gap && r.steps[1];
         const labels=observing && r?h("div",{className:"cd-observed"},
             h("div",{className:"cd-label cd-clip"},s.start),
-            h("div",{className:"cd-sub cd-clip"},s.end==="End of current path"?"Following the current path":"Toward "+s.end),
+            h("div",{className:"cd-sub cd-clip"},s.end==="End of current path"?L("Following the current path"):L("Toward {0}",s.end)),
             next&&s.following?h("div",{className:"cd-live-next"},icon(next.kind,29,light),
                 h("div",{className:"cd-grow"},h("div",{className:"cd-label"},distanceText(next.at)),
-                    h("div",null,next.text))):null):null;
+                    h("div",null,stepText(next)))):null):null;
         const summary=r?h("div",{className:"cd-summary"},
-            button("Fit trip in the city",action("fit"),h(React.Fragment,null,icon("locate",18,blue),"Fit route"),"cd-text"),
-            transit?button("Browse stops and lines",action("browse",s.picking===0?0:1),
-                h(React.Fragment,null,icon("Transit",17,blue),"Stops & lines"),"cd-text"):null,
-            button("Clear trip",action("clear"),"Clear","cd-text")):null;
+            button(L("Fit trip in the city"),action("fit"),h(React.Fragment,null,icon("locate",18,blue),L("Fit route")),"cd-text"),
+            transit?button(L("Browse stops and lines"),action("browse",s.picking===0?0:1),
+                h(React.Fragment,null,icon("Transit",17,blue),L("Stops & lines")),"cd-text"):null,
+            button(L("Clear trip"),action("clear"),L("Clear"),"cd-text")):null;
         const overview=hasMap&&!big?h(MapView,{s,big:false,explore:hub,size:r?ui.inline:{...ui.inline,height:transit?222:260},
             toggle:()=>enlarge(true)}):null;
         const timing=r && !observing?h("div",{className:"cd-hint cd-estimate"},
-            s.theoretical?(transit?"No traffic or waiting. Favors fewer transfers.":"Clear roads. Includes turns and braking."):
-            r.gap?"Some route geometry is unavailable.":transit?
-                (s.approach?"Using a walkable approach near the stop.":s.estimates?.[2]>0 && s.estimates[2]<r.seconds?"Walking is "+timeText(r.seconds-s.estimates[2])+" faster.":"Estimates include walking, waiting and riding.") :
-                s.mode===0?driveEstimate(r):"Estimated travel time"):null;
+            s.theoretical?(transit?L("No traffic or waiting. Favors fewer transfers."):L("Clear roads. Includes turns and braking.")):
+            r.gap?L("Some route geometry is unavailable."):transit?
+                (s.approach?L("Using a walkable approach near the stop."):s.estimates?.[2]>0 && s.estimates[2]<r.seconds?L("Walking is {0} faster.",timeText(r.seconds-s.estimates[2])):L("Estimates include walking, waiting and riding.")) :
+                s.mode===0?driveEstimate(r):L("Estimated travel time")):null;
         const footer=r&&!s.loadingTheory?h("div",{className:"cd-actions"},
-            button(journey?"Show journey details":details?"Show routes":"Show directions",()=>showSteps(!details),
-                h(React.Fragment,null,icon(details?"overview":"steps",19,blue),journey?"Journey details":details?"Routes":"Steps"),"cd-action cd-tint"),
-            observing?button(s.following?"Stop following":"Follow traveller",action("follow"),
-                h(React.Fragment,null,icon("locate",19,light),s.following?"Stop following":"Follow"),"cd-action cd-solid"):
-                button("Preview trip",action("play"),h(React.Fragment,null,icon("compass",19,light),"Preview"),"cd-action cd-solid")):null;
+            button(journey?L("Show journey details"):details?L("Show routes"):L("Show directions"),()=>showSteps(!details),
+                h(React.Fragment,null,icon(details?"overview":"steps",19,blue),journey?L("Journey details"):details?L("Routes"):L("Steps")),"cd-action cd-tint"),
+            observing?button(s.following?L("Stop following"):L("Follow traveller"),action("follow"),
+                h(React.Fragment,null,icon("locate",19,light),s.following?L("Stop following"):L("Follow")),"cd-action cd-solid"):
+                button(L("Preview trip"),action("play"),h(React.Fragment,null,icon("compass",19,light),L("Preview")),"cd-action cd-solid")):null;
         const zoomOptions=rangeMenu?h("div",{className:"cd-camera"},
-            h("div",{className:"cd-camera-top"},"City camera",
-                s.cameraAvailable===false?txt("Unavailable","cd-muted"):
+            h("div",{className:"cd-camera-top"},L("City camera"),
+                s.cameraAvailable===false?txt(L("Unavailable"),"cd-muted"):
                 [1,2,3].map(value=>{
                     const selected=(s.cameraRange||3)===value;
-                    return button(value===1?"Restore standard city zoom":"Extend city zoom to "+value+"×",
-                        ()=>changeRange(value),value===1?"Standard":value+"×","cd-zoom-choice"+(selected?" cd-on":""),
+                    return button(value===1?L("Restore standard city zoom"):L("Extend city zoom to {0}×",value),
+                        ()=>changeRange(value),value===1?L("Standard"):value+"×","cd-zoom-choice"+(selected?" cd-on":""),
                         {key:value,"aria-pressed":selected});
                 })),
             h("div",{className:"cd-camera-help"},s.cameraAvailable===false?
-                "The current camera controls its own zoom range.":"Scroll over the city to zoom. This also works with Directions closed.")):null;
+                L("The current camera controls its own zoom range."):L("Scroll over the city to zoom. This also works with Directions closed."))):null;
         const content=h(React.Fragment,null,zoomOptions,tabs,
             browsing?h(TransitDirectory,{s,ui}):observing?labels:finder>=0?h(FindStreet,{slot:finder,done:()=>find(-1)}):h(Fields,{s,find:i=>{send("cancel");find(i);}}),
             finder>=0||browsing?null:h(React.Fragment,null,hint,status,
-                s.busy?h("div",{className:"cd-hint"},transit?"Checking passenger lines and connections…":r?"Checking alternative routes…":"Finding a route…"):null,
+                s.busy?h("div",{className:"cd-hint"},transit?L("Checking passenger lines and connections…"):r?L("Checking alternative routes…"):L("Finding a route…")):null,
                 summary,h(PlanActions,{s,r,planner,ui}),r&&!s.theoretical&&(s.mode===0||observing||transit)?h(TrafficPicker,{s}):null,overview,
                 !observing?h(Theory,{s,r,compact:details}):null,
                 !details&&!observing?h(MoreRoutes,{s}):null,
@@ -3798,11 +3813,11 @@ export default function register(registry) {
                 r&&!r.gap&&(s.mode===0||transit)?h(SimulationTime,{seconds:r.simulationSeconds,
                     normal:s.theoretical?r.normalSimulationSeconds:0}):null,timing,
                 journey&&!s.theoretical?h(PlanDepartures,{planner}):null,footer,
-                !r && (s.start || s.end) && !observing?button("Clear pins",action("clear"),"Clear pins","cd-text cd-clear"):null,
+                !r && (s.start || s.end) && !observing?button(L("Clear pins"),action("clear"),L("Clear pins"),"cd-text cd-clear"):null,
                 h("div",{className:"cd-inspect"},
-                    button("Inspect selection",action("inspect"),h(React.Fragment,null,icon("locate",18,blue),
-                        observing?"Inspect another traveller":"Inspect traveller"),"cd-text"),
-                    s.picking>=0?button("Stop picking pins",action("cancel"),"Cancel","cd-text"):null)));
+                    button(L("Inspect selection"),action("inspect"),h(React.Fragment,null,icon("locate",18,blue),
+                        observing?L("Inspect another traveller"):L("Inspect traveller")),"cd-text"),
+                    s.picking>=0?button(L("Stop picking pins"),action("cancel"),L("Cancel"),"cd-text"):null)));
         const panel=h(Panel,{ui,header,content,cls:transit?" cd-transit":"",
             positions:!browsing&&finder<0?choicePositions:null,
             page:[s.mode,browsing,s.lineView,s.station,details,finder,!!r].join("/")});
@@ -3820,7 +3835,7 @@ export default function register(registry) {
         }
         render(){
             if(!this.state.failed)return h(Directions);
-            return h("div",{className:"cd-root"},h(Launcher,{label:"Reopen directions",activate:()=>{
+            return h("div",{className:"cd-root"},h(Launcher,{label:L("Reopen directions"),activate:()=>{
                 this.setState({failed:false});
                 send("open");
             }}));

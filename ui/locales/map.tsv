@@ -1,0 +1,100 @@
+Bring overview to front	将概览地图置顶	將總覽地圖移到最上層	マップを手前に表示	Übersicht nach vorn holen
+Scroll directions	滚动查看路线	捲動查看路線	案内をスクロール	Wegbeschreibung scrollen
+Hide traffic	隐藏路况	隱藏路況	交通情報を非表示	Verkehr ausblenden
+Show traffic flow	显示车流状况	顯示車流順暢度	交通の流れを表示	Verkehrsfluss anzeigen
+Show traffic volume	显示车流量	顯示車流量	交通量を表示	Verkehrsaufkommen anzeigen
+Flow colours and volume by line width	颜色表示通行速度，线宽表示车流量	顏色代表車流速度，線寬代表車流量	色で流れを、線の太さで交通量を表示	Farbe zeigt Verkehrsfluss, Breite zeigt Verkehrsmenge
+Traffic overlay	路况图层	路況圖層	交通情報レイヤー	Verkehrsebene
+Traffic	路况	路況	交通	Verkehr
+Off	关闭	關閉	オフ	Aus
+Flow	畅通度	順暢度	流れ	Fluss
+Volume	车流量	車流量	交通量	Menge
+Both	叠加	兩者	両方	Beide
+Terrain	地形	地形	地形	Gelände
+Contour lines	等高线	等高線	等高線	Höhenlinien
+Places	地点	地點	スポット	Orte
+Street names	街道名称	路名	道路名	Straßennamen
+Building lots	建筑地块	建築用地	建物の敷地	Grundstücke
+Railways	轨道交通	軌道運輸	鉄道路線	Schienennetz
+Transit stops	公交站点	大眾運輸站點	駅・停留所	Haltestellen
+Nearby traffic	周边路况	附近路況	周辺の交通	Verkehr im Umfeld
+No building here	此处没有建筑	此處沒有建築物	ここに建物はありません	Hier steht kein Gebäude
+Map point	地图选点	地圖選點	地図上の地点	Kartenpunkt
+Lines here ·\s	途经线路 ·\s	行經路線 ·\s	乗り入れ路線 ·\s	Linien hier ·\s
+Line options	线路选项	路線選項	路線オプション	Linienoptionen
+Previous lines	上一组线路	上一組路線	前の路線	Vorherige Linien
+More lines here	更多途经线路	更多行經路線	他の乗り入れ路線	Weitere Linien hier
+Dismiss line options	关闭线路选项	關閉路線選項	路線オプションを閉じる	Linienoptionen schließen
+Focus {0}	突出显示{0}	醒目顯示 {0}	{0}を強調表示	{0} hervorheben
+Compare {0} with {1}	对比{0}与{1}	比較 {0} 和 {1}	{0}と{1}を比較	{0} mit {1} vergleichen
+Compare	对比	比較	比較	Vergleich
+Focus only {0}	仅突出显示{0}	只標示 {0}	{0}のみ強調表示	Nur {0} hervorheben
+Focus	突出显示	聚焦	強調	Fokus
+This place changed. Select it again.	地点已变更，请重新选择。	地點已變更，請重新選取。	地点が変更されました。選び直してください。	Ort geändert. Bitte erneut auswählen.
+Zoom in and select a building or station.	放大地图，选择建筑或车站。	放大地圖，選取建築物或車站。	地図を拡大して建物か駅を選んでください。	Heranzoomen und Gebäude oder Bahnhof wählen.
+Station	车站	車站	駅	Bahnhof
+Platform	站台	月台	乗り場	Bahnsteig
+Building	建筑	建築物	建物	Gebäude
+Place	地点	地點	地点	Ort
+Street	街道	道路	道路	Straße
+Street address	门牌地址	門牌地址	住所	Adresse
+No elevation data	暂无海拔数据	無海拔資料	標高データなし	Keine Höhendaten
+Loading terrain…	正在加载地形…	正在載入地形…	地形を読み込み中…	Gelände wird geladen…
+{0} m contours	等高距{0}米	等高距 {0} 公尺	等高線間隔 {0} m	Höhenlinien alle {0} m
+Drag to pan · Scroll or double-click to zoom · Press 0 to fit	拖动平移 · 滚轮或双击缩放 · 按0显示全图	拖曳移動 · 捲動或按兩下縮放 · 按 0 顯示全圖	ドラッグで移動 · ホイールかダブルクリックで拡大縮小 · 0で全体表示	Ziehen zum Verschieben · Mausrad oder Doppelklick zum Zoomen · 0 für Gesamtansicht
+Walking access. Select a checked building to trace its walk.	步行范围。选择已检查的建筑查看步行路线。	步行範圍。選取已檢查的建築物，查看步行路線。	徒歩圏内の確認済みの建物を選ぶと経路が表示されます。	Geprüftes Gebäude wählen, um den Fußweg zu sehen.
+Full line, stops and vehicles	线路全程、站点和车辆	完整路線、站點與車輛	全区間・停留所・車両	Linienverlauf mit Haltestellen und Fahrzeugen
+City map. Click a place to plan a trip.	城市地图。点击地点规划路线。	城市地圖。點選地點以規劃路線。	都市マップ。地点をクリックしてルートを検索します。	Stadtplan. Ort anklicken, um eine Fahrt zu planen.
+Overhead view of routes. Choose a route here or in the list.	路线概览。点击地图或列表中的路线进行选择。	路線總覽。可從地圖或清單選取路線。	地図または一覧からルートを選択できます。	Route auf der Karte oder in der Liste auswählen.
+Finding a route…	正在规划路线…	正在規劃路線…	ルートを検索中…	Route wird berechnet…
+Loading city map…	正在加载城市地图…	正在載入城市地圖…	マップを読み込み中…	Stadtplan wird geladen…
+Loading railways…	正在加载轨道交通…	正在載入軌道路網…	鉄道路線を読み込み中…	Schienennetz wird geladen…
+Railways unavailable	轨道交通数据不可用	無法取得軌道路網資料	鉄道路線を表示できません	Schienennetz nicht verfügbar
+No passenger rail lines	没有客运轨道线路	沒有軌道客運路線	旅客路線なし	Keine Bahnlinien im Personenverkehr
+Overview route\s	概览路线\s	總覽路線\s	ルート\s	Kartenroute\s
+Line options for {0}	{0}的线路选项	{0} 的路線選項	{0}の路線オプション	Optionen für {0}
+Locate vehicle\s	定位车辆\s	顯示車輛位置\s	車両を表示\s	Fahrzeug anzeigen\s
+In service	运营中	營運中	運行中	Im Einsatz
+N	北	北	北	N
+Low	少	少	少	Wenig
+Fast	畅通	順暢	快適	Frei
+High	多	多	多	Viel
+Slow	拥堵	壅塞	渋滞	Stau
+Thicker = more traffic	线越粗，车流量越大	線越粗，車流量越大	太い線ほど交通量が多い	Breiter = mehr Verkehr
+Clear railway focus	取消线路高亮	取消路線標示	路線の強調を解除	Alle Linien anzeigen
+Close overview	关闭概览	關閉總覽	マップを閉じる	Übersicht schließen
+Expand overview	展开概览	展開總覽	マップを広げる	Übersicht vergrößern
+Zoom in	放大	放大	拡大	Vergrößern
+Zoom out	缩小	縮小	縮小	Verkleinern
+Reset map zoom	重置地图缩放	重設地圖縮放	表示範囲をリセット	Kartenzoom zurücksetzen
+Map layers	地图图层	地圖圖層	地図のレイヤー	Kartenebenen
+Layers	图层	圖層	レイヤー	Ebenen
+{0} lines	{0}线路	{0}路線	{0}の路線	Linien ({0})
+Estimated ground elevation relative to sea level	估算的地面海拔高度	估算地面海拔高度	海面を基準とした推定標高	Geschätzte Höhe über dem Meeresspiegel
+Dismiss map point	取消地图选点	取消地圖選點	選択した地点を閉じる	Kartenpunkt schließen
+Lines, platforms and walking access	线路、站台与步行范围	路線、月台與步行範圍	路線・乗り場・徒歩圏	Linien, Bahnsteige und Fußwege
+Lines & platforms	线路与站台	路線與月台	路線と乗り場	Linien und Bahnsteige
+Explore	查看	查看	詳しく見る	Details
+Set start here	设为起点	設為起點	出発地に設定	Als Start festlegen
+Start here	从这里出发	從這裡出發	ここから	Hier starten
+Set destination here	设为终点	設為終點	目的地に設定	Als Ziel festlegen
+End here	到这里去	到這裡	ここへ	Hierher
+View point in city	在城市中查看此处	在城市中查看此處	街で位置を確認	In der Stadt anzeigen
+In city	定位	定位	街で見る	In Stadt
+Route overview	路线概览	路線總覽	ルートマップ	Routenübersicht
+City overview	城市概览	城市總覽	都市マップ	Stadtübersicht
+Restore overview size	还原概览大小	還原總覽大小	マップを元のサイズに戻す	Ursprüngliche Größe wiederherstellen
+Maximize overview	最大化概览	最大化總覽	マップを最大化	Übersicht maximieren
+Shrink overview	缩小概览	縮小總覽	マップを縮小	Übersicht verkleinern
+All	全部	全部	すべて	Alle
+Buildings & stations	建筑与车站	建築物與車站	建物・駅	Gebäude & Bahnhöfe
+Roads	道路	道路	道路	Straßen
+Pick {0}	选择{0}	選取{0}	{0}を選択	Auswahl: {0}
+Pick {0} on the city	在城市中选择{0}	在城市中選取{0}	街で{0}を選択	{0} in der Stadt wählen
+Pick destination	选择终点	選取終點	目的地を選択	Ziel wählen
+Pick start	选择起点	選取起點	出発地を選択	Start wählen
+Choose destination	选择目的地	選擇目的地	目的地を選ぶ	Ziel wählen
+Choose starting point	选择起点	選擇起點	出発地を選ぶ	Start wählen
+Look up {0}	搜索{0}	搜尋{0}	{0}を検索	{0} suchen
+Use selected object as {0}	将所选对象设为{0}	將選取的物件設為{0}	選択中の対象を{0}に設定	Auswahl als {0} übernehmen
+Reverse trip	互换起终点	對調起點與終點	出発地と目的地を入れ替え	Start und Ziel tauschen

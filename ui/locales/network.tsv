@@ -1,0 +1,61 @@
+Step {0}	第{0}步	步驟 {0}	手順{0}	Schritt {0}
+{0} later connection changed	后续换乘变更{0}次	後續轉乘變更 {0} 次	以降の乗り継ぎ{0}件変更	{0} weiterer Anschluss geändert
+This building has no public road access. Choose a nearby street.	该建筑不通公共道路，请选择附近街道。	此建築物未連接公共道路，請選擇附近道路。	この建物には公道から入れません。近くの道路を選んでください。	Kein öffentlicher Straßenzugang. Straße in der Nähe wählen.
+No cycle access at this building. Choose a nearby path.	此处无法骑车到达，请选择附近道路。	此處無法騎車抵達，請選附近的道路。	自転車で入れません。近くの道を選んでください。	Keine Radzufahrt. Weg in der Nähe wählen.
+No walkable entrance here. Choose a nearby path or platform.	此处没有步行入口，请选择附近小路或站台。	這裡沒有行人入口，請選附近步道或月台。	徒歩で入れません。近くの歩道か乗り場を選んでください。	Kein Fußgängerzugang. Nahen Weg oder Bahnsteig wählen.
+No drivable street here. Pick a nearby public road.	此处无法行车，请选择附近的公共道路。	此處無法行車，請選附近的公共道路。	ここは車で通れません。近くの公道を選んでください。	Hier ist keine befahrbare Straße. Öffentliche Straße in der Nähe wählen.
+Pick a street or path open to bicycles.	请选择允许骑行的道路。	請選擇可騎乘自行車的道路。	自転車が通れる道を選んでください。	Für Fahrräder freigegebene Straße oder Weg wählen.
+Pick a sidewalk or a pedestrian path.	请选择人行道或步道。	請選擇人行道或步道。	歩道か遊歩道を選んでください。	Geh- oder Fußweg wählen.
+Select a building, street or vehicle in the city first.	请先在城市中选择建筑、街道或车辆。	請先在城市中選取建築物、道路或車輛。	先に街で建物・道路・車両を選んでください。	Zuerst Gebäude, Straße oder Fahrzeug in der Stadt auswählen.
+Click a building or station inside its lot.	请点击建筑或车站地块内的区域。	請點選建築物或車站用地範圍內的位置。	建物や駅の敷地内をクリックしてください。	Innerhalb des Gebäude- oder Bahnhofsgrundstücks klicken.
+Could not read this trip. Pick another street or refresh.	无法读取行程，请改选街道或刷新。	無法讀取行程，請改選道路或重新整理。	経路を取得できません。別の道を選ぶか更新してください。	Fahrt nicht lesbar. Andere Straße wählen oder aktualisieren.
+Street overlay unavailable. The route overview is still active.	道路指引无法显示，仍可查看路线概览。	道路指引無法顯示，仍可查看路線總覽。	道路上の案内を表示できません。ルートマップは利用できます。	Straßenmarkierung nicht verfügbar. Die Übersicht bleibt aktiv.
+The city network is still loading. Try again in a moment.	路网仍在加载，请稍后重试。	路網載入中，請稍後再試。	道路網を読み込み中です。しばらくしてから再試行してください。	Straßennetz wird geladen. Bitte gleich erneut versuchen.
+public road	公共道路	公共道路	公道	Öffentliche Straße
+cycle access	自行车通道	自行車道	自転車の通路	Radzugang
+footpath	步行通道	行人通道	歩道	Fußweg
+No {0} at the {1}. Move that pin closer to a usable street.	{1}附近没有{0}，请将标记移近可通行的道路。	{1}附近沒有{0}，請將圖釘移近可通行的道路。	{1}に{0}がありません。通れる道の近くにピンを移動してください。	{0} fehlt am Punkt „{1}“. Markierung näher an eine nutzbare Straße setzen.
+The pins are in the same place. Pick another destination.	起终点重合，请选择其他目的地。	起終點相同，請選其他目的地。	出発地と目的地が同じです。別の目的地を選んでください。	Start und Ziel sind identisch. Anderes Ziel wählen.
+Only a walk is available here. Move a pin closer to a street open to bicycles.	这里只能步行，请把标记移近允许骑行的道路。	這裡只能步行，請把圖釘移近可騎自行車的道路。	徒歩のみ可能です。自転車が通れる道にピンを近づけてください。	Nur zu Fuß erreichbar. Markierung näher an einen Radweg setzen.
+Only a walk was found. Try another stop or a different destination.	只找到步行路线，请尝试其他站点或目的地。	只找到步行路線，請改選其他站點或目的地。	徒歩経路のみです。他の停留所か目的地をお試しください。	Nur Fußweg gefunden. Anderen Halt oder anderes Ziel wählen.
+No connected route for this mode. Check access, one-way streets and network gaps.	该方式无法到达。请检查出入口、单行道和断头路。	這種方式無法抵達。請檢查出入口、單行道與路網中斷處。	この移動手段では到達できません。出入口、一方通行、道の途切れを確認してください。	Keine durchgehende Route. Zugänge, Einbahnstraßen und Netzlücken prüfen.
+All verified routes need more than four transfers. Showing the fewest changes.	所有可行路线均需换乘4次以上，已显示换乘最少的方案。	所有可行路線都要轉乘超過 4 次，已顯示轉乘最少的方案。	すべての経路で5回以上の乗換が必要です。最少の候補を表示します。	Alle Routen brauchen mehr als vier Umstiege. Angezeigt wird die mit den wenigsten.
+No connected theoretical route was found. Try different pins or refresh.	未找到连通的理想路线，请移动标记或刷新。	找不到可通行的理想路線，請移動圖釘或重新整理。	理想条件で経路が見つかりません。ピンを移すか更新してください。	Keine durchgehende Idealroute. Punkte ändern oder aktualisieren.
+Could not verify a theoretical route. The normal choices are still available.	无法确认理想路线，仍可使用常规路线。	無法確認理想路線，仍可使用一般路線。	理想ルートを確認できません。通常の候補は利用できます。	Idealroute nicht bestätigt. Normale Routen bleiben verfügbar.
+This line has changed. Choose another service.	线路已变更，请选择其他线路。	路線已變更，請改選其他路線。	路線が変更されました。別の路線を選んでください。	Linie geändert. Andere Verbindung wählen.
+Line geometry is unavailable. You can still choose a stop.	无法显示线路走向，仍可选择站点。	無法顯示路線圖，仍可選擇站點。	路線図を表示できません。停留所は選べます。	Linienverlauf nicht verfügbar. Ein Halt kann weiterhin gewählt werden.
+The selected service was removed.	所选线路已删除。	所選路線已刪除。	選択した路線は廃止されました。	Die gewählte Linie wurde entfernt.
+This vehicle has left the line.	该车辆已退出此线路。	此車輛已離開這條路線。	この車両は路線を離れました。	Das Fahrzeug hat die Linie verlassen.
+That place changed. Select it again.	该地点已变更，请重新选择。	此地點已變更，請重新選取。	地点が変更されました。選び直してください。	Ort geändert. Erneut wählen.
+Choose a point closer to a street or building.	请选择靠近街道或建筑的地点。	請選靠近道路或建築物的地點。	道路や建物に近い地点を選んでください。	Punkt näher an einer Straße oder einem Gebäude wählen.
+This place changed. Search for it again.	该地点已变更，请重新搜索。	地點已變更，請重新搜尋。	地点が変わりました。再検索してください。	Ort geändert. Erneut suchen.
+The road network is still loading.	路网仍在加载。	路網載入中。	道路網を読み込み中です。	Straßennetz wird noch geladen.
+Choose a through point on an accessible road.	请在可通行的道路上设置途经点。	請在可通行的道路設定途經點。	通れる道路上に経由地を置いてください。	Durchfahrtspunkt auf einer befahrbaren Straße wählen.
+No continuous drive through this point was verified. Try the next street or the other side of the road.	无法全程驾车途经此处，请尝试相邻街道或道路对侧。	無法全程開車行經此處，請試試鄰近道路或對向車道。	ここを通る経路がありません。隣の道か反対車線をお試しください。	Keine durchgehende Fahrt über diesen Punkt. Nachbarstraße oder Gegenseite versuchen.
+No passenger lines found in this city.	市内没有客运线路。	市內沒有客運路線。	この街に旅客路線はありません。	Keine Personenlinien in dieser Stadt.
+All passenger lines are inactive or outside service hours.	所有客运线路均已停运或不在运营时段。	所有客運路線都已停駛或不在營運時段。	全旅客路線が運休中または運行時間外です。	Alle Linien sind inaktiv oder außerhalb der Betriebszeiten.
+No vehicles are assigned to active passenger lines yet.	运营中的客运线路尚未配车。	營運中的客運路線尚未派車。	運行中の旅客路線に車両が割り当てられていません。	Aktiven Linien sind noch keine Fahrzeuge zugewiesen.
+No matching candidate found	没有符合条件的方案	沒有符合條件的方案	条件に合う経路がありません	Keine passende Verbindung
+. Relax a route option and retry.	。请放宽路线限制后重试。	。請放寬路線限制後再試。	。条件を緩めて再検索してください。	. Optionen lockern und erneut versuchen.
+. Try More routes or relax a route option.	。请尝试“更多路线”或放宽限制。	。請試試「更多路線」或放寬限制。	。「他のルート」を試すか条件を緩めてください。	. „Mehr Routen“ versuchen oder Vorgaben lockern.
+No suitable ride connects these pins right now. Check nearby stops or try Walk.	目前两点间没有合适的班次，请查看附近站点或尝试步行。	目前沒有適合的班次，請查看附近站點或試試步行。	現在利用できる便がありません。付近の停留所か徒歩をお試しください。	Derzeit keine passende Verbindung. Nahe Halte prüfen oder zu Fuß gehen.
+incomplete service data	线路信息不完整	路線資料不完整	運行情報が不完全	unvollständige Betriebsdaten
+incomplete route	路线不完整	路線不完整	経路が不完全	unvollständige Route
+too many transfers	换乘次数过多	轉乘次數過多	乗換が多すぎます	zu viele Umstiege
+total walking limit	超出步行总距离	超出步行總距離	徒歩の合計距離超過	Fußweg insgesamt zu lang
+single walk limit	单段步行过长	單段步行太遠	徒歩区間が長すぎます	einzelner Fußweg zu lang
+excluded line	线路已排除	已排除的路線	除外した路線	ausgeschlossene Linie
+excluded mode	交通方式已排除	已排除的運具	除外した交通手段	ausgeschlossenes Verkehrsmittel
+Use Inspect traveller and click a moving vehicle or resident.	选择“查看出行轨迹”，再点击移动中的车辆或市民。	選擇「查看移動路徑」，再點選移動中的車輛或市民。	「移動経路を調べる」で移動中の車両や市民をクリックしてください。	„Fahrt prüfen“ wählen und Fahrzeug oder Person in Bewegung anklicken.
+This traveller has left the city or finished the trip.	该出行者已离开城市或结束行程。	旅客已離開城市或結束行程。	すでに街を離れたか、移動を終えました。	Stadt verlassen oder Fahrt beendet.
+This selection has no active path. Select a travelling resident or vehicle, then inspect again.	所选对象没有当前路径，请选择出行中的市民或车辆再试。	選取的物件沒有移動路徑，請改選移動中的市民或車輛。	移動経路がありません。移動中の市民や車両を選び直してください。	Keine aktive Route. Person oder Fahrzeug in Bewegung wählen und erneut prüfen.
+Waiting for a valid path from the simulation.	正在等待模拟提供有效路径。	正在等候模擬提供有效路徑。	シミュレーションからの経路情報を待っています。	Warten auf eine gültige Route der Simulation.
+No remaining street geometry for this trip.	无法显示剩余路程。	無法顯示剩餘路程。	残りの道路情報がありません。	Für die Reststrecke fehlen Straßendaten.
+Some parts of this traveller’s path are unavailable.	部分出行路径无法显示。	部分移動路徑無法顯示。	移動経路の一部を表示できません。	Teile der Strecke sind nicht verfügbar.
+Showing the current vehicle’s remaining path.	正在显示当前车辆的剩余路线。	正在顯示目前車輛的剩餘路徑。	現在の車両の残りの経路です。	Reststrecke des aktuellen Fahrzeugs.
+End of current path	当前路径终点	目前路徑終點	現在の経路の終点	Ende der aktuellen Route
+Selected traveller	所选出行者	選取的旅客	選択した移動対象	Gewählte Person
+Transport station	交通枢纽	轉運站	交通拠点	Verkehrsstation
+Road pin	道路标记	道路圖釘	道路上のピン	Straßenpunkt
+Path pin	步道标记	步道圖釘	歩道上のピン	Wegpunkt
+Road point	道路选点	道路選點	道路上の地点	Straßenpunkt

@@ -204,7 +204,7 @@ namespace CityDirections
                 if(p.ExactStop&&q.mode!=Transit&&q.mode!=Walk){
                     EditorError("Choose a building entrance or road for this visit.");return;
                 }
-                if(string.IsNullOrEmpty(p.Name))p.Name=network.Label(network.Street(p.Edge),"Road point");
+                if(string.IsNullOrEmpty(p.Name))p.Name=network.Label(network.Street(p.Edge),GeneratedNames.Text("Road point"));
                 if(q.kind=="via")item.dwell=0;
                 editing.Pins.Add(p);
                 editing.Points.Add(new{x=Network.Round(p.Marker.x),z=Network.Round(p.Marker.z),

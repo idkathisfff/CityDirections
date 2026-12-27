@@ -107,25 +107,25 @@ const editorBinding=api.bindValue(group,"editor","{}");
             return {lines,bounds:Number.isFinite(bounds.l)?bounds:null};
         },[paths,solved,result]);
         const handles=result?.points?.length===points.length?result.points:points;
-        return {page,open,back,finish:()=>{setPage("");reset();},title:plannerTitles[page],view,pan,overlay,showPaths,editing,kind,changeKind,onward,points,handles,
+        return {page,open,back,finish:()=>{setPage("");reset();},title:L(plannerTitles[page]),view,pan,overlay,showPaths,editing,kind,changeKind,onward,points,handles,
             undo,canUndo:history.length>0,change,put,mapPick,replace,replacing,ready,result,solved,hint,
             waiting:!!(sequence&&(!result||result.running)),data,filtered:filtered(data.preferences)};
     }
 
     function PlanActions({s,r,planner,ui}){
-        if(s.mode===4)return r?button("Track this trip",()=>planner.open("connections"),"Track this trip","cd-text"):null;
-        const compact=ui.box.w<375;
-        const entry=(page,marker,name,short)=>button(plannerTitles[page],()=>planner.open(page),
+        if(s.mode===4)return r?button(L("Track this trip"),()=>planner.open("connections"),L("Track this trip"),"cd-text"):null;
+        const compact=ui.box.w<(locale==="de"?505:locale==="ja"?410:380);
+        const entry=(page,marker,name,short)=>button(L(plannerTitles[page]),()=>planner.open(page),
             h(React.Fragment,null,icon(marker,16,blue),txt(compact?short:name)),"cd-pa-link",
             {disabled:!!s.loadingTheory});
         return h("div",{className:"cd-pa-toolbar"},
-            entry("options","tune",planner.filtered?"Options •":"Route options",planner.filtered?"Options •":"Options"),
-            r&&!r.gap?entry("why","clock","Why this route?","Why?"):null,
-            entry("saved","bookmark","Saved","Saved"));
+            entry("options","tune",planner.filtered?L("Options •"):L("Route options"),planner.filtered?L("Options •"):L("Options")),
+            r&&!r.gap?entry("why","clock",L("Why this route?"),L("Why?")):null,
+            entry("saved","bookmark",L("Saved"),L("Saved")));
     }
     function PlanDepartures({planner}){
-        return button("Departures and transfers",()=>planner.open("connections"),
-            h(React.Fragment,null,icon("clock",18,blue),txt("Departures & transfers"),icon("next",17,blue)),"cd-pa-depart");
+        return button(L("Departures and transfers"),()=>planner.open("connections"),
+            h(React.Fragment,null,icon("clock",18,blue),txt(L("Departures & transfers")),icon("next",17,blue)),"cd-pa-depart");
     }
     function PlannerPaint({plan,previewPin,tx,density}){
         const ref=useRef(null);
@@ -223,7 +223,7 @@ const editorBinding=api.bindValue(group,"editor","{}");
         return h("div",{className:"cd-searchrow"},
             icon("search",18,blue),h("input",{type:"text",value,placeholder:label,maxLength:75,
                 "aria-label":label,onChange:e=>change(e.target.value),onKeyDown:e=>e.stopPropagation()}),
-            value?round("close","Clear search",()=>change("")):null);
+            value?round("close",L("Clear search"),()=>change("")):null);
     }
     function TransitOptions({prefs,set,lines}){
         const [query,type]=useState(""),[linePicker,toggle]=useState(false);
@@ -232,7 +232,7 @@ const editorBinding=api.bindValue(group,"editor","{}");
         const update=(field,value)=>set({...prefs,[field]:value});
         const limitRow=(name,field,values,unit)=>h(React.Fragment,null,optCaption(name),
             h("div",{className:"cd-opt-chips"},values.map(n=>{
-                const label=n<0?"Any":unit?distanceText(n):String(n);
+                const label=n<0?L("Any"):unit?distanceText(n):String(n);
                 return optText(label,()=>update(field,n),prefs[field]===n,{key:n,"aria-label":name+" "+label});
             })));
         function toggleType(kind){
@@ -243,42 +243,42 @@ const editorBinding=api.bindValue(group,"editor","{}");
         }
         const excluded=lines.find(l=>l.id===prefs.excludeLine);
         return h(React.Fragment,null,
-            h("div",{className:"cd-opt-help"},"Applies to transit searches, including onward rides. Other modes keep their own routes."),
-            optCaption("Service types"),
+            h("div",{className:"cd-opt-help"},L("Applies to transit searches, including onward rides. Other modes keep their own routes.")),
+            optCaption(L("Service types")),
             types.length?h("div",{className:"cd-opt-chips"},types.map(t=>{
                 const on=!prefs.allowed.length||prefs.allowed.includes(t);
-                return button("Include "+t,()=>toggleType(t),h(React.Fragment,null,icon(t,16,on?blue:ink),txt(t)),
+                return button(L("Include {0}",L(t)),()=>toggleType(t),h(React.Fragment,null,icon(t,16,on?blue:ink),txt(L(t))),
                     "cd-opt-chip"+(on?" cd-opt-selected":""),{key:t,"aria-pressed":on});
-            })):h("div",{className:"cd-opt-help"},"All available services"),
-            limitRow("Maximum transfers","maxTransfers",[-1,0,1,2,3,4]),
-            limitRow("Total walking","maxWalk",[-1,300,600,1000,2000],true),
-            limitRow("Longest single walk","maxLegWalk",[-1,150,300,600,1000],true),
-            button("Prefer a direct service",()=>update("preferDirect",!prefs.preferDirect),
-                h(React.Fragment,null,txt("Prefer a direct service"),icon(prefs.preferDirect?"check":"plus",18,blue)),
+            })):h("div",{className:"cd-opt-help"},L("All available services")),
+            limitRow(L("Maximum transfers"),"maxTransfers",[-1,0,1,2,3,4]),
+            limitRow(L("Total walking"),"maxWalk",[-1,300,600,1000,2000],true),
+            limitRow(L("Longest single walk"),"maxLegWalk",[-1,150,300,600,1000],true),
+            button(L("Prefer a direct service"),()=>update("preferDirect",!prefs.preferDirect),
+                h(React.Fragment,null,txt(L("Prefer a direct service")),icon(prefs.preferDirect?"check":"plus",18,blue)),
                 "cd-opt-row"+(prefs.preferDirect?" cd-opt-selected":""),{"aria-pressed":prefs.preferDirect}),
-            button("Choose line to exclude",()=>toggle(!linePicker),h(React.Fragment,null,txt("Exclude a line"),
-                txt(excluded?.name||(prefs.excludeLine?"Unavailable":"None"),"cd-opt-value"),icon("next",15,blue)),"cd-opt-row"),
-            linePicker?h(React.Fragment,null,h(OptSearch,{label:"Find a line",value:query,change:type}),
-                optText("Allow all lines",()=>{update("excludeLine",0);toggle(false);},!prefs.excludeLine),
-                match.map(l=>button("Exclude "+l.name,()=>{update("excludeLine",l.id);toggle(false);},
-                    h(React.Fragment,null,serviceBadge(l,true),txt(l.type,"cd-sub")),"cd-opt-row",{key:l.id})),
-                match.length?null:h("div",{className:"cd-opt-help"},"No matching line.")):null);
+            button(L("Choose line to exclude"),()=>toggle(!linePicker),h(React.Fragment,null,txt(L("Exclude a line")),
+                txt(excluded?.name||(prefs.excludeLine?L("Unavailable"):L("None")),"cd-opt-value"),icon("next",15,blue)),"cd-opt-row"),
+            linePicker?h(React.Fragment,null,h(OptSearch,{label:L("Find a line"),value:query,change:type}),
+                optText(L("Allow all lines"),()=>{update("excludeLine",0);toggle(false);},!prefs.excludeLine),
+                match.map(l=>button(L("Exclude {0}",l.name),()=>{update("excludeLine",l.id);toggle(false);},
+                    h(React.Fragment,null,serviceBadge(l,true),txt(L(l.type),"cd-sub")),"cd-opt-row",{key:l.id})),
+                match.length?null:h("div",{className:"cd-opt-help"},L("No matching line."))):null);
     }
     function EditorLeg({leg,number}){
         const [expanded,toggle]=useState(false);
         const rides=(leg.journey?.legs||[]).filter(l=>l.line);
         const details=leg.journey?.legs||leg.steps||[];
         return h("div",{className:"cd-opt-leg"},
-            button("Leg "+number+" details",()=>toggle(!expanded),h(React.Fragment,null,
+            button(L("Leg {0} details",number),()=>toggle(!expanded),h(React.Fragment,null,
                 icon(modes[leg.mode],19,editorInk[leg.mode]||blue),
-                h("div",{className:"cd-grow"},txt(leg.to||modes[leg.mode],"cd-label"),
-                    txt(modes[leg.mode]+" · "+distanceText(leg.meters)+(rides.length?" · "+rides.map(l=>serviceText(l.line)).join(" / "):""),"cd-sub")),
+                h("div",{className:"cd-grow"},txt(leg.to||L(modes[leg.mode]),"cd-label"),
+                    txt(L(modes[leg.mode])+" · "+distanceText(leg.meters)+(rides.length?" · "+rides.map(l=>serviceText(l.line)).join(" / "):""),"cd-sub")),
                 txt(timeText(leg.seconds),"cd-label"),icon(expanded?"prev":"next",15,blue)),"cd-opt-row",{"aria-expanded":expanded}),
             expanded?details.map((item,i)=>h("div",{key:i,className:"cd-opt-detail"},
-                item.line?h(React.Fragment,null,serviceBadge(item.line,true),txt((item.from||"Board")+" → "+(item.to||"Exit"),"cd-sub")):
-                txt(item.text||"Walk to "+(item.to||leg.to),"cd-sub"),
+                item.line?h(React.Fragment,null,serviceBadge(item.line,true),txt((item.from||L("Board"))+" → "+(item.to||L("Get off")),"cd-sub")):
+                txt(item.text?stepText(item):L("Walk to {0}",item.to||leg.to),"cd-sub"),
                 txt(item.seconds>0?timeText(item.seconds):item.meters>0?distanceText(item.meters):"","cd-sub"))):null,
-            leg.dwell>0?h("div",{className:"cd-opt-help"},"+ "+timeText(leg.dwell)+" at this stop"):null);
+            leg.dwell>0?h("div",{className:"cd-opt-help"},L("+ {0} at this stop",timeText(leg.dwell))):null);
     }
     function RouteEditor({s,r,ui,planner:p,overview,back,collapse}){
         const [draft,setDraft]=useState(null),[query,type]=useState(""),[pickLot,list]=useState(false);
@@ -286,63 +286,63 @@ const editorBinding=api.bindValue(group,"editor","{}");
         const prefs=draft||{...defaultPrefs,...p.data.preferences};
         const {kind,result,points,solved}=p;
         const filter=kind==="filters",parking=kind==="park",visits=kind==="visits";
-        const head=h("div",{className:"cd-head",...ui.frame.header},round("prev","Back to directions",back),
-            txt("Route options","cd-title"),ui.reveal,ui.frame.resetButton,
-            round("min","Collapse directions",collapse),round("close","Close directions",action("close")));
+        const head=h("div",{className:"cd-head",...ui.frame.header},round("prev",L("Back to directions"),back),
+            txt(L("Route options"),"cd-title"),ui.reveal,ui.frame.resetButton,
+            round("min",L("Collapse directions"),collapse),round("close",L("Close directions"),action("close")));
         const choices=(s.mode===0?["via","visits","park","filters"]:["visits","filters"]);
         function update(index,fields){p.change(points.map((pt,i)=>i===index?{...pt,...fields}:pt));}
         function shift(i,d){
             const copy=points.slice();[copy[i],copy[i+d]]=[copy[i+d],copy[i]];p.change(copy);
         }
         function stop(point,i){
-            const title=result?.points?.[i]?.name||point.name||(parking?"Parking facility":kind==="via"?"Through point":"Stop "+(i+1));
+            const title=result?.points?.[i]?.name||point.name||(parking?L("Parking facility"):kind==="via"?L("Through point"):L("Stop ")+(i+1));
             const hold=+point.dwell||0,step=parking?10:30;
             return h("div",{className:"cd-opt-stop",key:i},
                 h("div",{className:"cd-opt-flex"},h("div",{className:"cd-opt-num"},parking?"P":i+1),
-                    button("Move stop "+(i+1),()=>parking?list(true):p.replace(p.replacing===i?null:i),
+                    button(L("Move stop {0}",i+1),()=>parking?list(true):p.replace(p.replacing===i?null:i),
                         txt(title),"cd-opt-name"+(p.replacing===i?" cd-opt-selected":"")),
-                    visits&&i>0?round("prev","Move stop "+(i+1)+" earlier",()=>shift(i,-1)):null,
-                    visits&&i<points.length-1?round("next","Move stop "+(i+1)+" later",()=>shift(i,1)):null,
-                    round("close","Remove stop "+(i+1),()=>p.change(points.filter((_,j)=>j!==i)))),
+                    visits&&i>0?round("prev",L("Move stop {0} earlier",i+1),()=>shift(i,-1)):null,
+                    visits&&i<points.length-1?round("next",L("Move stop {0} later",i+1),()=>shift(i,1)):null,
+                    round("close",L("Remove stop {0}",i+1),()=>p.change(points.filter((_,j)=>j!==i)))),
                 kind==="via"?null:h("div",{className:"cd-opt-flex cd-opt-hold"},
-                    txt(parking?"Parking allowance":"Time at stop","cd-sub"),
-                    button("Reduce stop "+(i+1)+" time",()=>update(i,{dwell:Math.max(0,hold-step)}),"−","cd-opt-step",{disabled:hold<=0}),
-                    txt(hold?timeText(hold):"None","cd-opt-duration"),
-                    button("Increase stop "+(i+1)+" time",()=>update(i,{dwell:hold+step}),"+","cd-opt-step",{disabled:hold>=3600})));
+                    txt(parking?L("Parking allowance"):L("Time at stop"),"cd-sub"),
+                    button(L("Reduce stop {0} time",i+1),()=>update(i,{dwell:Math.max(0,hold-step)}),"−","cd-opt-step",{disabled:hold<=0}),
+                    txt(hold?timeText(hold):L("None"),"cd-opt-duration"),
+                    button(L("Increase stop {0} time",i+1),()=>update(i,{dwell:hold+step}),"+","cd-opt-step",{disabled:hold>=3600})));
         }
         const lots=p.data.parking||[];
         const matching=lots.filter(l=>l.name.toLowerCase().includes(query.toLowerCase()));
         const distance=p=>s.originPin?Math.hypot(p.x-s.originPin[0],p.z-s.originPin[1]):0;
         matching.sort((a,b)=>Number(a.active===false)-Number(b.active===false)||distance(a)-distance(b));
         const parkList=parking&&p.ready?h(React.Fragment,null,
-            h("div",{className:"cd-opt-chips"},[1,2].map(mode=>optText("Then "+modes[mode].toLowerCase(),
+            h("div",{className:"cd-opt-chips"},[1,2].map(mode=>optText(mode===1?L("Then transit"):L("Then walk"),
                 ()=>p.change(points,mode),p.onward===mode,{key:mode}))),
-            button("Find a parking facility",()=>list(!pickLot),h(React.Fragment,null,icon("parking",18,blue),txt("Find parking"),txt(String(lots.length),"cd-sub")),"cd-opt-row"),
-            pickLot?h(React.Fragment,null,h(OptSearch,{label:"Parking facility",value:query,change:type}),
-                matching.slice(0,visibleLots).map(l=>button("Park at "+l.name,()=>{p.put(l);list(false);type("");},
-                    h(React.Fragment,null,txt(l.name),txt(l.active===false?"Closed":s.originPin?distanceText(Math.hypot(l.x-s.originPin[0],l.z-s.originPin[1]))+" away":"Select","cd-sub")),
+            button(L("Find a parking facility"),()=>list(!pickLot),h(React.Fragment,null,icon("parking",18,blue),txt(L("Find parking")),txt(String(lots.length),"cd-sub")),"cd-opt-row"),
+            pickLot?h(React.Fragment,null,h(OptSearch,{label:L("Parking facility"),value:query,change:type}),
+                matching.slice(0,visibleLots).map(l=>button(L("Park at {0}",l.name),()=>{p.put(l);list(false);type("");},
+                    h(React.Fragment,null,txt(l.name),txt(l.active===false?L("Closed"):s.originPin?L("{0} away",distanceText(Math.hypot(l.x-s.originPin[0],l.z-s.originPin[1]))):L("Select"),"cd-sub")),
                     "cd-opt-row",{key:l.id,disabled:l.active===false,"data-facility":l.id})),
-                matching.length>visibleLots?button("More parking facilities",()=>showLots(n=>n+24),
-                    "Show more parking ("+(matching.length-visibleLots)+")","cd-text"):null,
-                !matching.length?h("div",{className:"cd-opt-help"},"No matching facilities."):null):null):null;
-        const help=!p.ready?"Choose your origin and destination in Directions first.":
-            parking?(solved?"Choose another P to compare a different facility.":"Select a P on the map or find a facility below. Space, internal access and fees are unverified."):
-            p.replacing!==null?"Click a new position for stop "+(p.replacing+1)+".":
-            visits?(points.length===3?"Select a stop to replace it. Arrows change the order.":"Click the map to add up to three stops in order. Drag a number to move it."):
-            "Click a road to pass through it without stopping. Drag the numbered point to adjust.";
+                matching.length>visibleLots?button(L("More parking facilities"),()=>showLots(n=>n+24),
+                    L("Show more parking (")+(matching.length-visibleLots)+")","cd-text"):null,
+                !matching.length?h("div",{className:"cd-opt-help"},L("No matching facilities.")):null):null):null;
+        const help=!p.ready?L("Choose your origin and destination in Directions first."):
+            parking?(solved?L("Choose another P to compare a different facility."):L("Select a P on the map or find a facility below. Space, internal access and fees are unverified.")):
+            p.replacing!==null?L("Click a new position for stop {0}.",p.replacing+1):
+            visits?(points.length===3?L("Select a stop to replace it. Arrows change the order."):L("Click the map to add up to three stops in order. Drag a number to move it.")):
+            L("Click a road to pass through it without stopping. Drag the numbered point to adjust.");
         const content=h(React.Fragment,null,
-            h("div",{className:"cd-opt-tabs"},choices.map(k=>optText(editorModes[k],()=>{p.changeKind(k);list(false);type("");},k===kind,
-                {key:k,"aria-label":editorNames[k]}))),
+            h("div",{className:"cd-opt-tabs"},choices.map(k=>optText(L(editorModes[k]),()=>{p.changeKind(k);list(false);type("");},k===kind,
+                {key:k,"aria-label":L(editorNames[k])}))),
             filter?h(TransitOptions,{prefs,set:setDraft,lines:p.data.lines||[]}):
                 h(React.Fragment,null,
                     p.ready?h("div",{className:"cd-it-trip-ends"},txt(s.start),icon("next",15,"#697786"),txt(s.end)):null,
                     h("div",{className:"cd-opt-help"},help),
                     p.ready?overview:null,
                     parkList,
-                    p.hint?h("div",{className:"cd-note"},p.hint):null,
+                    p.hint?h("div",{className:"cd-note"},L(p.hint)):null,
                     points.map(stop),
-                    p.waiting?h("div",{className:"cd-hint"},"Checking each leg…"):null,
-                    result?.notice?h("div",{className:solved?"cd-opt-help":"cd-note"},result.notice):null,
+                    p.waiting?h("div",{className:"cd-hint"},L("Checking each leg…")):null,
+                    notice(result?.notice)?h("div",{className:solved?"cd-opt-help":"cd-note"},notice(result.notice)):null,
                     solved?h(React.Fragment,null,
                         h("div",{className:"cd-opt-total"},txt(timeText(result.seconds),"cd-opt-eta"),txt(distanceText(result.meters),"cd-label")),
                         result.simulationSeconds>0?h(SimulationTime,{seconds:result.simulationSeconds}):null,
@@ -353,9 +353,9 @@ const editorBinding=api.bindValue(group,"editor","{}");
             p.finish();
         }
         const footer=h("div",{className:"cd-actions cd-opt-footer"},
-            filter?button("Reset transit preferences",()=>apply(true),"Reset","cd-action cd-tint"):
-                button("Undo last edit",p.undo,"Undo","cd-action cd-tint",{disabled:!p.canUndo}),
-            filter?button("Apply transit preferences",()=>apply(false),"Apply","cd-action cd-solid"):
-                button("Return to original trip",back,"Original trip","cd-action cd-solid"));
+            filter?button(L("Reset transit preferences"),()=>apply(true),L("Reset"),"cd-action cd-tint"):
+                button(L("Undo last edit"),p.undo,L("Undo"),"cd-action cd-tint",{disabled:!p.canUndo}),
+            filter?button(L("Apply transit preferences"),()=>apply(false),L("Apply"),"cd-action cd-solid"):
+                button(L("Return to original trip"),back,L("Original trip"),"cd-action cd-solid"));
         return h(Panel,{ui,header:head,content,footer,cls:" cd-transit cd-route-editor",page:"editor-"+kind});
     }

@@ -156,7 +156,7 @@ namespace CityDirections
             var route = Itinerary.Create(network, path, RouteLogic.Observe, 0, 0, destination);
             if (route == null) { NoObservedPath("No remaining street geometry for this trip."); return; }
             search.Routes.Clear(); search.Routes.Add(route);
-            pins[0] = new Pin { Name = network.Label(watched, "Selected traveller"), Position = route.Start };
+            pins[0] = new Pin { Name = network.Label(watched, GeneratedNames.Text("Selected traveller")), Position = route.Start };
             pins[1] = new Pin { Name = destination, Position = route.End };
             if (Clock.unscaledTime >= nextMap) {
                 UpdateMap(); nextMap = Clock.unscaledTime + 8;

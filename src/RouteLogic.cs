@@ -16,6 +16,9 @@ namespace CityDirections
     internal sealed class Instruction
     {
         public string kind, text;
+        // Keep names separate. Street names can contain words like from and to.
+        public string target, origin, alight;
+        public bool approach;
         public int segment, leg = -1, stop = -1;
         public double at, meters;
     }
@@ -106,7 +109,8 @@ namespace CityDirections
                             if (item.BoardAt.Length>0) label += " from " + item.BoardAt;
                             if (item.LeaveAt.Length>0 && item.LeaveAt!=item.BoardAt) label += " to " + item.LeaveAt;
                         }
-                        var step = new Instruction { kind = kind, text = Phrase(kind) + label, segment = segment, at = at };
+                        var step = new Instruction { kind = kind, target = kind=="board"?item.Vehicle:item.Name,
+                            origin=item.BoardAt,alight=item.LeaveAt, text = Phrase(kind) + label, segment = segment, at = at };
                         // Do not report a second turn for tiny split pieces inside a junction.
                         if (steps.Count > 1 && at - steps[steps.Count - 1].at < 3 && kind != "board" && kind != "walk") {
                             step.at = steps[steps.Count - 1].at;
@@ -121,7 +125,7 @@ namespace CityDirections
             }
             if (steps.Count == 0) steps.Add(new Instruction { kind = "start", text = "Continue ahead" });
             steps.Add(new Instruction {
-                kind = "arrive", text = "Arrive at " + (string.IsNullOrEmpty(destination) ? "destination" : destination),
+                kind = "arrive", target=destination, text = "Arrive at " + (string.IsNullOrEmpty(destination) ? "destination" : destination),
                 segment = parts.Count - 1, at = distance
             });
             // Station access can include a near-zero length footpath at a

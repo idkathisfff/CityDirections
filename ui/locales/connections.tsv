@@ -1,0 +1,80 @@
+No change	无变化	沒有變化	変化なし	Unverändert
+Track this trip	跟踪行程	追蹤行程	経路を追跡	Fahrt verfolgen
+Connections	接驳	轉乘	乗り継ぎ	Anschlüsse
+Departures & transfers	发车与换乘	班次與轉乘	発車・乗り継ぎ	Abfahrt & Umstieg
+Refresh forecast	刷新预测	更新預測	予測を更新	Prognose aktualisieren
+Traveller	出行者	旅客	移動中の市民	Reisender
+{0} elapsed	已用时{0}	已過 {0}	{0}経過	{0} vergangen
+Simulation time · {0} at start	模拟时间 · 出发时剩余{0}	模擬時間 · 出發時剩餘 {0}	シミュレーション時間 · 開始時の距離{0}	Simulationszeit · anfangs {0}
+Remaining	剩余	剩餘	残り	Verbleibend
+Initial simulation estimate	最初预计模拟用时	初始模擬時間預估	開始時の予測時間	Erste Simulationsprognose
+No road prediction for this path.	无法估算此段道路用时。	無法預估此路段的行車時間。	この経路の走行時間は予測できません。	Keine Fahrzeitprognose für diese Strecke.
+Observed difference	实测差值	實測差異	実測との差	Gemessene Abweichung
+{0} of lanes unobserved	有{0}车道未观测	有 {0} 車道未觀測	未観測区間{0}	{0} Strecke nicht erfasst
+Excluded from timing comparisons.	不计入用时对比。	不列入時間比較。	時間の比較から除外されます。	Vom Zeitvergleich ausgeschlossen.
+Tracks the remaining path from this point while this panel is open. Vehicle changes or a reroute end the observation. Parking time is excluded.	面板打开时从此处跟踪剩余路程。换车或改道时停止跟踪，不含停车时间。	面板開啟期間會從此處追蹤剩餘路程，換車或改道即停止，不含停車時間。	この画面を開いている間、ここから先の経路を追跡します。乗換や経路変更で終了します。駐車時間は含みません。	Verfolgt die Reststrecke, solange das Fenster offen ist. Fahrzeug- oder Routenwechsel beendet die Messung. Ohne Parkzeit.
+Leave later	稍后出发	稍後出發	出発を遅らせる	Später los
+Arrive by	到达时限	抵達期限	到着期限	Ankunft bis
+Five minutes earlier	提前5分钟	提早 5 分鐘	5分早める	5 Minuten früher
+One minute earlier	提前1分钟	提早 1 分鐘	1分早める	1 Minute früher
+By +{0} min	{0}分钟内到达	{0} 分鐘內抵達	{0}分以内に到着	In max. {0} Min.
+In {0} min	{0}分钟后	{0} 分鐘後	{0}分後	In {0} Min.
+One minute later	推迟1分钟	延後 1 分鐘	1分遅らせる	1 Minute später
+Five minutes later	推迟5分钟	延後 5 分鐘	5分遅らせる	5 Minuten später
+Times from this snapshot use simulation minutes.	时间从本次查询起算，单位为模拟分钟。	時間從這次查詢起算，以模擬分鐘為單位。	確認時点からのシミュレーション時間（分）です。	Angaben in Simulationsminuten ab dem Prüfzeitpunkt.
+Seen at stop after {0}	{0}后观测到车辆到站	{0} 後觀測到車輛抵站	{0}後に停車を確認	Nach {0} am Halt erfasst
+Departure	发车	發車	発車	Abfahrt
+After the transfer walk	步行换乘后	步行轉乘後	乗換移動後	Nach dem Fußweg
+Short by {0}	还差{0}	還差 {0}	{0}不足	Es fehlen {0}
+{0} spare	剩余{0}	剩下 {0}	余裕{0}	{0} Puffer
+Arrival	到站	抵達	到着	Ankunft
+Same pedestrian access	同一出入口	同一出入口	同じ出入口	Gleicher Zugang
+Show whole journey	查看完整行程	查看完整行程	経路全体を表示	Ganze Fahrt anzeigen
+Show transfer walk	查看换乘步行路线	查看轉乘步行路線	乗換の徒歩経路を表示	Umstiegsweg zeigen
+Full trip	完整行程	完整行程	全経路	Ganze Fahrt
+Trace walk	查看步行路线	查看步行路線	徒歩経路	Fußweg zeigen
+Connection\s	换乘方案\s	轉乘方案\s	乗り継ぎ\s	Anschluss\s
+Estimated wait	预计候车	預估等車時間	予想待ち時間	Wartezeit ca.
+Time to spare	换乘余量	轉乘餘裕	乗換の余裕	Zeitpuffer
+Boarding wait	等候上车	等候上車	乗車まで	Bis Einstieg
+A full vehicle was skipped.	已跳过满载班次。	已略過客滿班次。	満員の便を除外しました。	Volles Fahrzeug übersprungen.
+Reach this stop {0} sooner for an earlier departure.	提前{0}到站即可赶上前一班。	提早 {0} 抵達就能趕上前一班。	あと{0}早く着けば前の便に間に合います。	Für die frühere Fahrt {0} früher am Halt sein.
+If you miss it	如果没赶上	如果沒搭上	乗り遅れた場合	Bei verpasstem Anschluss
+Next departure in {0}	下一班{0}后发车	下一班 {0} 後發車	次の発車まで{0}	Nächste Abfahrt in {0}
+Arrive in {0}	{0}后到达	{0} 後抵達	{0}後に到着	Ankunft in {0}
+{0} later connections changed	后续换乘变更{0}次	後續轉乘變更 {0} 次	以降の乗り継ぎ{0}件変更	Weitere Änderungen: {0}
+\s· estimated onward wait	\s· 后续候车时间为估算值	\s· 後續等車時間為預估值	\s· 以降の待ち時間は推定	\s· Weitere Wartezeit geschätzt
+Interval estimate only. No specific departure to skip.	仅按发车间隔估算，无法跳过指定班次。	僅依班距估算，無法略過特定班次。	運行間隔による推定のため、特定の便を除外できません。	Nur Taktschätzung. Keine konkrete Fahrt zum Überspringen.
+No later complete connection found on the current boards.	当前时刻表中没有更晚且能到达终点的班次组合。	目前班表中沒有更晚且能抵達終點的轉乘組合。	現在の時刻表に目的地まで行ける次の接続がありません。	Keine spätere durchgängige Verbindung gefunden.
+Ride time	乘车时间	車程	乗車時間	Fahrzeit
+Simulation ride	模拟乘车时间	模擬車程	シミュレーション乗車時間	Simulierte Fahrzeit
+Service	班次	班次	運行	Betrieb
+queue unknown	候车人数未知	等車人數不明	待ち人数不明	Andrang unbekannt
+Departs	发车	發車	発車	Abfahrt
+Spacing	间隔	班距	間隔	Abstand
+Aboard now	车上人数	車上人數	乗車人数	An Bord
+Here ·\s	已到站 ·\s	已到站 ·\s	停車中 ·\s	Am Halt ·\s
+Full	满载	客滿	満員	Voll
+No live departures matched this direction.	该方向暂无对应的实时发车信息。	此方向查無相符的即時班次。	この方面の発車情報がありません。	Keine Live-Abfahrten für diese Richtung.
+{0} ride	乘车{0}	搭車 {0}	乗車{0}	{0} Fahrt
+Leave in {0}	{0}后出发	{0} 後出發	{0}後に出発	Start in {0}
+Leave now	立即出发	立即出發	今すぐ出発	Jetzt los
+Includes a frequency or average wait.	含按发车间隔或平均值估算的候车时间。	含依班距或平均值估算的等車時間。	運行間隔や平均値から求めた待ち時間を含みます。	Wartezeit teils aus Takt oder Mittelwert geschätzt.
+Uses this itinerary with usual departures and traffic.	按常规班次和路况估算此行程。	依一般班次與路況估算此行程。	この経路を通常の発車時刻と交通状況で計算します。	Diese Route mit üblichen Abfahrten und Verkehrsbedingungen.
+Watch ended ·\s	跟踪结束 ·\s	追蹤結束 ·\s	追跡終了 ·\s	Beendet ·\s
+Following ·\s	跟踪中 ·\s	追蹤中 ·\s	追跡中 ·\s	Verfolgung ·\s
+Vehicle observations only. A passenger boarding cannot be confirmed.	仅跟踪车辆，无法确认乘客是否上车。	僅追蹤車輛，無法確認乘客是否上車。	車両のみを追跡します。乗客の乗車は確認できません。	Nur Fahrzeugdaten. Der Einstieg eines Fahrgasts lässt sich nicht bestätigen.
+Return to full route	返回完整路线	返回完整路線	全経路に戻る	Zurück zur Gesamtroute
+Departure options	出发时间选择	出發時間選擇	出発候補	Abfahrtsoptionen
+Latest start for each departure with no extra margin.	赶上各班次的最晚出发时间，未预留额外时间。	趕上各班次的最晚出發時間，未留緩衝。	各便に間に合う最終出発時刻です。余裕は含みません。	Spätester Start für jede Abfahrt, ohne Zeitpuffer.
+Leave in	距出发	距出發	出発まで	Start in
+Board in	距上车	距上車	乗車まで	Einstieg in
+Arrive in	距到达	距抵達	到着まで	Ankunft in
+Late ·\s	超时 ·\s	逾時 ·\s	遅れ ·\s	Zu spät ·\s
+Direct option in the route list ·\s	列表中的直达方案 ·\s	清單中的直達方案 ·\s	一覧の直通ルート ·\s	Direktfahrt aus der Liste ·\s
+Checks this route against the current fleet. Capacity can change before boarding. Refresh to check again.	按当前车辆情况检查路线。上车前余位可能变化，可刷新查看。	依目前車輛狀況檢查路線。上車前剩餘空間可能變動，可重新整理。	現在の車両で確認した結果です。乗車までに空き状況が変わるため、必要に応じて更新してください。	Prüfung mit aktuellen Fahrzeugen. Die Auslastung kann sich bis zum Einstieg ändern. Zum Prüfen aktualisieren.
+Reading path…	正在读取路径…	正在讀取路徑…	経路を読み込み中…	Route wird gelesen…
+Checking platforms and departures…	正在检查站台和班次…	正在檢查月台與班次…	乗り場と発車時刻を確認中…	Bahnsteige und Abfahrten werden geprüft…
+Stop camera	停止镜头跟随	停止鏡頭跟隨	カメラ追跡を終了	Kamera lösen
+Follow camera	镜头跟随	鏡頭跟隨	カメラで追跡	Kamera folgen lassen
+Stop tracking	停止跟踪	停止追蹤	追跡を終了	Verfolgung beenden

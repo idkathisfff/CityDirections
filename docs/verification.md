@@ -1,5 +1,11 @@
 # City Directions verification
 
+## Language release 0.9.2
+
+The stock city started in English. A private diagnostic sent Simplified Chinese, Traditional Chinese, Japanese and German through the mod's own language binding while exercising the native toolbar. The labels changed as expected. The diagnostic left the game's settings unchanged. Windows again reported the existing shutdown error after the mod unloaded. No test hooks are included in the release.
+
+An offline replay with the game's React runtime and fonts exercised driving, directions, transit choices, journey and ride details, route options and transit preferences at the default and minimum widths in five languages. The automated checks cover placeholder consistency, the 916 message entries, fallback, language variants, custom names and localized timing. The language gallery shows an illustrative trip. The translations have not received independent native-speaker review.
+
 ## Toolbar release 0.9.1
 
 The stock test found exactly one launcher in the native top-left info row and no centered launcher. At the tested game scale the button measured 53.3 × 53.3 pixels, starting at x 74.7 and y 13.3. The diagnostic invoked the control handlers in the loaded game and checked the panel and minimized indicator after each transition. Windows again returned the previous shutdown error after the mod unloaded.

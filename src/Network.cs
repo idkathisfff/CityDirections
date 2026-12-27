@@ -115,6 +115,8 @@ namespace CityDirections
             }
             return edge;
         }
+        internal void RefreshNames()=>labels.Clear();
+
         public string Label(Entity entity, string fallback)
         {
             if (!Valid(entity)) return fallback;
@@ -148,6 +150,7 @@ namespace CityDirections
                 if (Valid(prefab) && EM.HasComponent<TransportLineData>(prefab))
                     kind = EM.GetComponentData<TransportLineData>(prefab).m_TransportType.ToString();
             }
+            kind=GeneratedNames.Text(kind);
             return EM.HasComponent<Game.Routes.RouteNumber>(line) ?
                 kind + " " + EM.GetComponentData<Game.Routes.RouteNumber>(line).m_Number : kind;
         }
@@ -168,7 +171,7 @@ namespace CityDirections
         {
             if (names.TryGetCustomName(entity, out string custom) && !string.IsNullOrWhiteSpace(custom)) return custom;
             if(IsStation(entity)){
-                var station=Label(entity,"Transport station");
+                var station=Label(entity,GeneratedNames.Text("Transport station"));
                 string access=Label(Street(building.m_RoadEdge),"");
                 if(access.Length>0&&station.IndexOf(access,StringComparison.OrdinalIgnoreCase)<0)
                     return station+" · "+access;
@@ -179,7 +182,7 @@ namespace CityDirections
                 if(!string.IsNullOrWhiteSpace(label))return label;
             }
             if (Address(entity,out var street,out var number)) return number + " " + street;
-            return Label(entity,Label(Street(building.m_RoadEdge),"Building"));
+            return Label(entity,Label(Street(building.m_RoadEdge),GeneratedNames.Text("Building")));
         }
 
         public string DestinationName(Entity target)
@@ -325,7 +328,7 @@ namespace CityDirections
             result.Pin = new Pin {
                 ExactEntrance=input.ExactEntrance,
                 Edge = edge, Position = point, Site=input.Site, Center=input.Center, Front=input.Front, Kind=input.Kind,
-                Name = input.Name ?? Label(Street(edge), VehicleMode(mode) ? "Road pin" : "Path pin")
+                Name = input.Name ?? Label(Street(edge), GeneratedNames.Text(VehicleMode(mode) ? "Road pin" : "Path pin"))
             };
             return result;
         }

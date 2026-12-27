@@ -1,0 +1,72 @@
+Route options	路线选项	路線選項	ルート設定	Routenoptionen
+Saved places & trips	收藏地点与行程	收藏地點與行程	保存した場所と経路	Orte & Fahrten
+Via	途经	途經	経由地	Über
+Park & ride	停车换乘	停車轉乘	パーク＆ライド	P+R
+Driving through point	驾车途经点	開車途經點	車の経由地	Durchfahrtspunkt
+Ordered stops	按顺序停靠	依序停靠	立ち寄り順	Zwischenziele
+Park and ride	停车换乘	停車轉乘	パーク＆ライド	Parken und umsteigen
+Transit preferences	公交偏好	搭乘偏好	公共交通の設定	ÖPNV-Einstellungen
+Choose a start and destination first.	请先选择起点和终点。	請先選擇起點與終點。	先に出発地と目的地を選んでください。	Zuerst Start und Ziel wählen.
+Select a stop to move it, or remove one first.	请选择要移动的停靠点，或先移除一个停靠点。	請選擇要移動的停靠點，或先移除一個。	移動する立ち寄り先を選ぶか、1件削除してください。	Zum Verschieben ein Zwischenziel wählen oder zuerst eines entfernen.
+That point is already in the list.	已添加该地点。	已加入此地點。	すでに追加されている地点です。	Dieser Punkt ist bereits in der Liste.
+Select a parking symbol or choose a facility from the list.	点击停车图标，或从列表中选择停车场。	點選停車圖示，或從清單選擇停車場。	駐車場を地図の記号か一覧から選んでください。	Parksymbol oder Parkplatz in der Liste wählen.
+Options •	选项 •	選項 •	設定 •	Optionen •
+Options	选项	選項	設定	Optionen
+Why?	原因	原因	理由	Warum?
+Departures and transfers	发车与换乘	班次與轉乘	発車・乗り継ぎ	Abfahrt und Umstieg
+Clear search	清空搜索	清除搜尋	検索をクリア	Suche löschen
+Any	不限	不限	制限なし	Egal
+Applies to transit searches, including onward rides. Other modes keep their own routes.	适用于所有公交行程，包括停车后的换乘。其他出行方式不受影响。	適用於所有大眾運輸行程，含停車後的轉乘。其他交通方式不受影響。	駐車後の乗り継ぎを含む公共交通の検索に適用します。他の移動手段には影響しません。	Gilt für ÖPNV-Suchen inklusive Weiterfahrt. Andere Verkehrsmittel bleiben unverändert.
+Service types	交通工具	運具類型	交通手段	Verkehrsmittel
+Include {0}	允许乘坐{0}	允許搭乘{0}	{0}を含める	{0} einschließen
+All available services	所有可用线路	所有可用路線	利用可能な全路線	Alle verfügbaren Linien
+Maximum transfers	最多换乘次数	轉乘次數上限	乗換回数の上限	Maximale Umstiege
+Total walking	步行总距离	步行總距離	徒歩の合計距離	Fußweg insgesamt
+Longest single walk	单段步行上限	單段步行上限	徒歩1区間の上限	Längster Fußweg
+Prefer a direct service	优先直达	直達優先	乗換なしを優先	Direktfahrt bevorzugen
+Choose line to exclude	选择要排除的线路	選擇要排除的路線	除外する路線を選ぶ	Auszuschließende Linie wählen
+Exclude a line	排除线路	排除路線	路線を除外	Linie ausschließen
+None	无	無	なし	Keine
+Find a line	搜索线路	搜尋路線	路線を検索	Linie suchen
+Allow all lines	允许所有线路	允許所有路線	全路線を許可	Alle Linien zulassen
+Exclude {0}	排除{0}	排除 {0}	{0}を除外	{0} ausschließen
+No matching line.	没有匹配的线路。	找不到相符的路線。	該当する路線がありません。	Keine passende Linie.
+Leg {0} details	第{0}段详情	第 {0} 段詳情	第{0}区間の詳細	Details zu Abschnitt {0}
++ {0} at this stop	在此停留{0}	在此停留 {0}	ここで{0}滞在	+ {0} Aufenthalt
+Back to directions	返回路线规划	返回路線規劃	ルート検索に戻る	Zurück zum Routenplaner
+Parking facility	停车场	停車場	駐車場	Parkplatz
+Through point	途经点	途經點	通過地点	Durchfahrt
+Move stop {0}	移动停靠点{0}	移動停靠點 {0}	立ち寄り先{0}を移動	Zwischenziel {0} verschieben
+Move stop {0} earlier	上移停靠点{0}	上移停靠點 {0}	立ち寄り先{0}を前へ	Zwischenziel {0} vorziehen
+Move stop {0} later	下移停靠点{0}	下移停靠點 {0}	立ち寄り先{0}を後ろへ	Zwischenziel {0} nach hinten
+Remove stop {0}	移除停靠点{0}	移除停靠點 {0}	立ち寄り先{0}を削除	Zwischenziel {0} entfernen
+Parking allowance	预留停车时间	預留停車時間	駐車の余裕時間	Parkzeit
+Time at stop	停留时间	停留時間	滞在時間	Aufenthalt
+Reduce stop {0} time	缩短第{0}站停留时间	縮短第 {0} 站停留時間	立ち寄り先{0}の滞在を短縮	Aufenthalt an Ziel {0} verkürzen
+Increase stop {0} time	增加第{0}站停留时间	增加第 {0} 站停留時間	立ち寄り先{0}の滞在を延長	Aufenthalt an Ziel {0} verlängern
+Then transit	再乘公交	轉搭大眾運輸	公共交通に乗換	Weiter per ÖPNV
+Then walk	再步行	再步行	徒歩で移動	Weiter zu Fuß
+Find a parking facility	搜索停车场	搜尋停車場	駐車場を検索	Parkplatz suchen
+Find parking	查找停车场	尋找停車場	駐車場を探す	Parkplatz finden
+Park at {0}	在{0}停车	在「{0}」停車	{0}に駐車	Parken an {0}
+Closed	已关闭	已關閉	閉鎖中	Geschlossen
+Select	选择	選取	選択	Auswählen
+More parking facilities	更多停车场	更多停車場	他の駐車場	Weitere Parkplätze
+Show more parking (	查看更多停车场 (	顯示更多停車場 (	駐車場をさらに表示 (	Mehr Parkplätze (
+No matching facilities.	没有匹配的停车场。	找不到相符的停車場。	該当する駐車場がありません。	Keine passenden Parkplätze.
+Choose your origin and destination in Directions first.	请先在路线规划中选择起终点。	請先在路線規劃中選擇起終點。	ルート検索で出発地と目的地を先に選んでください。	Zuerst im Routenplaner Start und Ziel wählen.
+Choose another P to compare a different facility.	选择其他P标记对比停车场。	點選其他 P 圖示以比較停車場。	別のPを選ぶと駐車場を比較できます。	Zum Vergleichen ein anderes P wählen.
+Select a P on the map or find a facility below. Space, internal access and fees are unverified.	点击地图上的P或在下方搜索停车场。空位、场内通道和收费尚未核实。	點選地圖上的 P 或在下方搜尋停車場。車位、場內動線與費用尚未確認。	地図のPを選ぶか下で検索します。空き状況・場内経路・料金は未確認です。	P auf der Karte wählen oder unten suchen. Freie Plätze, Wege vor Ort und Gebühren sind ungeprüft.
+Click a new position for stop {0}.	点击停靠点{0}的新位置。	點選停靠點 {0} 的新位置。	立ち寄り先{0}の新しい位置をクリックしてください。	Neue Position für Zwischenziel {0} anklicken.
+Select a stop to replace it. Arrows change the order.	点击停靠点可替换，使用箭头调整顺序。	點選停靠點即可替換，使用箭頭調整順序。	置き換える地点を選択します。矢印で順番を変更できます。	Zwischenziel zum Ersetzen wählen. Pfeile ändern die Reihenfolge.
+Click the map to add up to three stops in order. Drag a number to move it.	按顺序点击地图，最多添加3个停靠点。拖动编号可调整位置。	依序點選地圖，最多可加入 3 個停靠點。拖曳編號可移動位置。	地図を順にクリックして最大3か所追加できます。番号をドラッグして位置を変更します。	Bis zu drei Zwischenziele der Reihe nach anklicken. Zum Verschieben Nummer ziehen.
+Click a road to pass through it without stopping. Drag the numbered point to adjust.	点击道路添加不停留的途经点。拖动编号可调整位置。	點選道路加入不停留的途經點。拖曳編號即可調整。	停車せずに通る道路をクリックします。番号をドラッグして調整できます。	Straße zur Durchfahrt ohne Halt anklicken. Zum Anpassen Nummer ziehen.
+Checking each leg…	正在逐段检查…	正在逐段檢查…	各区間を確認中…	Abschnitte werden geprüft…
+Reset transit preferences	重置公交偏好	重設搭乘偏好	公共交通の設定をリセット	ÖPNV-Einstellungen zurücksetzen
+Reset	重置	重設	リセット	Zurücksetzen
+Undo last edit	撤销上次编辑	復原上次編輯	直前の変更を取り消す	Letzte Änderung rückgängig machen
+Undo	撤销	復原	元に戻す	Zurück
+Apply transit preferences	应用公交偏好	套用搭乘偏好	公共交通の設定を適用	ÖPNV-Einstellungen anwenden
+Apply	应用	套用	適用	Anwenden
+Return to original trip	返回原行程	返回原行程	元の経路に戻る	Zur ursprünglichen Fahrt
+Original trip	原行程	原行程	元の経路	Originalfahrt

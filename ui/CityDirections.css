@@ -586,3 +586,15 @@
 .cd-root .cd-rail-focus .cd-round,.cd-root .cd-rail-option .cd-round {width:26rem;height:26rem;}
 .cd-root .cd-rail-compare {font-size:13rem;height:27rem;min-width:68rem;border-radius:8rem;
     background-color:#edf3ff;color:#0b57d0;font-weight:600;margin-left:3rem;}
+
+/* Reserve room for localized controls at the minimum window size. */
+.cd-lang-de .cd-pa-link {font-size:14rem;padding:0 5rem;}
+.cd-lang-de .cd-panel .cd-head .cd-title {font-size:19rem;}
+.cd-lang-de .cd-panel .cd-action {font-size:16rem;}
+.cd-lang-de .cd-panel .cd-it-metric {font-size:13rem;}
+.cd-lang-de .cd-panel .cd-it-tab {font-size:14rem;}
+.cd-lang-ja .cd-panel .cd-pa-link {font-size:14rem;}
+.cd-lang-zh-TW .cd-panel .cd-mode-time,.cd-lang-zh-CN .cd-panel .cd-mode-time {font-size:13rem;}
+
+.cd-lang-zh-TW .cd-panel .cd-it-metric {font-size:13rem;}
+.cd-root .cd-panel .cd-costs .cd-it-between {flex-wrap:wrap;}

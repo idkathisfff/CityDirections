@@ -104,14 +104,14 @@ namespace CityDirections
                         step.segment+=leg.first;
                         step.at+=leg.at;
                         if(step.kind=="start" || walking.Count==2) {
-                            step.kind="walk";
+                            step.kind="walk";step.approach=true;step.target=leg.to;
                             step.text="Walk to "+(string.IsNullOrEmpty(leg.to)?"the stop":leg.to);
                         }
                         steps.Add(step);
                     }
                     continue;
                 }
-                steps.Add(new Instruction {kind="board",text=BoardingText(leg),
+                steps.Add(new Instruction {kind="board",target=leg.line.name,origin=leg.from,alight=leg.to,text=BoardingText(leg),
                     segment=leg.first,at=leg.at,leg=i,stop=0});
                 if(leg.stops==null || !journey.complete)continue;
                 for(int j=1;j<leg.stops.Count-1;j++) {
@@ -120,7 +120,7 @@ namespace CityDirections
                 }
             }
             if(steps.Count>0)steps[0].at=0;
-            steps.Add(new Instruction {kind="arrive",text="Arrive at "+(string.IsNullOrEmpty(destination)?"destination":destination),
+            steps.Add(new Instruction {kind="arrive",target=destination,text="Arrive at "+(string.IsNullOrEmpty(destination)?"destination":destination),
                 at=length,segment=parts.Count-1});
             for(int i=0;i+1<steps.Count;i++)steps[i].meters=Math.Max(0,steps[i+1].at-steps[i].at);
             return steps;

@@ -1,0 +1,72 @@
+Back to station	返回车站	返回車站	駅に戻る	Zurück zur Station
+Walking access	步行范围	步行範圍	徒歩圏	Fußwege
+Recheck walking access	重新计算步行范围	重新計算步行範圍	徒歩圏を再計算	Fußwege neu berechnen
+Reload station	刷新车站信息	重新載入車站資訊	駅情報を更新	Station aktualisieren
+Close station details	关闭车站详情	關閉車站詳情	駅の詳細を閉じる	Stationsdetails schließen
+Nearby entrance	附近入口	附近入口	付近の入口	Eingang in der Nähe
+Station entrance	车站入口	車站入口	駅の入口	Stationseingang
+\s· Off service	\s· 暂停服务	\s· 暫停服務	\s· 運行なし	\s· Außer Betrieb
+Entrance	入口	入口	入口	Eingang
+This platform is unavailable.	该站台不可用。	此月台無法使用。	この乗り場は利用できません。	Dieser Bahnsteig ist nicht verfügbar.
+Start transit here	从本站出发	從本站出發	ここから乗車	Hier einsteigen
+End transit here	在本站下车	在本站下車	ここで下車	Hier aussteigen
+Choose an entrance to set a building pin.	选择入口以标记建筑。	選擇入口以標記建築物。	入口を選ぶと建物にピンを立てられます。	Eingang wählen, um das Gebäude zu markieren.
+At entrance	就在入口处	就在入口處	入口付近	Am Eingang
+\s· Outside limit	\s· 超出范围	\s· 超出範圍	\s· 範囲外	\s· Außer Reichweite
+\s· Tracing path…	\s· 正在查找路径…	\s· 正在尋找路徑…	\s· 経路を検索中…	\s· Wegsuche…
+From station	从车站出发	從車站出發	駅から	Ab Station
+To station	前往车站	前往車站	駅まで	Zur Station
+{0} buildings	{0}栋建筑	{0} 棟建築物	建物{0}棟	{0} Gebäude
+Within {0} min	{0}分钟内	{0} 分鐘內	{0}分以内	In {0} Min.
+Selected building	所选建筑	選取的建築物	選択中の建物	Gewähltes Gebäude
+Clear walking path	清除步行路线	清除步行路線	徒歩経路を消去	Fußweg ausblenden
+Select a checked building to trace its walk.	选择已检查的建筑，查看步行路线。	選取已檢查的建築物，查看步行路線。	確認済みの建物を選ぶと徒歩経路を表示します。	Geprüftes Gebäude wählen, um den Fußweg zu sehen.
+Checking nearby entrances…	正在检查附近入口…	正在檢查附近入口…	付近の入口を確認中…	Eingänge werden geprüft…
+{0} / {1} checked	已检查{0} / {1}	已檢查 {0} / {1}	確認済み {0} / {1}	{0} / {1} geprüft
+\s· nearest only	\s· 仅检查最近的建筑	\s· 僅檢查最近的建築物	\s· 近い順に一部のみ	\s· nur nächste Gebäude
+{0} unknown (grey) · {1} outside limit	{0}处未知（灰色） · {1}处超出范围	{0} 處不明（灰色） · {1} 處超出範圍	不明（灰色）{0}件 · 範囲外{1}件	{0} unbekannt (grau) · {1} außer Reichweite
+Cancel walking analysis	取消步行分析	取消步行分析	徒歩圏の計算を中止	Berechnung abbrechen
+Nearby lots within 1.4 km · Recheck after edits.	仅检查1.4公里内的地块 · 修改后请重新计算。	僅檢查 1.4 公里內的土地 · 修改後請重新計算。	半径1.4 kmの敷地が対象です。編集後は再計算してください。	Grundstücke im Umkreis von 1,4 km · Nach Änderungen neu prüfen.
+Station details	车站详情	車站詳情	駅の詳細	Stationsdetails
+Looking up platforms…	正在查找站台…	正在尋找月台…	乗り場を検索中…	Bahnsteige werden gesucht…
+Some stops changed. Refresh the map for current options.	部分站点已变更，请刷新地图查看最新选项。	部分站點已變更，請重新整理地圖。	一部の停留所が変更されました。地図を更新してください。	Einige Halte wurden geändert. Bitte Karte aktualisieren.
+Choose an entrance or a service direction.	选择入口或乘车方向。	選擇入口或搭乘方向。	入口か運行方面を選択してください。	Eingang oder Fahrtrichtung wählen.
+Nearby ·\s	附近 ·\s	附近 ·\s	付近 ·\s	In der Nähe ·\s
+Stop group\s	站点组\s	站點群組\s	停留所グループ\s	Haltegruppe\s
+No passenger lines found at this entrance.	该入口没有可乘坐的客运线路。	此入口沒有可搭乘的客運路線。	この入口に旅客路線はありません。	Keine Personenlinien an diesem Eingang.
+City camera zoom range	城市镜头缩放范围	城市鏡頭縮放範圍	カメラのズーム範囲	Zoom der Stadtkamera
+Zoom in and click a moving vehicle or resident.	放大后点击行驶中的车辆或出行中的市民。	放大後點選行進中的車輛或市民。	拡大して移動中の車両や市民をクリックしてください。	Heranzoomen und fahrendes Fahrzeug oder gehenden Bürger anklicken.
+Click a place on the map to plan a trip.	点击地图上的地点规划路线。	點選地圖上的地點來規劃路線。	地図上の地点をクリックしてルートを検索できます。	Zum Planen einen Ort auf der Karte anklicken.
+Following the current path	正在跟随当前路线	正在跟隨目前路徑	現在の経路を追跡中	Aktueller Route folgen
+Toward {0}	前往{0}	前往{0}	{0}方面	Richtung {0}
+Stops & lines	站点与线路	站點與路線	駅・路線	Halte & Linien
+Clear trip	清除行程	清除行程	経路を消去	Fahrt löschen
+Clear	清除	清除	消去	Leeren
+No traffic or waiting. Favors fewer transfers.	不计拥堵和候车，优先少换乘。	不計塞車與等車，優先減少轉乘。	渋滞・待ち時間を除き、乗換の少ない経路を優先します。	Ohne Verkehr und Wartezeit. Wenige Umstiege bevorzugt.
+Clear roads. Includes turns and braking.	按畅通路况估算，含转弯和制动时间。	依順暢路況估算，含轉彎及煞車時間。	渋滞なし。右左折と減速を含みます。	Freie Fahrt, inkl. Abbiegen und Bremsen.
+Some route geometry is unavailable.	部分路段无法显示。	部分路段無法顯示。	経路の一部を表示できません。	Teile der Route fehlen auf der Karte.
+Using a walkable approach near the stop.	已选用站点附近可步行到达的入口。	已選用站點附近可步行抵達的入口。	停留所付近の徒歩で入れる経路を使用します。	Fußweg über einen nahen Zugang zur Haltestelle.
+Walking is {0} faster.	步行可快{0}。	走路快 {0}。	徒歩のほうが{0}早く着きます。	Zu Fuß geht es {0} schneller.
+Estimates include walking, waiting and riding.	预计用时含步行、候车和乘车时间。	預估時間包含步行、等車與搭車。	徒歩・待ち時間・乗車時間を含みます。	Inkl. Geh-, Warte- und Fahrzeit.
+Estimated travel time	预计用时	預估時間	予想所要時間	Geschätzte Dauer
+Show journey details	查看行程详情	查看行程詳情	経路の詳細を表示	Fahrtverlauf anzeigen
+Show routes	显示路线	顯示路線	ルートを表示	Routen anzeigen
+Show directions	查看分步指引	查看路線指引	道順を表示	Wegbeschreibung anzeigen
+Steps	分步指引	路線指引	道順	Wegdetails
+Stop following	停止跟随	停止跟隨	追跡を終了	Nicht mehr folgen
+Follow traveller	跟随出行者	跟隨旅客	移動を追跡	Person folgen
+Follow	跟随	跟隨	追跡	Folgen
+City camera	城市镜头	城市鏡頭	カメラ	Kamera
+Unavailable	不可用	無法使用	利用不可	Nicht verfügbar
+Restore standard city zoom	恢复默认缩放	還原預設縮放	標準のズームに戻す	Standardzoom wiederherstellen
+Extend city zoom to {0}×	将缩放范围扩大到{0}倍	將縮放範圍擴大至 {0} 倍	ズーム範囲を{0}倍に拡張	Zoombereich auf {0}× erweitern
+Standard	默认	預設	標準	Standard
+The current camera controls its own zoom range.	当前镜头有独立的缩放设置。	目前的鏡頭有獨立的縮放設定。	現在のカメラではズーム範囲が自動で決まります。	Die aktuelle Kamera regelt den Zoom selbst.
+Scroll over the city to zoom. This also works with Directions closed.	在城市上方滚动鼠标滚轮缩放，关闭路线规划后仍然有效。	在城市上方捲動滑鼠滾輪即可縮放，關閉路線規劃後仍有效。	街の上でホイールを回すと拡大・縮小できます。ルート検索を閉じた後も有効です。	Mit dem Mausrad über der Stadt zoomen. Funktioniert auch bei geschlossenem Routenplaner.
+Checking passenger lines and connections…	正在查找客运线路和换乘方案…	正在查詢客運路線和轉乘方式…	旅客路線と乗り継ぎを確認中…	Linien und Anschlüsse werden geprüft…
+Checking alternative routes…	正在查找备选路线…	正在尋找其他路線…	他のルートを検索中…	Alternativen werden geprüft…
+Clear pins	清除标记	清除圖釘	ピンを消去	Markierungen löschen
+Inspect selection	查看所选对象	查看選取的物件	選択中の対象を調べる	Auswahl prüfen
+Inspect another traveller	查看其他出行者	查看其他旅客	別の移動を調べる	Andere Fahrt prüfen
+Inspect traveller	查看出行轨迹	查看移動路徑	移動経路を調べる	Fahrt prüfen
+Stop picking pins	停止选点	停止選點	地点選択を終了	Punktauswahl beenden

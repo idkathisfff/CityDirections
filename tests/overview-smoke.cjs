@@ -94,7 +94,7 @@ async function host({source,initial}) {
     };
     window["cs2/api"]={
         bindValue:(_,key)=>key,
-        useValue:key=>JSON.stringify(values[key]),
+        useValue:key=>key==="language"?values.language||"en-US":JSON.stringify(values[key]),
         trigger:(_,type,cmd,arg)=>{
             calls.push([type,cmd,arg]);
             if(type==="command"&&cmd==="route"){

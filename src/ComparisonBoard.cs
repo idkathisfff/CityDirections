@@ -168,7 +168,7 @@ namespace CityDirections
             boardMessage="Saved for this city session.";
             if(!q.reverse)return;
             // Compute the opposite direction separately, including one-way roads.
-            var reverse=new TripMark{Id=++boardSerial,A=mark.B,B=mark.A,Name=mark.Name+" · Return",
+            var reverse=new TripMark{Id=++boardSerial,A=mark.B,B=mark.A,Name=mark.Name+GeneratedNames.Text(" · Return"),
                 Mode=mark.Mode,Wider=mark.Wider,Theory=mark.Theory,Preferences=mark.Preferences};
             benchmarks.Add(reverse);
             QueueBoard(reverse);
@@ -207,7 +207,7 @@ namespace CityDirections
                 var pin=pins[q.slot];
                 if(pin==null){boardMessage="Choose a place first.";return;}
                 if(bookmarks.Count>=PlaceLimit){boardMessage="Keep up to twenty places. Remove a place first.";return;}
-                bookmarks.Add(new PlaceMark{Id=++boardSerial,Name=BoardName(q.name,pin.Name??"Place"),Point=new SavedAccess(network,pin)});
+                bookmarks.Add(new PlaceMark{Id=++boardSerial,Name=BoardName(q.name,pin.Name??GeneratedNames.Text("Place")),Point=new SavedAccess(network,pin)});
                 boardMessage="Place saved for this city session.";
                 return;
             }

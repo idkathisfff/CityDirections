@@ -3,15 +3,21 @@
 # City Directions
 
 **A free route planner for Cities: Skylines II**<br>
-Windows · Public beta 0.9.1 · Tested on Steam build 1.7.0f1
+Windows · Public beta 0.9.2 · Tested on Steam build 1.7.0f1
+
+> **🌐 Available in 5 languages**<br>
+> **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)<br>
+> Automatically follows your game's language settings. Other languages fall back to English.
 
 Would a pedestrian bridge put another block within ten minutes of the station? Would your commuters still catch the bus if their train ran late? Pick two places in your city, follow the route and see where the time goes.
 
 [Player guide](docs/guide.md) · [Build from source](docs/build.md) · [Test results and limitations](docs/verification.md) · [Release notes](CHANGELOG.md)
 
-![Route choices and an interactive overview of the stock city](docs/images/01-routes.jpg)
+![The same turn-by-turn directions in four languages](docs/images/05-languages.jpg)
 
 ## Try it in your city
+
+![Route choices and an interactive overview of the stock city](docs/images/01-routes.jpg)
 
 1. Click the **route and pin icon** beside the info views in the upper-left toolbar. Click again to minimize or restore the planner. Choose streets, buildings or platforms for your start and destination.
 2. Switch between **Drive**, **Transit**, **Walk** and **Cycle**. Select a route to see the directions on city streets or expand the overview to pan and zoom.
@@ -21,7 +27,7 @@ Would a pedestrian bridge put another block within ten minutes of the station? W
 
 **Paradox Mods** · Look for [City Directions](https://mods.paradoxplaza.com/mods/174610/Windows) in the in-game browser, add it to your active playset and restart the game. If you previously installed a local copy, close the game and move its folder outside the Mods directory first.
 
-**GitHub** · Under Releases, download **CityDirections-v0.9.1.zip** from the release assets. GitHub's automatic source archives are for development. Close the game and extract the single `CityDirections` folder into the folder below.
+**GitHub** · Under Releases, download **CityDirections-v0.9.2.zip** from the release assets. GitHub's automatic source archives are for development. Close the game and extract the single `CityDirections` folder into the folder below.
 
 ~~~text
 %USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods
@@ -59,7 +65,7 @@ Under **Route options**, drag a through point, order up to three stops, or combi
 
 ![A driving trip with three ordered stops and individual dwell times](docs/images/04-stops.jpg)
 
-*These images show the interface replaying data from the bundled city. They contain no personal saves.*
+*These images show the interface using data from the bundled city and a sample trip. They contain no personal saves.*
 
 ## Before you play
 
@@ -72,4 +78,4 @@ Under **Route options**, drag a through point, order up to three stops, or combi
 
 Bug reports and ideas are welcome in Issues. Please include the game and mod versions, your mode of travel and steps to reproduce the problem. Remove personal information before attaching screenshots or log excerpts.
 
-This is an unofficial hobby project, independent of Paradox Interactive and the game's developers. AI assisted with programming, testing, documentation and release artwork. The mod is free to play and the source is visible for inspection. See [usage and rights](NOTICE.md).
+This is an unofficial hobby project, independent of Paradox Interactive and the game's developers. AI assisted with programming, testing, documentation, localization and release artwork. The mod is free to play and the source is visible for inspection. See [usage and rights](NOTICE.md).

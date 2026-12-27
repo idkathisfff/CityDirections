@@ -33,7 +33,11 @@ namespace CityDirections
                 changed=true;
             }
             if(changed)foreach(var instruction in Directions)
-                if(instruction.kind=="board")instruction.text=TransitLogic.BoardingText(Journey.legs[instruction.leg]);
+                if(instruction.kind=="board"){
+                    var leg=Journey.legs[instruction.leg];
+                    instruction.target=leg.line.name;
+                    instruction.text=TransitLogic.BoardingText(leg);
+                }
             return changed;
         }
 

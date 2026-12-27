@@ -68,6 +68,8 @@ if ($Test) {
     if ($LASTEXITCODE -ne 0) { throw 'Station inspection tests failed.' }
     & node.exe "$tests\ui-tests.mjs"
     if ($LASTEXITCODE -ne 0) { throw 'UI tests failed.' }
+    & node.exe "$tests\localization.mjs"
+    if ($LASTEXITCODE -ne 0) { throw 'Localization tests failed.' }
     & node.exe "$tests\rail-focus.cjs"
     if ($LASTEXITCODE -ne 0) { throw 'Railway focus tests failed.' }
 }

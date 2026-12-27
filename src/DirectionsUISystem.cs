@@ -28,7 +28,8 @@ namespace CityDirections
         // UISystemBase.gameMode is an allowed-modes mask, not the running mode.
         public override GameMode gameMode => GameMode.Game;
         readonly Queue<KeyValuePair<string,int>> commands = new Queue<KeyValuePair<string,int>>();
-        ValueBinding<string> state, movement, cartography;
+        ValueBinding<string> state, movement, cartography, language;
+        string lastLanguage;
         Network network;
         TripQuery search;
         ToolSystem tools;
@@ -85,6 +86,7 @@ namespace CityDirections
             cameras = World.GetOrCreateSystemManaged<CameraUpdateSystem>();
             overlay = World.GetOrCreateSystemManaged<OverlayRenderSystem>();
             waterSystem = World.GetOrCreateSystemManaged<Game.Simulation.WaterSystem>();
+            AddBinding(language = new ValueBinding<string>(Group, "language", "en-US"));
             AddBinding(state = new ValueBinding<string>(Group, "state", "{}"));
             AddBinding(movement = new ValueBinding<string>(Group, "motion", "{}"));
             AddBinding(cartography = new ValueBinding<string>(Group, "cartography", "{}"));
@@ -155,6 +157,13 @@ namespace CityDirections
         protected override void OnUpdate()
         {
             base.OnUpdate();
+            // Separate from the route snapshot so switching languages keeps the trip.
+            var locale=Game.SceneFlow.GameManager.instance.localizationManager?.activeLocaleId??"en-US";
+            if(locale!=lastLanguage){
+                GeneratedNames.SetLanguage(locale);
+                network.RefreshNames();
+                language.Update(lastLanguage=locale);
+            }
             MeasureAccess(true);
             UpdateWalkingAccess();
             MeasureAccess(false);

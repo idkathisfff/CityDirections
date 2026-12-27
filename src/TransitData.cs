@@ -111,7 +111,7 @@ namespace CityDirections
                 var flags=em.GetComponentData<TransportStop>(stop).m_Flags;
                 string name=network.StopName(w);
                 var call=new Call {Service=service,Waypoint=w,Place=stop,Index=i,Ordinal=service.Calls.Count+1,Point=p,
-                    Name=string.IsNullOrWhiteSpace(name) ? type+" stop "+(service.Calls.Count+1) : name,
+                    Name=string.IsNullOrWhiteSpace(name) ? string.Format(GeneratedNames.Text("{0} stop {1}"),GeneratedNames.Text(type),service.Calls.Count+1) : name,
                     Available=(flags&StopFlags.Active)!=0 };
                 service.At.Add(i,call); service.Calls.Add(call);
             }

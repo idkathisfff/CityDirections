@@ -1,0 +1,123 @@
+Theoretical ·\s	理想路况 ·\s	理想路況 ·\s	理想条件 ·\s	Idealfall ·\s
+No traffic or waiting	不计拥堵和候车	不計塞車和候車	渋滞・待ち時間なし	Ohne Verkehr und Wartezeit
+No traffic	不计拥堵	不計塞車	渋滞なし	Ohne Verkehr
+Cancel theoretical search	取消理想路线计算	取消理想路線計算	理想ルートの検索を中止	Suche nach Idealroute abbrechen
+Show normal routes	查看常规路线	查看一般路線	通常のルートを表示	Normale Routen anzeigen
+Theoretical best route	理想条件下的最佳路线	理想路況下的最佳路線	理想条件での最適ルート	Beste Route im Idealfall
+Checking stops and walking links…	正在检查站点和步行换乘路线…	正在檢查站點與步行轉乘路線…	停留所と乗換経路を確認中…	Haltestellen und Fußwege werden geprüft…
+Checking clear roads…	正在按畅通路况计算…	正在以順暢路況計算…	渋滞なしで計算中…	Freie Fahrt wird berechnet…
+Usual estimate\s	通常预计	一般預估\s	通常の目安\s	Übliche Fahrzeit\s
+{0} wait	候车{0}	等車 {0}	待ち時間{0}	{0} Wartezeit
+Ignore traffic and waiting at stops	不计道路拥堵和候车时间	不計塞車與等車時間	渋滞と待ち時間を除いて計算	Ohne Stau und Wartezeit
+Ignore traffic and keep speed limits	不计拥堵，仍遵守限速	不計塞車，仍遵守速限	速度制限を守り、渋滞なしで計算	Freie Fahrt mit Tempolimits
+Back	返回	返回	戻る	Zurück
+Cancel	取消	取消	キャンセル	Abbrechen
+Searching…	搜索中…	搜尋中…	検索中…	Suche…
+No other routes	没有其他路线	沒有其他路線	他のルートなし	Keine weiteren Routen
+Fewer routes	收起路线	收合路線	表示を減らす	Weniger Routen
+More routes	更多路线	更多路線	他のルート	Mehr Routen
+1 route	1条路线	1 條路線	1件のルート	1 Route
+{0} routes	{0}条路线	{0} 條路線	{0}件のルート	{0} Routen
+Show the first choices and keep the selected route	收起更多路线，保留当前选择	收合其他路線並保留目前選擇	選択したルートを残して最初の候補を表示	Erste Vorschläge und gewählte Route anzeigen
+Check more paths between these pins	查找起终点之间的其他路线	尋找起點與終點間的其他路線	この2地点を結ぶ他のルートを探す	Weitere Wege zwischen den Punkten suchen
+The main estimate uses posted speeds. Simulation shows elapsed trip time at 60 ticks per second, independent of playback speed or FPS.	主要用时按道路限速估算。模拟用时按每秒60个模拟刻度计算，不受游戏速度或帧率影响。	主要時間依道路速限估算。模擬時間以每秒 60 個模擬刻度換算，不受遊戲速度或畫面更新率影響。	主な所要時間は制限速度を基に計算します。シミュレーション時間は毎秒60ティック換算で、再生速度やFPSには左右されません。	Die Fahrzeit basiert auf Tempolimits. Die Simulation rechnet mit 60 Ticks pro Sekunde, unabhängig von Spieltempo und Bildrate.
+Simulation\s	模拟用时\s	模擬時間\s	シミュレーション\s	Simulation\s
+via {0}	途经{0}	行經{0}	{0}経由	Über {0}
+Route\s	路线\s	路線\s	ルート\s	Route\s
+Partial path	部分路径	部分路徑	経路の一部	Teilstrecke
+Remaining path	剩余路程	剩餘路程	残りの経路	Reststrecke
+Direct service	直达	直達	乗換なし	Direktverbindung
+{0} km/h average	均速{0}公里/小时	平均時速 {0} 公里	平均{0} km/h	Ø {0} km/h
+{0} high volume	车流量大{0}	車流量大 {0}	交通量大 {0}	{0} viel Verkehr
+{0} slow	缓行{0}	車流緩慢 {0}	低速区間 {0}	{0} stockend
+Fastest estimate	预计最快	預估最快	最短時間	Schnellste Route
+Driving	驾车	開車	車	Auto
+On foot	步行	步行	徒歩	Zu Fuß
+Cycling	骑行	單車	自転車	Rad
+Choose {0}	选择{0}	選取{0}	{0}を選ぶ	{0} wählen
+Previous directions	上一页指引	上一頁指引	前の案内	Vorherige Hinweise
+Steps {0}–{1} of {2}	第{0}–{1}步，共{2}步	第 {0}–{1} 步，共 {2} 步	全{2}件のうち{0}～{1}件	Schritte {0}–{1} von {2}
+More directions	下一页指引	下一頁指引	次の案内	Weitere Hinweise
+Ideal ·\s	理想 ·\s	理想 ·\s	理想 ·\s	Ideal ·\s
+Choose {0} route	选择用时{0}的路线	選取需時 {0} 的路線	{0}のルートを選択	Route wählen ({0})
+Arrived	已到达	已抵達	到着	Ziel erreicht
+Step\s	步驟\s	步驟\s	手順\s	Schritt\s
+Back to routes	返回路线列表	返回路線清單	ルート一覧に戻る	Zurück zu den Routen
+End of preview	预览结束	預覽結束	プレビュー終了	Ende der Vorschau
+In {0}	再过{0}	再過 {0}	{0}先	In {0}
+Hide overview	隐藏概览	隱藏總覽	マップを隠す	Übersicht ausblenden
+Show overview	显示概览	顯示總覽	マップを表示	Übersicht anzeigen
+Previous step	上一步	上一步	前の案内	Voriger Schritt
+Pause preview	暂停预览	暫停預覽	一時停止	Vorschau anhalten
+Play preview	播放预览	播放預覽	再生	Vorschau abspielen
+Next step	下一步	下一步	次の案内	Nächster Schritt
+{0} left	剩余{0}	還剩 {0}	残り{0}	Noch {0}
+Preview ·\s	预览 ·\s	預覽 ·\s	プレビュー ·\s	Vorschau ·\s
+\sof\s	\s/\s	\s/\s	\s/\s	\svon\s
+Exit preview	退出预览	結束預覽	プレビューを終了	Vorschau beenden
+Exit	退出	離開	終了	Beenden
+Street, address, building or station	街道、地址、建筑或车站	路名、地址、建築物或車站	道路名・住所・建物・駅	Straße, Adresse, Gebäude oder Bahnhof
+Street, address or place	街道、地址或地点	路名、地址或地點	道路名・住所・場所	Straße, Adresse oder Ort
+Cancel street search	取消搜索	取消搜尋	検索を中止	Suche abbrechen
+Choose a destination	选择目的地	選擇目的地	目的地を選択	Ziel auswählen
+Choose a starting point	选择起点	選擇起點	出発地を選択	Start auswählen
+Looking up places…	正在查找地点…	正在搜尋地點…	場所を検索中…	Ortssuche läuft…
+No matches. Try a street name or a number followed by the street.	没有找到匹配项。请尝试输入街道名，或在街道名前加上门牌号和空格。	找不到相符的地點。請輸入路名，或在路名前加上門牌號碼和空格。	見つかりません。道路名のみ、または番地・スペース・道路名の順に入力してください。	Keine Treffer. Straßennamen eingeben, ggf. mit vorangestellter Hausnummer.
+Page	页码	頁次	ページ	Seite
+Previous\s	上一页 ·\s	上一頁 ·\s	前へ ·\s	Zurück ·\s
+Next\s	下一页 ·\s	下一頁 ·\s	次へ ·\s	Weiter ·\s
+{0} / {1} aboard	载客{0} / {1}人	載客 {0} / {1} 人	乗車中 {0} / {1}人	{0} / {1} an Bord
+{0} in service	{0}辆运营中	營運中 {0} 輛	運行中 {0}台	{0} im Einsatz
+No vehicles in service	暂无运营车辆	目前無車輛行駛	運行中の車両なし	Keine Fahrzeuge im Einsatz
+{0} partial line	线路缺段 · 已知{0}	部分路段 · 已知 {0}	一部区間 {0}	Teilstrecke {0}
+{0} line	全长{0}	全長 {0}	全長{0}	Linienlänge {0}
+Fit line in city	在城市中查看全线	在城市中查看全線	街で路線全体を表示	Ganze Linie in der Stadt anzeigen
+Fit line	查看全线	查看全線	路線全体	Ganze Linie
+Boarding at {0}	正在{0}上客	正在「{0}」載客	{0}で乗車受付中	Einstieg an {0}
+Next ·\s	下一站 ·\s	下一站 ·\s	次は\s	Weiter ·\s
+Stop unavailable	站点不可用	站點無法使用	停留所情報なし	Halt nicht verfügbar
+Recenter on vehicle	将车辆移至地图中心	將車輛移至地圖中央	車両を中心に表示	Auf Fahrzeug zentrieren
+Clear vehicle	取消车辆选择	取消選取車輛	車両の選択を解除	Fahrzeug abwählen
+Choose a vehicle · orange means full	选择车辆 · 橙色表示满载	選取車輛 · 橘色表示客滿	車両を選択 · オレンジは満員	Fahrzeug wählen · Orange bedeutet voll
+Lines	线路	路線	路線	Linien
+Vehicles	车辆	車輛	車両	Fahrzeuge
+On board	车上人数	車上人數	乗車中	An Bord
+Waiting	候车	等車	待ち時間	Wartezeit
+Every {0}	每{0}一班	每 {0} 一班	{0}間隔	Alle {0}
+{0} vehicles	{0}辆车	{0} 輛車	車両数 {0}	{0} Fahrzeuge
+Open {0} stops	查看{0}沿途站点	查看 {0} 沿途站點	{0}の停車駅を表示	Halte von {0} anzeigen
+{0} stops	{0}站	{0} 站	{0}停留所	{0} Halte
+{0} stop	{0}站	{0} 站	{0}停留所	{0} Halt
+\s· Inactive	\s· 已停运	\s· 停駛中	\s· 運休中	\s· Außer Betrieb
+{0} waiting	{0}人候车	{0} 人等車	{0}人待ち	{0} wartend
+Stop\s	站点\s	站點\s	停留所\s	Halt\s
+{0} away	距此{0}	距離 {0}	{0}先	{0} entfernt
+Use {0} on {1}	选择{1}的{0}站	選取 {1} 的「{0}」站	{1}の{0}を選択	{0} der Linie {1} wählen
+Locate {0}	定位{0}	顯示「{0}」的位置	{0}の位置を表示	{0} anzeigen
+Loading services…	正在加载线路…	正在載入路線…	運行情報を読み込み中…	Linien werden geladen…
+This city has no passenger lines yet.	这座城市还没有客运线路。	這座城市還沒有客運路線。	この街にはまだ旅客路線がありません。	Noch keine Personenlinien in dieser Stadt.
+No matching stops or lines.	没有匹配的站点或线路。	找不到相符的站點或路線。	該当する駅・停留所や路線はありません。	Keine passenden Halte oder Linien.
+No queue data available.	暂无候车人数数据。	目前沒有等車人數資料。	待ち人数の情報がありません。	Keine Angaben zu Wartenden.
+No active stops available.	暂无运营中的站点。	目前沒有營運中的站點。	営業中の停留所がありません。	Keine aktiven Haltestellen verfügbar.
+Stops near your start	起点附近的站点	起點附近的站點	出発地付近の停留所	Halte in Startnähe
+Stops near map centre	地图中心附近的站点	地圖中心附近的站點	地図の中心付近の停留所	Halte nahe der Kartenmitte
+Browse stops and lines	浏览站点和线路	瀏覽站點與路線	駅・停留所と路線を探す	Halte und Linien durchsuchen
+All stops & lines	全部站点与线路	所有站點與路線	駅・停留所と路線の一覧	Alle Halte und Linien
+Return to trip	返回行程	返回行程	経路に戻る	Zurück zur Fahrt
+Trip	行程	行程	経路	Fahrt
+Set start	设为起点	設為起點	出発地に	Als Start
+Set destination	设为终点	設為終點	目的地に	Als Ziel
+Find stops and lines	搜索站点和线路	搜尋站點與路線	駅・停留所と路線を検索	Halte und Linien suchen
+Clear stop search	清空搜索	清除搜尋	検索をクリア	Suche löschen
+Find a stop on this line	搜索本线路的站点	搜尋本路線的站點	この路線の停留所を検索	Halt auf dieser Linie suchen
+Stop, line or service type	站点、线路或交通方式	站點、路線或運具	駅・停留所、路線、交通手段	Halt, Linie oder Verkehrsmittel
+Return to lines	返回线路列表	返回路線清單	路線一覧に戻る	Zurück zu den Linien
+Near start	起点附近	起點附近	出発地付近	Am Start
+Near map centre	地图中心附近	地圖中心附近	地図の中心	Kartenmitte
+Lines (	线路 (	路線 (	路線 (	Linien (
+Busiest	候车最多	等車人數	混雑順	Andrang
+Choose a line to see its map, vehicles and stops	选择线路，查看走向、车辆和站点	選取路線，查看路線圖、車輛與站點	路線を選ぶと路線図・車両・停留所を表示します	Linie für Karte, Fahrzeuge und Halte auswählen
+Largest queues first · clock for departures	按候车人数降序排列 · 点击时钟查看发车时间	依等車人數由多至少排列 · 點時鐘看班次	待ち人数順 · 時計で発車時刻を表示	Meiste Wartende zuerst · Uhr für Abfahrten
+Choose a start · clock for departures	选择起点 · 点击时钟查看发车时间	選擇起點 · 點時鐘看班次	出発地を選択 · 時計で発車時刻を表示	Start wählen · Uhr für Abfahrten
+Choose a destination · clock for departures	选择终点 · 点击时钟查看发车时间	選擇終點 · 點時鐘看班次	目的地を選択 · 時計で発車時刻を表示	Ziel wählen · Uhr für Abfahrten
+Results	结果	結果	検索結果	Treffer

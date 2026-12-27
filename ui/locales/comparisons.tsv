@@ -1,0 +1,90 @@
+Same time	用时相同	時間相同	同じ所要時間	Gleich lang
+{0} faster	快{0}	快 {0}	{0}短縮	{0} schneller
+{0} slower	慢{0}	慢 {0}	{0}増加	{0} langsamer
+Save trip	保存行程	儲存行程	経路を保存	Fahrt speichern
+Save place	保存地点	儲存地點	場所を保存	Ort speichern
+Why this route?	为什么选择这条路线？	為什麼選這條路線？	このルートの理由	Warum diese Route?
+Saved places	已保存的地点	已儲存的地點	保存した場所	Gespeicherte Orte
+Compare trip	对比行程	比較行程	経路を比較	Fahrt vergleichen
+Saved trips	已保存的行程	已儲存的行程	保存した経路	Gespeicherte Fahrten
+Back from comparisons	返回路线规划	返回路線規劃	比較を終了して戻る	Vergleich verlassen
+Close comparisons	关闭对比	關閉比較	比較を閉じる	Vergleich schließen
+Saved in this city until you exit or load a save.	仅在本次游戏中保留，退出或读档后清空。	只保留到您離開城市或載入存檔為止。	都市を離れるかセーブデータを読み込むまで保存されます。	Bleibt bis zum Verlassen der Stadt oder Laden eines Spielstands erhalten.
+Both paths	两条路线	兩條路線	両方	Beide
+Dashed ·\s	虚线 ·\s	虛線 ·\s	破線 ·\s	Gestrichelt ·\s
+Solid ·\s	实线 ·\s	實線 ·\s	実線 ·\s	Durchgezogen ·\s
+Distance	距离	距離	距離	Strecke
+Walking	步行	步行	徒歩	Gehzeit
+Riding	乘车	搭車	乗車	Fahrzeit
+Simulation	模拟用时	模擬時間	シミュレーション	Simulation
+City time	游戏内时间	遊戲內時間	ゲーム内時間	Stadtzeit
+Clear ride	畅通时乘车	順暢時車程	渋滞なしの乗車	Freie Fahrt
+Clear drive	畅通时驾车	順暢時開車	渋滞なしの運転	Freie Fahrt
+Running difference	行驶时间差	行駛時間差	走行時間差	Fahrzeitdifferenz
+Extra ride time	额外乘车时间	額外車程	乗車時間の増加	Mehrfahrzeit
+Traffic delay	拥堵延误	塞車延誤	渋滞の遅れ	Zeitverlust
+Checked at {0}	检查时间 {0}	檢查時間 {0}	{0}時点	Stand {0}
+A separate clear-time estimate is unavailable.	没有单独的畅通用时估算。	無法單獨估算路況順暢時的車程。	渋滞なしの所要時間を個別に計算できません。	Keine gesonderte Schätzung für freie Fahrt.
+Retry comparison	重新对比	重新比較	再比較	Erneut vergleichen
+Usual	常规	一般	通常	Normal
+Clear pick	理想路线	理想路線	理想ルート	Idealroute
+Other	其他	其他	その他	Alternative
+Only one path was verified.	仅确认了一条可行路线。	只確認了一條可行路線。	確認できた経路は1件だけです。	Nur eine Route bestätigt.
+The same path was selected in both searches.	两次规划选中了同一路线。	兩次規劃選到相同路線。	どちらの検索でも同じ経路が選ばれました。	Beide Suchen ergaben dieselbe Route.
+Different paths have the same estimated time.	路线不同，预计用时相同。	路線不同，預估時間相同。	経路は異なりますが所要時間は同じです。	Andere Route, gleiche geschätzte Dauer.
+The selected path is {0} in usual conditions.	常规情况下，所选路线{0}。	一般情況下，所選路線{0}。	通常条件で選択した経路の所要時間は{0}。	Unter normalen Bedingungen ist die gewählte Route {0}.
+This is the selected clear route with usual conditions restored.	这里按常规路况重新估算所选理想路线。	這是以一般路況重新估算的理想路線。	理想ルートを通常の条件で再計算した結果です。	Die gewählte Idealroute unter normalen Bedingungen.
+Other path ·\s	另一条路线 ·\s	另一條路線 ·\s	別の経路 ·\s	Alternative ·\s
+Selected	已选	已選	選択中	Gewählt
+Both candidates use your transit options.	两条路线均采用你的公交偏好。	兩條路線都套用您的搭乘偏好。	どちらの候補にも公共交通の設定が適用されます。	Beide Routen nutzen Ihre ÖPNV-Einstellungen.
+The original estimate was {0}. This check sampled current conditions.	原预计用时{0}，本次按当前情况重新估算。	原先預估 {0}，這次依目前狀況重新估算。	前回は{0}でした。今回は現在の状況で計算しています。	Ursprünglich {0}. Jetzt mit aktuellen Bedingungen geprüft.
+Extra ride time can include stops and vehicle differences. Transfer walks count toward walking.	停站和车辆差异都可能增加乘车时间。换乘步行计入步行时间。	停靠與車輛差異都可能增加車程。轉乘步行計入步行時間。	停車や車両の違いで乗車時間が延びる場合があります。乗換時の徒歩は歩行時間に含みます。	Halte und Fahrzeugtyp können die Fahrzeit verlängern. Umstiegswege zählen als Gehzeit.
+\s· Clear	\s· 畅通	\s· 順暢	\s· 理想	\s· Freie Fahrt
+Trip name	行程名称	行程名稱	経路名	Name der Fahrt
+Place name	地点名称	地點名稱	場所の名前	Ortsname
+Also save reverse	同时保存返程	一併儲存回程	復路も保存	Rückfahrt speichern
+The return trip gets its own search and baseline.	返程会单独规划并保存为对比基准。	回程會另外規劃，並建立自己的比較基準。	復路は別に検索し、比較用の基準も個別に保存します。	Die Rückfahrt erhält eine eigene Suche und einen eigenen Vergleichswert.
+Place no longer available	该地点已不可用	此地點已無法使用	利用できなくなった場所	Ort nicht mehr verfügbar
+Remove {0}	移除{0}	移除「{0}」	{0}を削除	{0} entfernen
+Use {0} as destination	将{0}设为终点	將「{0}」設為終點	{0}を目的地に設定	{0} als Ziel setzen
+Use {0} as start	将{0}设为起点	將「{0}」設為起點	{0}を出発地に設定	{0} als Start setzen
+Using this platform switches to Transit.	选择此站台将切换到公交模式。	選擇此月台會切換到大眾運輸。	乗り場を選ぶと公共交通に切り替わります。	Mit diesem Bahnsteig wird auf ÖPNV umgestellt.
+Choose a start or destination, then save it for another trip.	选择起点或终点，保存后可用于其他行程。	選擇並儲存起點或終點，方便下次使用。	出発地か目的地を選んで保存すると、別の経路でも使えます。	Start oder Ziel wählen und für weitere Fahrten speichern.
+Unresolved	无法确认	無法確認	未確認	Ungeklärt
+Pending	待检查	待檢查	確認待ち	Ausstehend
+{0} of {1} compared	已对比{0} / {1}	已比較 {0} / {1}	比較済み {0} / {1}	{0} von {1} verglichen
+Median ·\s	中位数 ·\s	中位數 ·\s	中央値 ·\s	Median ·\s
+{0} unresolved	{0}项未确认	{0} 項未確認	未確認{0}件	{0} ungeklärt
+Saved	收藏	收藏	保存済み	Gespeichert
+Faster	更快	較快	短縮	Schneller
+Slower	更慢	較慢	延長	Langsamer
+Issues	问题	問題	問題	Probleme
+Compare {0}	对比{0}	比較「{0}」	{0}を比較	{0} vergleichen
+Save a route before editing a road or service, then check the same trip again.	修改道路或线路前先保存行程，完成后重新检查即可对比。	調整道路或班次前先儲存行程，再重新檢查同一趟行程。	道路や路線を変更する前に経路を保存し、変更後に再確認してください。	Fahrt vor dem Umbau einer Straße oder Linie speichern und anschließend erneut prüfen.
+From {0}	从{0}出发	從「{0}」出發	{0}から	Von {0}
+\s· Usual	\s· 常规	\s· 一般	\s· 通常	\s· Normal
+\s· More routes	\s· 更多路线	\s· 更多路線	\s· 他のルート	\s· Mehr Routen
+\s· Saved options	\s· 已保存的偏好	\s· 已儲存偏好	\s· 保存した設定	\s· Gespeicherte Optionen
+Same path	路线未变	路線相同	同じ経路	Gleiche Route
+Old path unavailable	原路线不可用	原路線已無法使用	以前の経路は利用不可	Alte Route nicht verfügbar
+Path changed	路线已变更	路線已變更	経路変更あり	Route geändert
+Saved ·\s	保存时 ·\s	儲存時 ·\s	保存時 ·\s	Gespeichert ·\s
+Now ·\s	现在 ·\s	目前 ·\s	現在 ·\s	Jetzt ·\s
+Current best among matching options. Traffic and departures may differ between checks.	这是当前符合条件的最佳路线。每次检查时，路况和班次可能不同。	這是目前符合條件的最佳路線。每次檢查的路況和班次可能不同。	現在の条件に合う最適な経路です。交通状況や発車時刻は確認のたびに変わることがあります。	Beste passende Route zurzeit. Verkehr und Abfahrten können sich zwischen Prüfungen ändern.
+Replace baseline	更新基准	更新基準	基準を更新	Referenz ändern
+Keep trip	保留行程	保留行程	経路を残す	Fahrt behalten
+Confirm removal	确认删除	確認刪除	削除する	Löschen bestätigen
+Remove saved trip	删除行程	刪除行程	経路を削除	Fahrt löschen
+Open trip restores the endpoints and mode, then runs a fresh search.	打开行程会恢复起终点和出行方式，并重新规划路线。	開啟行程會還原起終點和交通方式，再重新規劃。	開くと出発地・目的地・移動手段を復元して再検索します。	Beim Öffnen werden Start, Ziel und Verkehrsmittel übernommen und die Route neu berechnet.
+Cancel check	取消检查	取消檢查	確認を中止	Prüfung abbrechen
+Recheck	重新检查	重新檢查	再確認	Erneut prüfen
+Save start	保存起点	儲存起點	出発地を保存	Start speichern
+Save end	保存终点	儲存終點	目的地を保存	Ziel speichern
+Open trip	打开行程	開啟行程	経路を開く	Fahrt öffnen
+Recheck trip	重新检查行程	重新檢查行程	経路を再確認	Fahrt neu prüfen
+Check all	全部检查	全部檢查	すべて確認	Alle prüfen
+Trips ·\s	行程 ·\s	行程 ·\s	経路 ·\s	Fahrten ·\s
+Places ·\s	地点 ·\s	地點 ·\s	場所 ·\s	Orte ·\s
+Undo baseline change	撤销基准更新	復原基準變更	基準の変更を取り消す	Referenz zurücksetzen
+Checking {0} of {1}…	正在检查{0} / {1}…	正在檢查 {0} / {1}…	確認中 {0} / {1}…	Prüfe {0} von {1}…
+Loading…	加载中…	載入中…	読み込み中…	Laden…

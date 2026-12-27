@@ -1,0 +1,130 @@
+Direct first	直达优先	直達優先	乗換なし優先	Direkt zuerst
+Fastest	最快	最快	早い順	Zeit
+Less walking	少步行	少走路	徒歩少なめ	Fußweg
+Transfers	换乘	轉乘	乗換	Umstiege
+Fare	票价	票價	運賃	Preis
+In motion	在途	移動時間	移動時間	Fahrzeit
+Transit journey · includes waiting	公交行程 · 含候车时间	大眾運輸行程 · 含等車時間	公共交通機関の経路（待ち時間込み）	ÖPNV-Fahrt inkl. Wartezeit
+Sorted by walking + riding time. Totals include waiting.	按步行和乘车总时长排序。总用时包含候车时间。	依步行加乘車時間排序。總時間包含等車時間。	徒歩と乗車時間の合計順。所要時間には待ち時間も含みます。	Nach Geh- und Fahrzeit sortiert. Gesamtzeit inkl. Wartezeit.
+{0} walk	步行{0}	步行 {0}	徒歩{0}	{0} zu Fuß
+At the stop	已在站点	已在站點	乗り場に到着	An der Haltestelle
+\sthen\s	，换乘	，轉乘\s	\s→\s	, dann\s
+Select journey {0} via {1}	选择方案{0}，乘坐{1}	選擇行程 {0}，搭乘 {1}	経路{0}を選択（{1}）	Fahrt {0} mit {1} wählen
+{0} in motion	在途{0}	移動 {0}	移動{0}	{0} unterwegs
+View journey {0}	查看行程{0}	查看行程 {0}	経路{0}の詳細	Fahrt {0} anzeigen
+Wait	候车	等車	待ち	Warten
+Ride	乘车	搭車	乗車	Fahrt
+Departures at {0}	查看{0}的发车时间	查看「{0}」的班次	{0}の発車案内	Abfahrten an {0}
+Interval unavailable	发车间隔未知	查無班距	運行間隔不明	Takt unbekannt
+Boarding	上客中	上車中	乗車中	Einstieg
+Due	即将到站	即將到站	まもなく	Gleich
+Inactive stop	站点已停用	站點已停用	休止中の停留所	Halt außer Betrieb
+No active vehicles	暂无运营车辆	目前無車輛行駛	運行車両なし	Keine aktiven Fahrzeuge
+\s· Full	\s· 满载	\s· 客滿	\s· 満員	\s· Voll
+\s· Busy	\s· 拥挤	\s· 擁擠	\s· 混雑	\s· Stark belegt
+From now	距现在	距現在	現在から	Ab jetzt
+Planned	计划乘坐	預計搭乘	乗車予定	Geplant
+Est. arrival	预计到站	預計到站	到着予定	Ankunft ca.
+Est. departure	预计发车	預計發車	発車予定	Abfahrt ca.
+Now	现在	現在	今	Jetzt
+Departure is due. Boarding is still in progress.	已到发车时间，仍在上客。	已到發車時間，仍有乘客上車。	発車時刻ですが、まだ乗車できます。	Abfahrtszeit erreicht. Einstieg noch möglich.
+Est. arrivals ·\s	预计到站 ·\s	預計到站 ·\s	到着予定 ·\s	Ankunft ca. ·\s
+Arrival times unavailable	暂无到站时间	查無到站時間	到着時刻不明	Ankunftszeiten unbekannt
+Queue unavailable	候车人数未知	等車人數不明	待ち人数不明	Wartezahl unbekannt
+{0} vehicles on line	全线{0}辆车	全線 {0} 輛車	路線全体で{0}台	{0} Fahrzeuge auf der Linie
+{0} vehicle on line	全线{0}辆车	全線 {0} 輛車	路線全体で{0}台	{0} Fahrzeug auf der Linie
+Boarding now	正在上客	開放上車	乗車受付中	Einstieg läuft
+Next vehicle	下一班	下一班	次の便	Nächste Fahrt
+Whole line	全线	全線	路線全体	Ganze Linie
+Return to stops	返回站点列表	返回站點清單	停留所一覧に戻る	Zurück zu den Halten
+Stops	站点	站點	停留所	Halte
+Stop departures	本站发车信息	本站發車資訊	発車案内	Abfahrten
+This stop has changed. Recalculate the trip.	站点已变更，请重新规划行程。	站點已變更，請重新規劃行程。	停留所が変更されました。再検索してください。	Halt geändert. Fahrt neu berechnen.
+Checking this stop…	正在查询站点…	正在查詢站點…	停留所を確認中…	Halt wird geprüft…
+At this stop now	本站实时情况	本站即時狀況	現在の停留所情報	Aktuell an diesem Halt
+View in city	在城市中查看	在城市中查看	街で見る	In der Stadt zeigen
+Other services	其他线路	其他路線	他の路線	Weitere Linien
+Within 125 m	125米内	125 公尺內	125 m以内	Im Umkreis von 125 m
+Departures for {0} at {1}	{0}在{1}的发车时间	{0} 在「{1}」的班次	{1}の発車案内（{0}）	Abfahrten von {0} an {1}
+Same stop	同站	同站	同じ乗り場	Gleicher Halt
+Services	线路	路線	路線	Linien
+Nearby distances are straight-line estimates. Use a trip to check the walk.	附近距离为直线距离，实际步行距离请以路线规划为准。	附近距離為直線距離，請規劃行程查看實際步行距離。	付近の距離は直線距離です。実際の徒歩経路はルート検索で確認できます。	Angaben in Luftlinie. Für den Fußweg eine Fahrt planen.
+No other passenger services within 125 m.	125米内没有其他客运线路。	125 公尺內沒有其他客運路線。	125 m以内に他の旅客路線はありません。	Keine weiteren Linien im Umkreis von 125 m.
+Live estimate	实时预测	即時預估	リアルタイム予測	Live-Prognose
+Service interval	发车间隔	班距	運行間隔	Takt
+Stop average	本站平均值	本站平均	この停留所の平均	Mittelwert am Halt
+Typical wait	通常候车时间	一般等車時間	通常の待ち時間	Übliche Wartezeit
+No timing data	暂无时间数据	無時間資料	時刻情報なし	Keine Zeitdaten
+Board now. Departure is due.	请立即上车，即将发车。	請立即上車，即將發車。	まもなく発車します。すぐにご乗車ください。	Jetzt einsteigen. Die Abfahrt steht bevor.
+Due to leave as you reach the stop. This connection is tight.	到站时正好发车，可能赶不上。	抵達時剛好發車，可能趕不上。	停留所に着く頃に発車するため、乗り継ぎに余裕がありません。	Abfahrt bei Ihrer Ankunft. Der Anschluss ist knapp.
+Boarding when you reach the stop. Leaves {0} later.	到站时可上车，{0}后发车。	抵達時即可上車，{0} 後發車。	到着時に乗車でき、その{0}後に発車します。	Einstieg bei Ankunft möglich. Abfahrt {0} später.
+Boarding now. Leaves in {0}.	正在上客，{0}后发车。	現正開放上車，{0} 後發車。	現在乗車できます。{0}後に発車します。	Einstieg läuft. Abfahrt in {0}.
+Arrives {0} after you	您到站后还需等{0}	抵達後再等 {0}	乗り場に着いてから{0}後に到着	Ankunft {0} nach Ihnen
+Arrives in {0}	{0}后到站	{0} 後到站	あと{0}で到着	Ankunft in {0}
+{0} at the stop	停站{0}	停靠 {0}	停車{0}	{0} Aufenthalt
+{0} boarding	上客{0}	上車時間 {0}	乗車時間{0}	{0} Einstiegszeit
+Estimated from the last departure and the service interval.	按上一班发车时间和发车间隔估算。	依上一班發車時間與班距估算。	前の便の発車時刻と運行間隔から推定しています。	Aus letzter Abfahrt und Takt geschätzt.
+Based on recent waits at this stop.	根据本站近期候车时间估算。	依本站近期等車時間估算。	この停留所の最近の待ち時間に基づく予測です。	Aus den letzten Wartezeiten an diesem Halt geschätzt.
+Half the service interval. No live departure could be matched.	未找到对应的实时班次，按发车间隔的一半估算。	找不到相符的即時班次，以班距的一半估算。	該当する発車情報がないため、運行間隔の半分で計算しています。	Keine passende Live-Abfahrt. Geschätzt mit dem halben Takt.
+No wait included. Departure time is unavailable.	发车时间未知，未计入候车时间。	查無發車時間，未計入等車時間。	発車時刻が不明のため、待ち時間は含まれていません。	Abfahrtszeit unbekannt. Wartezeit nicht eingerechnet.
+Wait at stop	到站后候车	到站後等車	乗り場での待ち時間	Wartezeit am Halt
+Planned wait	预计候车	預估等車時間	待ち時間の目安	Geplante Wartezeit
+No wait	无需候车	不用等車	待ち時間なし	Keine Wartezeit
+The vehicle boarding now is full.	本站车辆已满载。	目前停靠的車輛已客滿。	停車中の車両は満員です。	Das Fahrzeug am Halt ist voll.
+You reach the stop in {0}, after an earlier departure.	您将在{0}后到站，赶不上较早的班次。	您會在 {0} 後抵達，趕不上前一班車。	乗り場まで{0}かかるため、前の便には間に合いません。	Sie erreichen den Halt in {0}. Die frühere Fahrt ist dann schon weg.
+Expected {0}	预计乘坐的{0}	預計搭乘的{0}	乗車予定の{0}	Erwartet · {0}
+Fleet estimate	按车队估算	依車隊估算	車両構成から推定	Flottenschätzung
+Line model	线路模型	路線模型	路線モデル	Linienmodell
+Estimated {0}	按{0}估算	依{0}估算	{0}の推定値	Schätzung · {0}
+{0} speeds	{0}速度	{0}速度	{0}の速度	Geschwindigkeit · {0}
+Ride average	平均速度	平均速度	平均速度	Durchschnitt
+Possible peak	可达峰值	最高可達	到達可能速度	Spitze
+Assumed limit	假定限速	推估速限	想定上限	Annahme
+{0} limit	{0}限速	{0}速限	{0}の上限	Limit · {0}
+Acceleration and braking are estimated.	加速和制动时间为估算值。	加速和煞車時間為估計值。	加減速は推定値です。	Beschleunigen und Bremsen geschätzt.
+Includes acceleration and braking.	已计入加速和制动时间。	已計入加速和煞車時間。	加減速を含みます。	Mit Beschleunigen und Bremsen.
+\sSome road limits are unavailable.	部分道路限速未知。	部分道路速限不明。	一部の道路の制限速度は不明です。	\sEinige Straßenlimits sind unbekannt.
+\sSome track limits are unavailable.	部分轨道限速未知。	部分軌道速限不明。	一部の区間の制限速度は不明です。	\sEinige Streckenlimits sind unbekannt.
+{0} ticket	票价{0}	票價 {0}	運賃 {0}	Fahrkarte {0}
+{0} timed segment	实测{0}段	實測 {0} 段	実測{0}区間	{0} Abschnitt gemessen
+{0} timed segments	实测{0}段	實測 {0} 段	実測{0}区間	{0} Abschnitte gemessen
+\s· Estimated ride	\s· 乘车时间为估算值	\s· 車程為估計值	\s· 乗車時間は推定	\s· Fahrzeit geschätzt
+\s· Includes {0} extra for slow traffic	\s· 含拥堵延误{0}	\s· 含塞車延誤 {0}	\s· 渋滞による遅れ{0}を含む	\s· Davon {0} verkehrsbedingt
+At boarding stop now	上车站实时情况	上車站即時狀況	乗車地点の現在の状況	Aktuell am Einstieg
+From boarding	上车后	上車後	乗車から	Ab Einstieg
+Board	上车	上車	乗車	Einstieg
+Get off	下车	下車	降車	Ausstieg
+Start	起点	起點	出発	Start
+Stop sequence unavailable for this ride.	暂无此段乘车的沿途站点信息。	查無這段車程的停靠順序。	この区間の停車順は不明です。	Haltefolge dieser Fahrt unbekannt.
+Waiting is excluded. Clocks show live arrivals.	不计候车时间。点击时钟查看实时到站信息。	不計等車時間。點選時鐘查看即時到站資訊。	待ち時間は含みません。時計で現在の到着予測を確認できます。	Ohne Wartezeit. Die Uhren zeigen Live-Ankünfte.
+Select a stop clock to see current arrivals.	点击站点旁的时钟查看实时到站信息。	點選站點旁的時鐘查看即時到站資訊。	停留所の時計を選ぶと現在の到着予測を表示します。	Für Live-Ankünfte die Uhr am Halt wählen.
+Planned wait {0} · select a clock to see arrivals at that stop.	预计候车{0} · 点击时钟查看本站到站信息。	預估等車 {0} · 點選時鐘查看本站到站資訊。	待ち時間の目安は{0}です。時計で各停留所の到着予測を確認できます。	Geplante Wartezeit {0} · Uhr für Ankünfte am Halt wählen.
+Use the dotted path in the overview to find this connection.	按概览地图上的虚线步行换乘。	依總覽地圖上的虛線步行轉乘。	マップの点線に沿って乗り換えてください。	Der gepunkteten Linie in der Übersicht folgen.
+Show walk in city	在城市中查看步行路线	在城市中查看步行路線	街で徒歩経路を表示	Fußweg in der Stadt anzeigen
+Parts of this trip have missing stops or geometry.	部分路段缺少站点或路线数据。	部分路段缺少站點或路線資料。	一部の停留所または経路データがありません。	Für Teile der Fahrt fehlen Halte oder Wegdaten.
+Transfer walk	步行换乘	步行轉乘	乗換徒歩	Umstiegsweg
+Walking directions to {0}	步行至{0}的路线	步行至「{0}」的路線	{0}までの徒歩経路	Fußweg nach {0}
+To {0}	前往{0}	前往 {0}	{0}まで	Nach {0}
+Wait unknown	候车时间未知	等車時間不明	待ち時間不明	Wartezeit unbekannt
+Boarding on arrival	到站即可上车	到站即可上車	到着後すぐ乗車可	Sofortiger Einstieg
+{0} to depart	距发车{0}	距發車 {0}	発車まで{0}	Abfahrt in {0}
+Ride details for {0}	{0}乘车详情	{0} 乘車詳情	{0}の乗車詳細	Fahrtdetails für {0}
+Boarding stop	上车站	上車站	乗車地点	Einstieg
+Stops unavailable	站点信息缺失	查無停靠站點	停車情報なし	Halte unbekannt
+Alighting stop	下车站	下車站	降車地点	Ausstieg
+{0} at the stop before departure	发车前停站{0}	發車前停靠 {0}	発車まで{0}停車	{0} Aufenthalt vor Abfahrt
+Departures	发车信息	發車資訊	発車案内	Abfahrten
+Journey	行程	行程	経路	Fahrt
+Ride details	乘车详情	乘車詳情	乗車の詳細	Fahrtdetails
+Walking directions	步行路线	步行路線	徒歩経路	Fußweg
+Journey details	行程详情	行程詳情	経路の詳細	Fahrtverlauf
+Return to ride	返回乘车详情	返回乘車詳情	乗車詳細に戻る	Zurück zur Teilfahrt
+Return to journey	返回行程	返回行程	経路に戻る	Zurück zur Fahrt
+Return to route choices	返回路线选择	返回路線選擇	ルート選択に戻る	Zurück zur Routenauswahl
+Fit trip in the city	在城市中查看全程	在城市中查看全程	街で全経路を表示	Ganze Fahrt in der Stadt anzeigen
+Fit route	查看全程	查看全程	全経路	Gesamtroute
+Toggle journey map	显示或隐藏行程地图	顯示或隱藏行程地圖	経路マップの表示切替	Routenkarte umschalten
+Hide map	隐藏地图	隱藏地圖	地図を隠す	Ausblenden
+Map	地图	地圖	地図	Karte
+Preview trip	预览行程	預覽行程	経路をプレビュー	Fahrtvorschau
+Preview	预览	預覽	プレビュー	Vorschau

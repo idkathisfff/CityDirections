@@ -1,0 +1,34 @@
+Choose both endpoints on the current map before planning.	请先在当前地图选择起点和终点。	請先在目前地圖選擇起點與終點。	この地図で出発地と目的地を選んでください。	Auf der aktuellen Karte Start und Ziel wählen.
+Choose a through point, one to three visits or one parking facility.	请选择一个途经点、1至3个停靠点或一个停车场。	請選擇一個途經點、1 至 3 個停靠點或一座停車場。	通過地点1か所、立ち寄り先1～3か所、または駐車場1か所を選択してください。	Einen Durchfahrtspunkt, ein bis drei Zwischenziele oder einen Parkplatz wählen.
+Invalid point or stop duration.	地点或停留时间无效。	地點或停留時間無效。	地点か滞在時間が無効です。	Ungültiger Punkt oder Aufenthalt.
+Point {0} is unavailable. Pick a building or a nearby street again.	地点{0}不可用，请重新选择建筑或附近街道。	地點 {0} 無法使用，請重選建築物或附近道路。	地点{0}は利用できません。建物か近くの道路を選び直してください。	Punkt {0} nicht verfügbar. Gebäude oder nahe Straße neu wählen.
+Select an active public parking facility.	请选择开放的公共停车场。	請選擇開放中的公共停車場。	利用できる公共駐車場を選んでください。	Geöffneten öffentlichen Parkplatz wählen.
+Choose a building entrance or road for this visit.	请选择建筑入口或道路作为停靠点。	請選擇建築物入口或道路作為停靠點。	立ち寄り先として建物の入口か道路を選んでください。	Gebäudeeingang oder Straße für den Halt wählen.
+Leg {0}. {1}	第{0}段：{1}	第 {0} 段：{1}	第{0}区間：{1}	Abschnitt {0} · {1}
+No continuous route was verified. Move this point and retry.	未找到连通路线，请移动此点后重试。	找不到可通行的路線，請移動此點再試。	経路がつながりません。地点を移動して再試行してください。	Keine durchgängige Route. Punkt verschieben und erneut versuchen.
+No verified connection at {0}. Choose another entrance.	无法确认{0}的连接路径，请改选入口。	無法確認「{0}」的銜接路徑，請選其他入口。	{0}での接続を確認できません。他の入口を選んでください。	Keine bestätigte Verbindung bei {0}. Anderen Eingang wählen.
+No public driving access to that parking facility.	没有公共道路通往该停车场。	沒有公共道路通往此停車場。	この駐車場には公道から入れません。	Keine öffentliche Zufahrt zum Parkplatz.
+The route changed while planning. Try again.	规划时路线已变更，请重试。	規劃途中路線已變更，請再試。	検索中に経路が変わりました。再試行してください。	Route während der Planung geändert. Erneut versuchen.
+Includes your parking allowance. Spaces, fees and internal walking access are unverified.	已计入预留停车时间，空位、收费和场内步行通道尚未核实。	已計入預留停車時間，車位、費用與場內步行動線尚未確認。	駐車の余裕時間を含みます。空き状況・料金・場内の徒歩経路は未確認です。	Inkl. eingeplanter Parkzeit. Freie Plätze, Gebühren und Fußwege vor Ort sind ungeprüft.
+These points changed. Reopen route options and try again.	地点已变更，请重新打开路线选项再试。	地點已變更，請重開路線選項再試。	地点が変わりました。ルート設定を開き直してください。	Punkte geändert. Routenoptionen erneut öffnen und nochmals versuchen.
+Unable to verify this route. Check the points and retry.	无法确认路线，请检查各地点后重试。	無法確認路線，請檢查各地點再試。	経路を確認できません。地点を確認して再試行してください。	Route nicht bestätigt. Punkte prüfen und erneut versuchen.
+Choose a station on the map.	请在地图上选择车站。	請在地圖上選擇車站。	地図上で駅を選んでください。	Station auf der Karte wählen.
+That station changed. Refresh the map and choose it again.	车站已变更，请刷新地图后重新选择。	車站已變更，請重新整理地圖再選一次。	駅が変更されました。地図を更新して選び直してください。	Station geändert. Karte aktualisieren und erneut wählen.
+That station changed. Reopen its lines and platforms.	车站已变更，请重新打开线路与站台。	車站已變更，請重新開啟路線與月台。	駅が変更されました。路線と乗り場を開き直してください。	Station geändert. Linien und Bahnsteige erneut öffnen.
+This stop is unavailable. Choose another stop or the station entrance.	此站点不可用，请选择其他站点或车站入口。	此站點無法使用，請改選其他站點或車站入口。	この乗り場は利用できません。他の乗り場か駅の入口を選んでください。	Halt nicht verfügbar. Anderen Halt oder Eingang wählen.
+Return to the route map to inspect a station.	请返回路线地图查看车站。	請返回路線地圖查看車站。	駅を調べるにはルートマップに戻ってください。	Zur Stationsansicht erst zur Karte zurückkehren.
+Finish the current search, then retry.	请等待当前搜索完成后再试。	請等目前的搜尋完成再試。	検索の完了後に再試行してください。	Laufende Suche abwarten und erneut versuchen.
+Choose a building entrance.	请选择建筑入口。	請選擇建築物入口。	建物の入口を選んでください。	Gebäudeeingang wählen.
+No verified walking access to this platform. Try the station entrance.	无法确认通往该站台的步行路线，请尝试车站入口。	無法確認前往此月台的步行路線，請改選車站入口。	乗り場への徒歩経路が不明です。駅の入口をお試しください。	Kein bestätigter Fußweg zum Bahnsteig. Stationseingang versuchen.
+Station details changed. Please select the station again.	车站信息已变更，请重新选择车站。	車站資訊已變更，請重新選擇車站。	駅情報が変わりました。駅を選び直してください。	Stationsdetails geändert. Station erneut wählen.
+No verified walk. Recalculate after checking the entrance.	无法确认步行路线，请检查入口后重新计算。	無法確認步行路線，請檢查入口再重新計算。	徒歩経路が不明です。入口を確認して再計算してください。	Kein bestätigter Fußweg. Eingang prüfen und neu berechnen.
+Same pedestrian access point.	使用同一步行入口。	使用同一個行人入口。	同じ歩行者用入口です。	Gleicher Fußgängerzugang.
+The walk has changed. Recalculate the access map.	步行路线已变更，请重新计算步行范围。	步行路線已變更，請重新計算步行範圍。	徒歩経路が変わりました。徒歩圏を再計算してください。	Fußweg geändert. Erreichbarkeit neu berechnen.
+Select the station again.	请重新选择车站。	請重新選擇車站。	駅を選び直してください。	Station erneut wählen.
+The station changed. Reopen its platforms.	车站已变更，请重新打开站台列表。	車站已變更，請重新開啟月台清單。	駅が変更されました。乗り場を開き直してください。	Station geändert. Bahnsteige erneut öffnen.
+The walking network is busy. Try again.	步行路网繁忙，请稍后重试。	步行路網忙碌中，請稍後再試。	徒歩経路を計算中です。再試行してください。	Fußwegberechnung ausgelastet. Erneut versuchen.
+No pedestrian access here. Choose another entrance or platform.	此处无法步行到达，请改选入口或站台。	此處無法步行抵達，請改選入口或月台。	徒歩で入れません。別の入口か乗り場を選んでください。	Kein Fußzugang. Anderen Eingang oder Bahnsteig wählen.
+Station access changed. Select the station again.	车站出入口已变更，请重新选择车站。	車站出入口已變更，請重新選擇車站。	駅の出入口が変わりました。駅を選び直してください。	Zugang geändert. Station erneut wählen.
+The network changed. Recalculate walking access.	路网已变更，请重新计算步行范围。	路網已變更，請重新計算步行範圍。	道路網が変わりました。徒歩圏を再計算してください。	Wegenetz geändert. Fußwege neu berechnen.
+No nearby buildings found.	附近没有建筑。	附近沒有建築物。	付近に建物がありません。	Keine Gebäude in der Nähe gefunden.
+Could not finish walking access. Try another platform.	无法完成步行范围计算，请改选站台。	無法完成步行範圍計算，請改選月台。	徒歩圏を計算できません。他の乗り場をお試しください。	Fußwege nicht vollständig berechnet. Anderen Bahnsteig wählen.

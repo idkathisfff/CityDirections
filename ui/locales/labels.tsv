@@ -1,0 +1,6 @@
+{0} stop {1}	{0}站{1}	{0}站 {1}	{0}乗り場{1}	{0} · Halt {1}
+{0} more stops to {1}	再坐{0}站到{1}	再搭 {0} 站到「{1}」	{1}まであと{0}停留所	Noch {0} Halte bis {1}
+{0} rail stops	{0}站	{0} 站	{0}駅	{0} Halte
+{0} rail stop	{0}站	{0} 站	{0}駅	{0} Halt
+Within {0} minutes	{0}分钟内	{0} 分鐘內	{0}分以内	In {0} Minuten
+Arrives {0} from now	{0}后到站	{0} 後到站	あと{0}で到着	Ankunft in {0}

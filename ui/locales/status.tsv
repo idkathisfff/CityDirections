@@ -1,0 +1,56 @@
+Keep up to ten trips. Remove a saved trip first.	最多保存10个行程，请先删除一个。	最多可儲存 10 趟行程，請先刪除一趟。	経路は10件まで保存できます。先に1件削除してください。	Maximal zehn Fahrten. Zuerst eine gespeicherte Fahrt entfernen.
+Choose a complete trip first.	请先选择完整行程。	請先選擇完整行程。	先に完全な経路を選んでください。	Zuerst eine vollständige Fahrt wählen.
+Selection changed. Check the route again before saving.	选择已变更，请重新检查路线再保存。	選擇已變更，請先重新檢查路線再儲存。	選択が変わりました。保存前に経路を再確認してください。	Auswahl geändert. Route vor dem Speichern erneut prüfen.
+Cannot verify the selected trip. Refresh and retry.	无法确认所选行程，请刷新后重试。	無法確認所選行程，請重新整理後再試。	経路を確認できません。更新して再試行してください。	Fahrt nicht bestätigt. Aktualisieren und erneut versuchen.
+Saved for this city session.	行程已保存，退出城市或读档后失效。	行程已儲存，離開城市或讀檔後即清除。	この都市を開いている間だけ保存されます。	Für diese Sitzung gespeichert.
+\s· Return	\s· 返程	\s· 回程	\s· 復路	\s· Rückfahrt
+Choose a complete trip to compare.	请选择完整行程进行对比。	請選擇完整行程進行比較。	比較する経路全体を選んでください。	Vollständige Fahrt zum Vergleich wählen.
+An endpoint changed or lost access. Choose new pins.	起点或终点已变更或无法到达，请重新选点。	起點或終點已變更或無法抵達，請重新選點。	出発地か目的地が変わったか、通れなくなりました。ピンを選び直してください。	Start oder Ziel geändert oder nicht erreichbar. Punkte neu setzen.
+Choose a place first.	请先选择地点。	請先選擇地點。	先に場所を選んでください。	Zuerst einen Ort wählen.
+Keep up to twenty places. Remove a place first.	最多保存20个地点，请先删除一个。	最多可儲存 20 個地點，請先刪除一個。	場所は20件までです。先に1件削除してください。	Maximal zwanzig Orte. Zuerst einen Ort entfernen.
+Place saved for this city session.	地点已保存，退出城市或读档后失效。	地點已儲存，離開城市或讀檔後即清除。	この都市を開いている間だけ場所を保存します。	Ort für diese Sitzung gespeichert.
+That place changed or has no access for this mode.	地点已变更或无法以此方式到达。	地點已變更，或無法以此方式抵達。	場所が変わったか、この移動手段では入れません。	Ort geändert oder mit diesem Verkehrsmittel nicht erreichbar.
+Selection changed. Retry on the current route.	选择已变更，请在当前路线上重试。	選擇已變更，請在目前路線上再試。	選択が変わりました。現在の経路で再試行してください。	Auswahl geändert. Mit aktueller Route erneut versuchen.
+Return to the route planner first.	请先返回路线规划。	請先返回路線規劃。	先にルート検索に戻ってください。	Zuerst zum Routenplaner zurückkehren.
+Stopped checking trips.	已停止检查行程。	已停止檢查行程。	経路の確認を中止しました。	Prüfung beendet.
+Restored the previous baseline.	已恢复原对比基准。	已還原先前的比較基準。	以前の基準に戻しました。	Vorherige Referenz wiederhergestellt.
+This trip is no longer saved.	该行程已移除。	此行程已移除。	この経路は削除されました。	Fahrt nicht mehr gespeichert.
+New baseline saved.	已保存新的对比基准。	已儲存新的比較基準。	新しい基準を保存しました。	Neue Referenz gespeichert.
+The map or trip changed. Check again.	地图或行程已变更，请重新检查。	地圖或行程已變更，請重新檢查。	地図か経路が変わりました。再確認してください。	Karte oder Fahrt geändert. Erneut prüfen.
+Could not finish the check. Refresh the trip and try again.	检查未完成，请刷新行程后重试。	檢查未完成，請更新行程再試。	確認できませんでした。経路を更新して再試行してください。	Prüfung unvollständig. Fahrt aktualisieren und erneut versuchen.
+The selected path changed or lost service. Recalculate the trip.	所选路线已变更或停运，请重新规划。	所選路線已變更或停駛，請重新規劃。	経路が変わったか運休中です。再検索してください。	Strecke geändert oder außer Betrieb. Neu berechnen.
+A saved endpoint changed or lost access.	保存的起点或终点已变更或无法到达。	儲存的起點或終點已變更或無法抵達。	保存した出発地か目的地が変わったか、到達できません。	Gespeicherter Start oder Zielpunkt geändert oder nicht erreichbar.
+The endpoint or platform no longer matches.	起终点或站台已不匹配。	起終點或月台已不符。	地点か乗り場が一致しません。	Endpunkt oder Bahnsteig stimmt nicht mehr überein.
+No clear alternative could be verified.	无法确认畅通时的备选路线。	無法確認路況順暢時的其他路線。	渋滞なしの別経路を確認できません。	Keine Alternative bei freier Fahrt bestätigt.
+No matching journey was verified.	无法确认符合条件的行程。	無法確認符合條件的行程。	条件に合う経路を確認できません。	Keine passende Fahrt bestätigt.
+The route changed. Return to the trip and try again.	路线已变更，请返回行程后重试。	路線已變更，請返回行程再試。	経路が変わりました。戻って再試行してください。	Route geändert. Zur Fahrt zurückkehren und erneut versuchen.
+Choose a time within two simulation hours.	请选择两小时模拟时间内的时刻。	請選擇模擬時間兩小時內的時刻。	シミュレーション時間で2時間以内を指定してください。	Zeit innerhalb von zwei Simulationsstunden wählen.
+The platform sequence could not be verified. Recalculate this trip.	无法确认站台顺序，请重新规划行程。	無法確認月台順序，請重新規劃。	乗り場の順序を確認できません。再検索してください。	Bahnsteigfolge unklar. Fahrt neu berechnen.
+{0} is outside its service hours.	{0}当前不在运营时段。	{0} 目前不在營運時段。	{0}は運行時間外です。	{0} verkehrt zu dieser Zeit nicht.
+{0} is inactive.	{0}已停运。	{0} 已停駛。	{0}は運休中です。	{0} ist außer Betrieb.
+The platforms have no verified walking route. Recalculate the trip.	未确认站台间的步行路线，请重新规划。	無法確認月台間的步行路線，請重新規劃。	乗り場間の徒歩経路が不明です。再検索してください。	Kein bestätigter Fußweg zwischen den Bahnsteigen. Neu berechnen.
+The trip changed. Refresh the connection plan.	行程已变更，请刷新换乘方案。	行程已變更，請更新轉乘方案。	経路が変わりました。乗り継ぎを更新してください。	Fahrt geändert. Anschlüsse aktualisieren.
+The pedestrian network is busy. Try again.	步行路网繁忙，请重试。	步行路網忙碌中，請稍後再試。	徒歩経路の計算中です。再試行してください。	Fußwegberechnung ausgelastet. Erneut versuchen.
+A platform has no verified pedestrian access.	有站台无法确认步行入口。	部分月台無法確認行人出入口。	徒歩での出入りを確認できない乗り場があります。	Für einen Bahnsteig fehlt ein bestätigter Fußweg.
+Connection analysis stopped.\s	换乘分析已停止。	轉乘分析已停止。	乗り継ぎの分析を中止しました。	Anschlussprüfung abgebrochen.\s
+Could not verify this connection. Recalculate the trip.	无法确认这次换乘，请重新规划行程。	無法確認這次轉乘，請重新規劃。	乗り継ぎを確認できません。再検索してください。	Anschluss nicht bestätigt. Fahrt neu berechnen.
+A service or its running time could not be verified.	无法确认班次或行驶时间。	無法確認班次或行駛時間。	便または運行時間を確認できません。	Verbindung oder Fahrzeit nicht bestätigt.
+No complete known departure chain meets that deadline. Try a later deadline.	按已知班次无法按时到达，请推迟到达时限。	依已知班次無法準時抵達，請延後抵達期限。	現在の便では間に合いません。到着期限を遅くしてください。	Keine bekannte Verbindung kommt rechtzeitig an. Spätere Ankunft wählen.
+No complete departure estimate for these service hours. Try another time.	该时段没有完整的发车预测，请换个时间。	此時段沒有完整班次預測，請換個時間。	この時間帯では全区間の発車を予測できません。別の時刻をお試しください。	Keine vollständige Abfahrtsprognose. Andere Uhrzeit wählen.
+Interval only	仅按间隔估算	僅依班距估算	運行間隔のみ	Nur Taktschätzung
+Watching vehicle	正在跟踪车辆	正在追蹤車輛	車両を追跡中	Fahrzeug wird verfolgt
+Simulation restarted. Reopen the trip.	模拟已重启，请重新打开行程。	模擬已重新啟動，請重開行程。	シミュレーション再開後に経路を開き直してください。	Simulation neu gestartet. Fahrt erneut öffnen.
+Service or vehicle changed	班次或车辆已变更	班次或車輛已變更	便または車両が変更されました	Linie oder Fahrzeug geändert
+Observation incomplete	观测不完整	觀測不完整	観測未完了	Messung unvollständig
+At boarding stop	已到上车站	已抵達上車站	乗車地点に到着	Am Einstieg
+At exit stop	已到下车站	已抵達下車站	降車地点に到着	Am Ausstieg
+Departure not observed	未观测到发车	未觀測到發車	発車未確認	Abfahrt nicht erfasst
+This traveller has no complete remaining path.	无法获取该出行者完整的剩余路线。	無法取得旅客完整的剩餘路徑。	残りの経路をすべて取得できません。	Reststrecke nicht vollständig verfügbar.
+Following remaining path	正在跟踪剩余路程	正在追蹤剩餘路程	残りの経路を追跡中	Reststrecke wird verfolgt
+Traveller unavailable	出行者信息不可用	旅客資料無法取得	移動対象が見つかりません	Person nicht verfügbar
+Changed vehicle	已换车	已換車	車両変更	Fahrzeug gewechselt
+Reached endpoint	已到达终点	已抵達終點	終点に到着	Ziel erreicht
+Path ended without confirmed arrival	路径已结束，未确认到达	路徑已結束，未確認抵達	経路終了・到着未確認	Route beendet, Ankunft unbestätigt
+Destination changed	目的地已变更	目的地已變更	目的地変更	Ziel geändert
+Rerouted or incomplete path	已改道或路径不完整	已改道或路徑不完整	経路変更または経路不完全	Umleitung oder unvollständige Strecke
+Reached endpoint with gaps	已到达终点，部分路程未记录	已抵達終點，部分路程未記錄	終点に到着・一部記録なし	Ziel mit Messlücken erreicht

@@ -1,3 +1,17 @@
+# City Directions 0.9.2 · Five languages
+
+**English · 简体中文 · 繁體中文 · 日本語 · Deutsch**
+
+City Directions now follows the language of Cities: Skylines II. Choose Simplified Chinese, Traditional Chinese, Japanese or German in the game to use the planner in that language. Other settings fall back to English.
+
+- Follow turn-by-turn directions, boarding instructions and transfers in your language.
+- Read map layers, station details, departure boards, route comparisons and warnings in the same language.
+- Keep the street, station and custom line names from your city. Time, distance and transfer counts use local formats.
+
+The route calculations are unchanged. The language preview shows one sample trip in four languages. The stock-city test completed, with the previously reported Windows error after the mod unloaded on shutdown.
+
+**Manual update** · Close the game and replace all three files with the contents of **CityDirections-v0.9.2.zip**. Use one copy only. If you subscribe through Paradox Mods, use that installation on its own.
+
 # City Directions 0.9.1 · Toolbar shortcut
 
 Look for the **route and pin icon** in the upper-left toolbar beside the info views. It replaces the centered Directions button.
