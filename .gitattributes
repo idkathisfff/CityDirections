@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve the tested UI byte stream on Windows and other Git clients.
+ui/** -text
+*.png binary
+*.jpg binary
+*.zip binary

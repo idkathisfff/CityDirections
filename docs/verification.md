@@ -1,0 +1,30 @@
+# Verification for 0.9.0
+
+The public beta targets Windows. Testing used the bundled Lornoston city and Steam game build 1.7.0f1. Results in this document are sample measurements. They do not predict the frame rate or the journey time in another city.
+
+## In the game
+
+Two completed runs passed all three mod test stages. A separate diagnostic build launched the stock city for those checks. Its startup flags, automation and exit routines are excluded from the player package and public build.
+
+| Check | What happened |
+| --- | --- |
+| Saved journeys | Saved and reopened both directions. Checked that new estimates left the original baseline intact. Replaced the baseline, then restored it with undo. |
+| Filter recovery | A tram-only search with no suitable line returned no match. Reset restored the bus journey. |
+| Transfer | The planner traced a 243-second walk from train to bus. Missing one train still allowed the same connection. Missing the bus delayed arrival by 64 or 65 simulation seconds across the two samples. |
+| Arrival deadline | A start 350 simulation seconds after capture gave an arrival at 1,163 seconds, before the 1,463-second deadline. |
+| Ordered stops | Replaced a pending request with three visits. Four legs took 361 seconds. Adding 30, 60 and 90 seconds at the stops brought the total to 541 seconds. |
+| Park and ride | An 8.7 km drive, a 90-second parking allowance and onward transit took 1,623 familiar seconds. Onward boarding checks included all previous simulation time. |
+
+These checks exercise routing and time accounting. They do not independently measure real passenger arrivals, future service or vacancy at a parking facility.
+
+## Offline checks
+
+The public build passed the main test suite, including 414 UI checks, 38 editor checks and 18 departure and connection checks. The optional browser tests exercise both compact and expanded panels. Replays checked the correct building IDs, timing breakdowns and map strokes on five editor cases at 1280 × 720 and 1920 × 1080. The clean build reproduced all three tested player files byte for byte in the release environment.
+
+## Open issues
+
+- Both completed test launches logged successful termination and module unload, then Windows returned `0xC0000005`. Earlier builds also showed this behavior. The cause remains unresolved. The game logged an asset initialization error for Fuxing CR400AF during startup. No causal link has been established.
+- Extended zoom depends on the game's camera implementation. Select **Standard** if another camera mod conflicts.
+- There was no new frame-rate measurement or live autosave test for this beta.
+
+Please share the game and mod versions, selected travel mode and the shortest sequence that reproduces a problem. Remove identifying details from any log excerpt.

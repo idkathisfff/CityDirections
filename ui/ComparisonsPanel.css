@@ -1,0 +1,37 @@
+.cd-root .cd-cmp-stack,.cd-root .cd-cmp-card {
+    display:flex;flex-direction:column;flex-shrink:0;min-width:0;
+}
+.cd-root .cd-cmp-card,.cd-root .cd-cmp-pick {
+    margin:4rem 0;padding:10rem 11rem;border:1rem solid #dce4ed;border-radius:12rem;
+}
+.cd-root .cd-cmp-stack .cd-label,.cd-root .cd-cmp-stack .cd-sub {flex-shrink:1;min-width:0;}
+.cd-root .cd-cmp-line,.cd-root .cd-cmp-tabs,.cd-root .cd-cmp-strip,.cd-root .cd-cmp-row {
+    display:flex;flex-direction:row;align-items:center;flex-shrink:0;
+}
+.cd-root .cd-cmp-line,.cd-root .cd-cmp-tabs {justify-content:space-between;margin:3rem 0;}
+.cd-root .cd-cmp-line {min-height:21rem;font-size:15rem;}
+.cd-root .cd-cmp-tabs {padding:3rem;border-radius:20rem;background-color:#eef2f6;}
+.cd-root .cd-cmp-pill {height:30rem;min-width:0;flex-basis:0;flex-grow:1;font-size:14rem;color:#364c63;border-radius:16rem;}
+.cd-root .cd-cmp-pill.cd-cmp-on {background-color:#fff;color:#0b57d0;font-weight:600;}
+.cd-root .cd-cmp-row {min-height:25rem;font-size:15rem;}
+.cd-root .cd-cmp-row .cd-cmp-key {flex-grow:1;font-size:14rem;color:#4f6275;min-width:0;}
+.cd-root .cd-cmp-row .cd-clip {width:31%;text-align:right;font-weight:600;}
+.cd-root .cd-cmp-row:first-child .cd-clip {font-size:14rem;color:#0b57d0;}
+.cd-root .cd-cmp-lead {font-size:16rem;line-height:1.25;color:#0a6153;background-color:#e6f5f1;
+    margin:5rem 0 8rem;padding:10rem;border-radius:11rem;font-weight:600;flex-shrink:0;}
+.cd-root .cd-cmp-positive {color:#087557;}
+.cd-root .cd-cmp-negative {color:#a24219;}
+.cd-root .cd-cmp-strip {width:100%;border-radius:5rem;overflow:hidden;height:9rem;margin:7rem 0;}
+.cd-root .cd-cmp-strip>div {height:9rem;}
+.cd-root .cd-cmp-dot {width:9rem;height:9rem;border-radius:5rem;margin:0 8rem 0 0;}
+.cd-root .cd-cmp-pick {width:100%;text-align:left;min-height:60rem;}
+.cd-root .cd-cmp-change {margin:0 4rem 0 8rem;font-size:15rem;font-weight:600;max-width:48%;}
+.cd-root .cd-cmp-toggle {width:20rem;height:20rem;display:flex;align-items:center;justify-content:center;
+    margin-right:9rem;border:1rem solid #849ab1;border-radius:6rem;}
+.cd-root .cd-cmp-chosen {background-color:#0b57d0;border-color:#0b57d0;}
+.cd-root .cd-cmp-check {height:36rem;font-size:16rem;justify-content:flex-start;}
+.cd-root .cd-cmp .cd-text {align-self:flex-start;}
+.cd-root .cd-cmp-name {margin:10rem 0 5rem;}
+.cd-root .cd-cmp-old,.cd-root .cd-cmp-new {font-size:14rem;font-weight:600;}
+.cd-root .cd-cmp-old {color:#86519b;}
+.cd-root .cd-cmp-new {color:#0b57d0;}
