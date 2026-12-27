@@ -71,7 +71,7 @@ Under **Route options**, drag a through point, order up to three stops, or combi
 
 - The main estimate uses familiar travel times. **Simulation** shows the timing used to evaluate connections. Traffic, vehicles, passenger loads and waits can change. The mod cannot verify parking spaces or fees.
 - The normal city camera defaults to **3×** extended zoom, including when the panel is closed. Choose **Standard** under the magnifying glass if another mod manages the camera.
-- The stock tests completed, but Windows reported a shutdown error after the game unloaded the mod. The cause remains unresolved. Please see the [verification notes](docs/verification.md) for details.
+- **Windows exit error.** In tests with the bundled city, Windows returned `0xC0000005` when the game closed, even with mods disabled. A save made with City Directions 0.9.2 loaded successfully without the mod. The cause of the exit error is still unknown. [Test details](docs/verification.md#shutdown-and-save-checks)
 - The mod reads the local simulation. It adds no analytics, external map service or custom save data. Window layout and camera settings can persist locally.
 
 ## Feedback

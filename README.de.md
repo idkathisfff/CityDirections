@@ -71,7 +71,7 @@ In den **Routenoptionen** können Sie einen Durchfahrtspunkt verschieben, bis zu
 
 - Die Hauptanzeige orientiert sich an gewohnten Reisezeiten. Für die Anschlussprüfung zählt die unter **Simulation** angezeigte Zeit. Verkehr, Fahrzeuge, Auslastung und Wartezeiten können sich ändern. Freie Parkplätze und Gebühren lassen sich nicht überprüfen.
 - Die Stadtkamera lässt sich standardmäßig **dreimal so weit** herauszoomen, auch bei geschlossenem Routenplaner. Falls eine andere Mod die Kamera steuert, wählen Sie im Lupenmenü **Standard**.
-- Die Tests mit der mitgelieferten Stadt wurden abgeschlossen. Nach dem Entladen der Mod meldete Windows beim Beenden des Spiels einen Fehler. Die Ursache ist noch offen. Weitere Angaben stehen im [Testbericht](docs/verification.md).
+- **Fehler beim Beenden des Spiels.** Bei Tests mit der mitgelieferten Stadt meldete Windows auch bei deaktivierten Mods den Fehler `0xC0000005`. Der mit City Directions 0.9.2 erstellte Testspielstand ließ sich ohne die Mod problemlos laden. Die Ursache des Fehlers beim Beenden ist noch ungeklärt. [Testergebnisse](docs/verification.md#shutdown-and-save-checks)
 - Die Mod liest die lokale Simulation. Sie erhebt keine Nutzungsstatistiken, nutzt keinen externen Kartendienst und schreibt keine eigenen Daten in den Spielstand. Fensteranordnung und Kameraeinstellungen können lokal gespeichert bleiben.
 
 ## Rückmeldungen

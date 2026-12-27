@@ -8,7 +8,9 @@ City Directions now follows the language of Cities: Skylines II. Choose Simplifi
 - Read map layers, station details, departure boards, route comparisons and warnings in the same language.
 - Keep the street, station and custom line names from your city. Time, distance and transfer counts use local formats.
 
-The route calculations are unchanged. The language preview shows one sample trip in four languages. The stock-city test completed, with the previously reported Windows error after the mod unloaded on shutdown.
+The route calculations are unchanged. The language preview shows one sample trip in four languages.
+
+**Windows exit error.** In tests with the bundled city, Windows returned `0xC0000005` when the game closed, even with mods disabled. A save made with City Directions 0.9.2 loaded successfully without the mod. The cause of the exit error is still unknown.
 
 **Manual update** · Close the game and replace all three files with the contents of **CityDirections-v0.9.2.zip**. Use one copy only. If you subscribe through Paradox Mods, use that installation on its own.
 
