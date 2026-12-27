@@ -35,12 +35,12 @@ The walking map checks up to 2,048 nearby building centres within 1.4 km of the 
 
 ## Plan a trip
 
-1. Load a city and click **Directions** near the top centre of the screen. The city map opens immediately. You can pan, zoom and explore before setting either pin.
+1. Load a city and click the **route and pin icon** beside the info views in the upper-left toolbar. The city map opens immediately. You can pan, zoom and explore before setting either pin.
 2. Click either field to set a pin. **All** accepts buildings, stations and streets. Choose **Buildings & stations** to pick a building in the 3D city or click its footprint on the map. Choose **Roads** to reach a street behind or beside it. The target icon accepts an object you have selected in the game. Right-click cancels pin placement.
 3. Choose **Drive**, **Transit**, **Walk** or **Cycle**. Estimates appear below all four modes once both pins are set. An ellipsis means the search is in progress. A dash means no usable trip was found for that mode. The selected mode shows the chosen route's time, while other modes show the first suggestion. The opposing arrows reverse the trip. Each direction is calculated separately, so one-way streets can change the return journey.
 4. Click a route card, its line in the overview or a white time label in the city. The blue path is selected. Gray lines are alternatives. Orange and red mark slower sections when Flow or Both is active. **Fit route** frames all the choices together in the city. Select **More routes** under the map to look for other ways between the same pins. The current choice remains available throughout the search. **Fewer routes** returns to a shorter list and keeps your selection. You can reopen the longer list immediately. Recalculate for a fresh search.
 5. Open **Steps** to inspect a turn. Use the arrows above the list to see later directions. **Preview** moves the camera along the route and turns with the road. Use the folded map icon in the green bar to see your position in the overview. Pause, jump between turns, or use **Exit** to restore the previous camera position, angle and zoom. The preview is accelerated. It does not drive a vehicle.
-6. Use the circular arrow to recalculate after road changes or to find a new route around a queue. Minimize the panel to keep the overlay visible. The close button clears the trip.
+6. Use the circular arrow to recalculate after road changes or to find a new route around a queue. Use the toolbar icon or the minus button to minimize. A small dot marks the minimized panel. Hover for time and distance, then click to restore. During a preview the icon returns to the planner. The close button clears the trip.
 
 ## Read the two times
 

@@ -12,8 +12,8 @@ using Unity.Mathematics;
 using System.Reflection;
 
 [assembly: AssemblyTitle("City Directions")]
-[assembly: AssemblyVersion("0.9.0.0")]
-[assembly: AssemblyInformationalVersion("0.9.0")]
+[assembly: AssemblyVersion("0.9.1.0")]
+[assembly: AssemblyInformationalVersion("0.9.1")]
 
 namespace CityDirections
 {
@@ -22,7 +22,7 @@ namespace CityDirections
         internal static readonly ILog Log = LogManager.GetLogger("CityDirections.Mod").SetShowsErrorsInUI(false);
         public void OnLoad(UpdateSystem updates)
         {
-            Log.Info("City Directions 0.9.0 loading on " + Game.Version.current.fullVersion);
+            Log.Info("City Directions 0.9.1 loading on " + Game.Version.current.fullVersion);
             updates.UpdateAt<DirectionsPinTool>(SystemUpdatePhase.ToolUpdate);
             updates.UpdateAt<DirectionsUISystem>(SystemUpdatePhase.UIUpdate);
             updates.UpdateAt<DirectionsOverlay>(SystemUpdatePhase.ToolUpdate);

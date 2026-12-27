@@ -22,6 +22,7 @@ If the compiler isn't detected automatically, add `-Compiler` with the absolute 
 These additional checks use Playwright with Chromium. Point `CITY_DIRECTIONS_CHROMIUM` at a local Chromium executable if you need a custom location. Keep `CITY_DIRECTIONS_GAME` set. The tests read the installed game's React runtime and fonts locally. They use sample data and do not launch the game.
 
 ~~~powershell
+node tests/toolbar.cjs
 node tests/planner-lifecycle.cjs
 node tests/editor-panel.cjs
 node tests/connections-panel.cjs

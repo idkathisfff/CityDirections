@@ -75,6 +75,7 @@ namespace CityDirections
             CreateEditor();
             CreateConnections();
             CreateComparisons();
+            CreateToolbarAudit();
             tools = World.GetOrCreateSystemManaged<ToolSystem>();
             pinTool = World.GetOrCreateSystemManaged<DirectionsPinTool>();
             defaultTool = World.GetOrCreateSystemManaged<DefaultToolSystem>();
@@ -96,6 +97,7 @@ namespace CityDirections
         float3 pendingPoint;
         int pendingSlot = -1;
         partial void CheckLoadedCity();
+        partial void CreateToolbarAudit();
         partial void CheckResults();
         partial void MeasureAccess(bool start);
         void Queue(string key, int arg)

@@ -1,4 +1,12 @@
-# Verification for 0.9.0
+# City Directions verification
+
+## Toolbar release 0.9.1
+
+The stock test found exactly one launcher in the native top-left info row and no centered launcher. At the tested game scale the button measured 53.3 × 53.3 pixels, starting at x 74.7 and y 13.3. The diagnostic invoked the control handlers in the loaded game and checked the panel and minimized indicator after each transition. Windows again returned the previous shutdown error after the mod unloaded.
+
+An offline browser test exercised clicks with the installed React runtime and floating button styles at 1280 × 720, 1920 × 1080 and 2560 × 1600. It checked alignment, the tooltip, route retention, remounting and closing. This was a controlled replay with sample neighbors. Compatibility with every toolbar mod has not been tested.
+
+## Verification for 0.9.0
 
 The public beta targets Windows. Testing used the bundled Lornoston city and Steam game build 1.7.0f1. Results in this document are sample measurements. They do not predict the frame rate or the journey time in another city.
 

@@ -15,13 +15,24 @@
 .cd-root .cd-btn:active { background-color:#d8e5f9; }
 .cd-root .cd-btn.cd-disabled { opacity:.55;cursor:default; }
 .cd-root .cd-icon { display:flex;flex-shrink:0;pointer-events:none; }
-.cd-root .cd-launch {
-    position:absolute;left:50%;margin-left:-83rem;top:74rem;background-color:#0e579c;
-    box-shadow:0 3rem 12rem rgba(14,31,42,.38);color:#fff;
-    height:42rem;padding:0 20rem;border-radius:24rem;font-weight:600;
+.cd-directions-slot {
+    display:flex;flex-shrink:0;position:relative;align-items:center;justify-content:center;pointer-events:auto;
 }
-.cd-root .cd-launch:hover { background-color:#084781; }
-.cd-launch .cd-icon,.cd-text .cd-icon,.cd-action .cd-icon,.cd-bubble .cd-icon { margin-right:7rem; }
+.cd-directions-slot .cd-directions-toggle {cursor:pointer;flex-shrink:0;}
+.cd-directions-slot .cd-icon {pointer-events:none;flex-shrink:0;}
+.cd-directions-slot .cd-trip-dot {
+    position:absolute;right:2rem;bottom:2rem;width:9rem;height:9rem;border:1.5rem solid #fff;
+    border-radius:5rem;background-color:#064165;pointer-events:none;
+}
+/* Only used by a host without the game's top-left extension slot. */
+.cd-root .cd-fallback-slot {position:absolute;top:10rem;left:56rem;}
+.cd-directions-slot .cd-plain-toggle {
+    display:flex;align-items:center;justify-content:center;width:40rem;height:40rem;
+    border:0 solid transparent;padding:0;border-radius:6rem;background-color:#4bc3f1;
+}
+.cd-directions-slot .cd-plain-toggle:hover {background-color:#7ad3f5;}
+.cd-directions-slot .cd-plain-toggle.selected {background-color:#9ee2fc;}
+.cd-text .cd-icon,.cd-action .cd-icon,.cd-bubble .cd-icon { margin-right:7rem; }
 .cd-root .cd-panel,.cd-root .cd-guide {
     position:absolute;top:86rem;left:32rem;display:flex;flex-direction:column;
     width:394rem;background-color:#fff;border-radius:20rem;pointer-events:auto;

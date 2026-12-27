@@ -3,7 +3,7 @@
 # City Directions
 
 **A free route planner for Cities: Skylines II**<br>
-Windows · Public beta 0.9.0 · Tested on Steam build 1.7.0f1
+Windows · Public beta 0.9.1 · Tested on Steam build 1.7.0f1
 
 Would a pedestrian bridge put another block within ten minutes of the station? Would your commuters still catch the bus if their train ran late? Pick two places in your city, follow the route and see where the time goes.
 
@@ -13,15 +13,15 @@ Would a pedestrian bridge put another block within ten minutes of the station? W
 
 ## Try it in your city
 
-1. Open **Directions** near the top of the screen after a city loads. Choose streets, buildings or platforms for your start and destination.
+1. Click the **route and pin icon** beside the info views in the upper-left toolbar. Click again to minimize or restore the planner. Choose streets, buildings or platforms for your start and destination.
 2. Switch between **Drive**, **Transit**, **Walk** and **Cycle**. Select a route to see the directions on city streets or expand the overview to pan and zoom.
 3. Open **Why this route?** to compare paths and timing. Use **Saved** before construction, then **Check all** to rerun the same trips. Up to ten trips and twenty places stay available until you leave or reload the city.
 
 ## Install one copy
 
-**Paradox Mods** · Look for **City Directions** in the in-game browser, add it to your active playset and restart the game. If you previously installed a local copy, close the game and move its folder outside the Mods directory first.
+**Paradox Mods** · Look for [City Directions](https://mods.paradoxplaza.com/mods/174610/Windows) in the in-game browser, add it to your active playset and restart the game. If you previously installed a local copy, close the game and move its folder outside the Mods directory first.
 
-**GitHub** · Under Releases, download **CityDirections-v0.9.0.zip** from the release assets. GitHub's automatic source archives are for development. Close the game and extract the single `CityDirections` folder into the folder below.
+**GitHub** · Under Releases, download **CityDirections-v0.9.1.zip** from the release assets. GitHub's automatic source archives are for development. Close the game and extract the single `CityDirections` folder into the folder below.
 
 ~~~text
 %USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods

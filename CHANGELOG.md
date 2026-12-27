@@ -1,3 +1,15 @@
+# City Directions 0.9.1 · Toolbar shortcut
+
+Look for the **route and pin icon** in the upper-left toolbar beside the info views. It replaces the centered Directions button.
+
+- Click the icon to open or hide the planner without losing the current trip.
+- A small dot marks a minimized trip. Hover over the icon for time and distance, then click to restore the panel.
+- During a preview, the icon returns to the planner. The close button still clears the trip.
+
+Route selection and travel-time calculations are unchanged. This remains a public beta for the Windows Steam build 1.7.0f1. The previously reported Windows shutdown error is unresolved.
+
+Use [Paradox Mods](https://mods.paradoxplaza.com/mods/174610/Windows) or download **CityDirections-v0.9.1.zip** below. For a manual update, close the game and replace all three files in `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods\CityDirections`. Keep just one active copy.
+
 # City Directions 0.9.0 · Public beta
 
 Plan journeys using the streets, buildings and public transport in your own Cities: Skylines II city.

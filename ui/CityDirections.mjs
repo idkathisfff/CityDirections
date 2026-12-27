@@ -2,7 +2,7 @@
  * Cities: Skylines II UI Module
  * Id: CityDirections
  * Author: City Directions
- * Version: 0.9.0
+ * Version: 0.9.1
  * Dependencies:
  */
 // Uses the React and binding instances supplied by the Cities II UI host.
@@ -246,6 +246,18 @@ function glyph(c, name, color, inset=0) {
             line(5.8,11.5,8,12.8,9.7,10.9,12.5,13);break;
         case "layers":
             line(2,8,12,3,22,8,12,13,2,8);line(2,12,12,17,22,12);line(2,16,12,21,22,16);break;
+        case "directions-pin":
+            c.lineWidth=2.25;
+            dot(4.9,18.6,2.5,false);
+            c.beginPath();c.moveTo(7.5,18.6);c.lineTo(12.5,18.6);
+            c.bezierCurveTo(17,18.6,17,12.2,12.5,12.2);c.lineTo(7.9,12.2);
+            c.bezierCurveTo(3.5,12.2,3.5,5.6,7.9,5.6);c.lineTo(10.4,5.6);c.stroke();
+            c.beginPath();c.moveTo(17.5,13.4);
+            c.bezierCurveTo(16.7,12.3,12.5,8.6,12.5,6.2);
+            c.arc(17.5,6.2,5,Math.PI,2*Math.PI);
+            c.bezierCurveTo(22.5,8.6,18.3,12.3,17.5,13.4);c.closePath();
+            c.moveTo(19.5,6.2);c.arc(17.5,6.2,2,0,-2*Math.PI,true);c.fill();
+            break;
         case "bookmark": line(5,3,19,3,19,21,12,16,5,21,5,3);break;
         case "tune":
             line(3,7,8,7);line(14,7,21,7);dot(11,7,3,false);
@@ -1746,6 +1758,53 @@ export default function register(registry) {
     const round=(name,label,fn)=>button(label,fn,icon(name,21),"cd-round");
 
     const afterLayout=React.useLayoutEffect||useEffect;
+    // The game owns the top-left row, including spacing and HUD scaling.
+    // Only pass the icon state across the two mounts. Keep the large route
+    // binding, window state and input handlers in the main Game component.
+    const gameUI=window["cs2/ui"];
+    const toolbar=!!gameUI?.Button;
+    let slot=null,launcher=null;
+    function LauncherIcon({label,tip,active,parked,activate,fallback=false}){
+        const props={"aria-label":label,"aria-pressed":active,type:"button"};
+        const glyph=icon("directions-pin",28,active?"#10364e":light);
+        const tool=toolbar?h(gameUI.Button,{...props,variant:"floating",focusKey:gameUI.FOCUS_DISABLED,
+            selected:active,onSelect:activate,debugName:"City Directions",className:"cd-directions-toggle"},glyph):
+            h("button",{...props,className:"cd-directions-toggle cd-plain-toggle"+(active?" selected":""),onClick:activate},glyph);
+        const node=h("div",{className:"cd-directions-slot"+(fallback?" cd-fallback-slot":""),
+            title:gameUI?.Tooltip?undefined:tip},tool,parked?h("div",{className:"cd-trip-dot","aria-hidden":true}):null);
+        return gameUI?.Tooltip?h(gameUI.Tooltip,{tooltip:tip,direction:"down"},node):node;
+    }
+    function ToolbarSlot(){
+        const [view,setView]=useState(null);
+        afterLayout(()=>{
+            slot=setView;
+            if(launcher){launcher.host(true);setView(launcher.view);}
+            return ()=>{
+                if(slot!==setView)return;
+                slot=null;
+                if(launcher)launcher.host(false);
+            };
+        },[]);
+        return view?h(LauncherIcon,view):null;
+    }
+    function Launcher({activate,active=false,parked=false,eta="",label}){
+        const [hosted,host]=useState(!!slot);
+        const click=useRef(activate);
+        click.current=activate;
+        const tip="City Directions"+(eta?" · "+eta:"")+(active?" · "+label:"");
+        const view=useMemo(()=>({activate:()=>click.current(),active,parked,tip,label}),[active,parked,tip,label]);
+        afterLayout(()=>{
+            if(!toolbar)return;
+            launcher={host,view};
+            if(slot)slot(view);
+            host(!!slot);
+        },[view]);
+        afterLayout(()=>()=>{
+            if(launcher?.host===host){launcher=null;if(slot)slot(null);}
+        },[]);
+        return hosted?null:h(LauncherIcon,{...view,fallback:true});
+    }
+    if(toolbar)registry.append("GameTopLeft",ToolbarSlot);
     let remembered=savedWindows();
     function useWindows(open,kind,transit) {
         const root=useRef(null),ruler=useRef(null),drag=useRef(null);
@@ -3636,10 +3695,6 @@ export default function register(registry) {
             if(!s.open || observing) find(-1);
             if(!s.open){collapse(false);toggleRange(false);geometry=null;groundCache=null;lastViewport=null;}
         },[s.open,s.picking,!!r,observing,s.busy,s.loadingTheory]);
-        function small() {
-            if(!s.open) send("open");
-            else collapse(false);
-        }
         function select(i) {send("route",i);showSteps(false);}
         const hasMap=!!r || (!observing&&!!s.mapVersion&&!!s.limits);
         const secondary=!s.open||collapsed||viewing?null:browsing?
@@ -3651,13 +3706,15 @@ export default function register(registry) {
             if(secondary&&!wasVisible.current)ui.showMap();
             wasVisible.current=!!secondary;
         },[!!secondary]);
-        const shell=child=>ui.wrap(child,secondary);
-        const mini=button("Open directions",small,h(React.Fragment,null,
-            icon("compass",20,light),h("span",null,collapsed && r && !observing?(s.theoretical?"Ideal · ":"")+timeText(r.seconds)+" · "+distanceText(r.meters):"Directions")),
-            "cd-launch");
-        if(!s.open)return shell(mini);
-        if(viewing)return shell(h(React.Fragment,null,h(Floating,{s,r}),h(Guide,{s,r,ui})));
         const minimize=()=>{collapse(true);find(-1);send("cancel");};
+        const active=!!s.open&&!collapsed;
+        const launch=h(Launcher,{active,parked:!!s.open&&collapsed,
+            eta:collapsed&&r&&!observing?(s.theoretical?"Ideal · ":"")+timeText(r.seconds)+" · "+distanceText(r.meters):"",
+            label:viewing?"Exit preview":active?"Hide directions":"Open directions",
+            activate:!s.open?action("open"):viewing?action("exit"):collapsed?()=>collapse(false):minimize});
+        const shell=child=>ui.wrap(h(React.Fragment,null,launch,child),secondary);
+        if(!s.open)return shell(null);
+        if(viewing)return shell(h(React.Fragment,null,h(Floating,{s,r}),h(Guide,{s,r,ui})));
         if(planner.page&&!collapsed){
             const map=big||!hasMap?null:h(MapView,{s,big:false,planner,size:{...ui.inline,stretch:false,height:ui.maxHeight<650?166:213},toggle:()=>enlarge(true)});
             const component=planner.page==="options"?RouteEditor:planner.page==="connections"?ConnectionsPanel:ComparisonsPanel;
@@ -3749,7 +3806,7 @@ export default function register(registry) {
         const panel=h(Panel,{ui,header,content,cls:transit?" cd-transit":"",
             positions:!browsing&&finder<0?choicePositions:null,
             page:[s.mode,browsing,s.lineView,s.station,details,finder,!!r].join("/")});
-        return shell(h(React.Fragment,null,h(Floating,{s,r}),collapsed?mini:panel));
+        return shell(h(React.Fragment,null,h(Floating,{s,r}),collapsed?null:panel));
     }
     // Fail locally if a future game change breaks one of our screens. Never
     // retry on a timer or unmount the rest of the game's React tree.
@@ -3763,10 +3820,10 @@ export default function register(registry) {
         }
         render(){
             if(!this.state.failed)return h(Directions);
-            return h("div",{className:"cd-root"},button("Reopen directions",()=>{
+            return h("div",{className:"cd-root"},h(Launcher,{label:"Reopen directions",activate:()=>{
                 this.setState({failed:false});
                 send("open");
-            },"Reopen directions","cd-launch"));
+            }}));
         }
     }
     registry.append("Game",DirectionsBoundary);
